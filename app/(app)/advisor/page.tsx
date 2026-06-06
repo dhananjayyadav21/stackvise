@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useRef, useEffect } from "react";
+import { marked } from "marked";
 import { Send, Bot, User, Sparkles, TrendingUp, ShieldAlert, Target, RefreshCw, Zap } from "lucide-react";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -34,7 +35,7 @@ export default function AIAdvisorPage() {
         scrollToBottom();
     }, [messages, isTyping]);
 
-    const handleSend = () => {
+    const handleSend = async () => {
         if (!input.trim()) return;
 
         const userMsg: Message = {
@@ -43,22 +44,45 @@ export default function AIAdvisorPage() {
             content: input,
             timestamp: new Date()
         };
-        setMessages(prev => [...prev, userMsg]);
+        const updatedMessages = [...messages, userMsg];
+        setMessages(updatedMessages);
         setInput("");
         setIsTyping(true);
 
-        // Mock AI Response
-        setTimeout(() => {
+        try {
+            const res = await fetch("/api/ai/advisor/chat", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({
+                    messages: updatedMessages.map(m => ({
+                        role: m.role,
+                        content: m.content
+                    }))
+                })
+            });
+
+            const data = await res.json();
+            if (!res.ok) throw new Error(data.error || "Failed to get response");
+
             const aiMsg: Message = {
-                id: (Date.now() + 1).toString(),
+                id: Date.now().toString(),
                 role: "ai",
-                content: "Based on your risk profile, I recommend diversifying into large-cap tech. I've generated a comprehensive Risk Assessment for your current holdings.",
+                content: data.reply,
                 timestamp: new Date(),
                 widget: input.toLowerCase().includes("risk") ? "RISK_ASSESSMENT" : "PORTFOLIO_REVIEW"
             };
             setMessages(prev => [...prev, aiMsg]);
+        } catch (error: any) {
+            const aiMsg: Message = {
+                id: Date.now().toString(),
+                role: "ai",
+                content: `Error: ${error.message || "Failed to communicate with advisor."}`,
+                timestamp: new Date()
+            };
+            setMessages(prev => [...prev, aiMsg]);
+        } finally {
             setIsTyping(false);
-        }, 1500);
+        }
     };
 
     return (
@@ -91,7 +115,14 @@ export default function AIAdvisorPage() {
                                                 ? 'bg-[var(--text-primary)] text-[var(--bg-card)] rounded-tr-sm shadow-sm' 
                                                 : 'bg-[var(--bg-primary)] border border-[var(--border-color)] text-[var(--text-primary)] rounded-tl-sm shadow-sm'
                                         }`}>
-                                            {msg.content}
+                                            {msg.role === 'user' ? (
+                                                msg.content
+                                            ) : (
+                                                <div 
+                                                    className="prose prose-sm dark:prose-invert text-[var(--text-primary)]" 
+                                                    dangerouslySetInnerHTML={{ __html: marked.parse(msg.content, { async: false }) as string }}
+                                                />
+                                            )}
                                         </div>
                                         <span className="text-[10px] font-bold text-[var(--text-secondary)] mt-2 uppercase tracking-wider">
                                             {msg.timestamp.toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'})}

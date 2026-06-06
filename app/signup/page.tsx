@@ -116,10 +116,10 @@ export default function SignupPage() {
                         <Button 
                             variant="outline" 
                             size="sm" 
-                            className="absolute right-0 top-0 text-[10px] h-6 bg-slate-50 dark:bg-slate-950 border-slate-200 dark:border-slate-800 text-slate-500 dark:text-slate-400 hover:text-emerald-400"
+                            className="absolute right-0 top-0 text-[10px] h-6 bg-slate-50 dark:bg-slate-950 border-slate-200 dark:border-slate-800 text-slate-500 dark:text-slate-400 hover:text-emerald-400 font-bold"
                             onClick={() => {
                                 setForm({
-                                    fullName: "Demo User", email: `demo${Math.floor(Math.random() * 1000)}@stakewise.com`, phone: `98765${Math.floor(Math.random() * 90000)}`, dob: "1990-01-01",
+                                    fullName: "Demo User", email: "", phone: "", dob: "1990-01-01",
                                     address: "123 Wall Street", pan: "ABCDE1234F",
                                     bankAccount: "1234567890", ifscCode: "SBIN0001234",
                                     password: "Password@123", confirmPassword: "Password@123",

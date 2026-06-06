@@ -3,6 +3,7 @@ import { connectDB } from "@/lib/db";
 import Stock from "@/lib/models/Stock";
 import Portfolio from "@/lib/models/Portfolio";
 import User from "@/lib/models/User";
+import Watchlist from "@/lib/models/Watchlist";
 import { getCurrentUser } from "@/lib/auth";
 
 export async function GET(
@@ -20,6 +21,7 @@ export async function GET(
 
         let userBalance = 0;
         let userShares = 0;
+        let isInWatchlist = false;
 
         const user = await getCurrentUser();
         if (user) {
@@ -30,12 +32,19 @@ export async function GET(
             // Fetch Portfolio for this stock
             const portfolio = await Portfolio.findOne({ userId: user._id, stockId: id });
             if (portfolio) userShares = portfolio.shares;
+
+            // Fetch Watchlist
+            const watchlist = await Watchlist.findOne({ userId: user._id });
+            if (watchlist && watchlist.stocks.some((stockId: any) => stockId.toString() === id.toString())) {
+                isInWatchlist = true;
+            }
         }
 
         return NextResponse.json({
             ...stock,
             userBalance,
-            userShares
+            userShares,
+            isInWatchlist
         });
 
     } catch (error) {

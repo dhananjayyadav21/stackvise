@@ -279,7 +279,7 @@ export default function WalletClient({ balance, initialTransactions }: { balance
                                         </button>
                                     ))}
                                 </div>
-                                <Button disabled={loading} onClick={isDepositModalOpen ? handleDeposit : handleWithdraw} className={`w-full h-10 text-[10px] font-bold rounded-xl text-white ${isDepositModalOpen ? 'bg-emerald-500 hover:bg-emerald-600 shadow-emerald-500/20' : 'bg-[var(--text-primary)] hover:bg-[var(--text-primary)]/90 shadow-black/20'} shadow-lg mt-2`}>
+                                <Button disabled={loading} onClick={isDepositModalOpen ? handleDeposit : handleWithdraw} className={`w-full h-10 text-[10px] font-bold rounded-xl text-white ${isDepositModalOpen ? 'bg-emerald-500 hover:bg-emerald-600 shadow-emerald-500/20' : 'bg-red-500 hover:bg-red-600 shadow-red-500/20'} shadow-lg mt-2`}>
                                     {loading ? <Loader2 className="animate-spin" /> : isDepositModalOpen ? "Proceed to Payment" : "Confirm Withdrawal"}
                                 </Button>
                             </div>

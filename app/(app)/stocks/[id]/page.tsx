@@ -27,6 +27,7 @@ export default function StockDetailPage() {
     const [activeTab, setActiveTab] = useState<"BUY" | "SELL">("BUY");
     const [showSuggestion, setShowSuggestion] = useState(false);
     const [timeRange, setTimeRange] = useState("1Y");
+    const [isInWatchlist, setIsInWatchlist] = useState(false);
 
     const getFilteredHistory = () => {
         if (!stock) return [];
@@ -46,7 +47,26 @@ export default function StockDetailPage() {
 
     const fetchStock = () => {
         fetch(`/api/stocks/${params.id}`).then(res => { if (!res.ok) throw new Error("Not found"); return res.json(); })
-            .then(data => { setStock(data); setLoading(false); }).catch(err => { console.error(err); setLoading(false); });
+            .then(data => { setStock(data); setIsInWatchlist(data.isInWatchlist || false); setLoading(false); }).catch(err => { console.error(err); setLoading(false); });
+    };
+
+    const toggleWatchlist = async () => {
+        if (!stock) return;
+        try {
+            const action = isInWatchlist ? "REMOVE" : "ADD";
+            const res = await fetch("/api/watchlist", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ stockId: stock._id, action })
+            });
+            const data = await res.json();
+            if (!res.ok) throw new Error(data.error || "Failed to update watchlist");
+
+            setIsInWatchlist(!isInWatchlist);
+            showToast(!isInWatchlist ? "Added to watchlist" : "Removed from watchlist", "success");
+        } catch (error: any) {
+            showToast(error.message, "error");
+        }
     };
 
     useEffect(() => {
@@ -143,7 +163,20 @@ export default function StockDetailPage() {
                     <div className="flex items-center gap-4">
                         <div className="w-12 h-12 rounded-xl bg-[var(--bg-primary)] border border-[var(--border-color)] flex items-center justify-center text-xl shadow-sm">{stock.logo}</div>
                         <div>
-                            <h1 className="text-2xl font-extrabold tracking-tight text-[var(--text-primary)]">{stock.symbol}</h1>
+                            <div className="flex items-center gap-2">
+                                <h1 className="text-2xl font-extrabold tracking-tight text-[var(--text-primary)]">{stock.symbol}</h1>
+                                <button 
+                                    onClick={toggleWatchlist}
+                                    title={isInWatchlist ? "Remove from Watchlist" : "Add to Watchlist"}
+                                    className={`p-1.5 rounded-lg border transition-all ${
+                                        isInWatchlist 
+                                            ? "border-amber-500/30 bg-amber-500/5 text-amber-500 hover:bg-amber-500/10" 
+                                            : "border-[var(--border-color)] hover:bg-[var(--bg-primary)] text-[var(--text-secondary)] hover:text-amber-500"
+                                    }`}
+                                >
+                                    <Star size={14} fill={isInWatchlist ? "currentColor" : "none"} />
+                                </button>
+                            </div>
                             <p className="text-[10px] text-[var(--text-secondary)] font-medium mt-0.5">{stock.name}</p>
                         </div>
                     </div>

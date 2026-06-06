@@ -55,20 +55,20 @@ export default function LoginPage() {
                 
                 <CardHeader className="pt-8 pb-4 text-center space-y-2 relative">
                     {/* Demo Credentials Box */}
-                    <div className="absolute right-4 top-4 flex flex-col items-end gap-1">
-                        <div className="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Demo Access</div>
-                        <div 
-                            className="text-[11px] bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 px-2 py-1 rounded cursor-pointer hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors border border-slate-200 dark:border-slate-700"
-                            onClick={() => handleCopy("demo@stakewise.com")}
+                    <div className="absolute right-4 top-4 flex flex-col items-center gap-1 bg-indigo-500/5 p-2 rounded-xl border border-indigo-500/10">
+                        <div className="text-[9px] font-bold text-indigo-400 dark:text-indigo-300 uppercase tracking-wider mb-0.5">Demo Access</div>
+                        <button 
+                            type="button"
+                            className="text-[10px] bg-indigo-600 hover:bg-indigo-500 text-white px-2.5 py-1 rounded-lg font-bold transition-colors cursor-pointer"
+                            onClick={() => {
+                                setEmail("demo@abc.com");
+                                setPassword("Demo@1234");
+                                setToast("Demo credentials loaded!");
+                                setTimeout(() => setToast(""), 2000);
+                            }}
                         >
-                            demo@stakewise.com
-                        </div>
-                        <div 
-                            className="text-[11px] bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 px-2 py-1 rounded cursor-pointer hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors border border-slate-200 dark:border-slate-700"
-                            onClick={() => handleCopy("Demo@1234")}
-                        >
-                            Demo@1234
-                        </div>
+                            ⚡ Autofill Demo
+                        </button>
                     </div>
                     <div className="h-12 flex justify-center mb-4">
                         <Logo className="h-full" showTagline />

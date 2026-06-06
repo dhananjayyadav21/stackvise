@@ -21,6 +21,43 @@ export default function SIPClient({ initialSips, availableStocks }: { initialSip
     const [frequency, setFrequency] = useState<"MONTHLY" | "WEEKLY">("MONTHLY");
     const [day, setDay] = useState("1");
     const [isSubmitting, setIsSubmitting] = useState(false);
+    const [activeMenuId, setActiveMenuId] = useState<string | null>(null);
+
+    const handleToggleSipStatus = async (sipId: string, currentStatus: string) => {
+        try {
+            const nextStatus = currentStatus === "ACTIVE" ? "PAUSED" : "ACTIVE";
+            const res = await fetch("/api/sip", {
+                method: "PATCH",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ sipId, status: nextStatus })
+            });
+            const data = await res.json();
+            if (!res.ok) throw new Error(data.error);
+
+            setSips(sips.map(s => s._id === sipId ? { ...s, status: nextStatus } : s));
+            showToast(`SIP status updated to ${nextStatus}`, "success");
+            setActiveMenuId(null);
+        } catch (err: any) {
+            showToast(err.message, "error");
+        }
+    };
+
+    const handleDeleteSip = async (sipId: string) => {
+        if (!confirm("Are you sure you want to cancel this SIP?")) return;
+        try {
+            const res = await fetch(`/api/sip?sipId=${sipId}`, {
+                method: "DELETE"
+            });
+            const data = await res.json();
+            if (!res.ok) throw new Error(data.error);
+
+            setSips(sips.filter(s => s._id !== sipId));
+            showToast("SIP cancelled successfully", "success");
+            setActiveMenuId(null);
+        } catch (err: any) {
+            showToast(err.message, "error");
+        }
+    };
 
     const activeSips = sips.filter(s => s.status === "ACTIVE").length;
     const totalMonthlyInvestment = sips.filter(s => s.status === "ACTIVE").reduce((sum, s) => sum + (s.frequency === "WEEKLY" ? s.amount * 4 : s.amount), 0);
@@ -170,10 +207,30 @@ export default function SIPClient({ initialSips, availableStocks }: { initialSip
                                                     {sip.status}
                                                 </span>
                                             </td>
-                                            <td className="px-5 py-3 text-right">
-                                                <button className="p-1.5 text-[var(--text-secondary)] hover:text-[var(--text-primary)] bg-[var(--bg-sidebar)] rounded-md border border-[var(--border-color)] transition-colors">
+                                            <td className="px-5 py-3 text-right relative">
+                                                <button 
+                                                    onClick={() => setActiveMenuId(activeMenuId === sip._id ? null : sip._id)}
+                                                    className="p-1.5 text-[var(--text-secondary)] hover:text-[var(--text-primary)] bg-[var(--bg-sidebar)] rounded-md border border-[var(--border-color)] transition-colors"
+                                                >
                                                     <Settings2 size={14} />
                                                 </button>
+                                                {activeMenuId === sip._id && (
+                                                    <div className="absolute right-5 mt-1 w-32 bg-[var(--bg-card)] border border-[var(--border-color)] rounded-lg shadow-lg z-20 overflow-hidden text-left">
+                                                        <button 
+                                                            onClick={() => handleToggleSipStatus(sip._id, sip.status)}
+                                                            className="w-full px-3 py-2 text-left hover:bg-[var(--bg-primary)] transition-colors flex items-center gap-1.5 text-[var(--text-primary)] font-bold text-[10px]"
+                                                        >
+                                                            {sip.status === 'ACTIVE' ? <PauseCircle size={12} className="text-amber-500"/> : <PlayCircle size={12} className="text-emerald-500"/>}
+                                                            {sip.status === 'ACTIVE' ? 'Pause' : 'Resume'}
+                                                        </button>
+                                                        <button 
+                                                            onClick={() => handleDeleteSip(sip._id)}
+                                                            className="w-full px-3 py-2 text-left hover:bg-[var(--bg-primary)] text-red-500 transition-colors flex items-center gap-1.5 border-t border-[var(--border-color)] font-bold text-[10px]"
+                                                        >
+                                                            <XCircle size={12} /> Cancel SIP
+                                                        </button>
+                                                    </div>
+                                                )}
                                             </td>
                                         </tr>
                                     ))

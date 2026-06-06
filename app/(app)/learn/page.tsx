@@ -31,7 +31,7 @@ export default function LearnPage() {
                             key={d}
                             onClick={() => setFilter(d)}
                             className={`px-4 py-2 rounded-xl text-[10px] font-bold transition-all shadow-sm ${filter === d
-                                ? "bg-[var(--text-primary)] text-[var(--bg-background)] border border-transparent"
+                                ? "bg-[var(--text-primary)] text-[var(--bg-primary)] border border-transparent"
                                 : "bg-[var(--bg-sidebar)] text-[var(--text-secondary)] border border-[var(--border-color)] hover:border-indigo-500/50 hover:text-indigo-500"
                                 }`}
                         >

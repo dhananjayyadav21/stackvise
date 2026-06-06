@@ -51,7 +51,7 @@ export async function POST(request: Request) {
 
         if (action === "ADD") {
             // Prevent duplicates
-            if (!watchlist.stocks.includes(stockId)) {
+            if (!watchlist.stocks.some((id: any) => id.toString() === stockId.toString())) {
                 watchlist.stocks.push(stockId);
             }
         } else if (action === "REMOVE") {

@@ -53,3 +53,56 @@ export async function POST(req: Request) {
         return NextResponse.json({ error: error.message || "Failed to create SIP" }, { status: 500 });
     }
 }
+
+export async function PATCH(req: Request) {
+    try {
+        const user = await getCurrentUser();
+        if (!user) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+
+        const body = await req.json();
+        const { sipId, status } = body;
+
+        if (!sipId || !["ACTIVE", "PAUSED"].includes(status)) {
+            return NextResponse.json({ error: "Invalid parameters" }, { status: 400 });
+        }
+
+        await connectDB();
+
+        const sip = await SIP.findOne({ _id: sipId, userId: user._id });
+        if (!sip) {
+            return NextResponse.json({ error: "SIP not found" }, { status: 404 });
+        }
+
+        sip.status = status;
+        await sip.save();
+
+        return NextResponse.json({ success: true, status: sip.status });
+    } catch (error: any) {
+        return NextResponse.json({ error: error.message || "Failed to update SIP" }, { status: 500 });
+    }
+}
+
+export async function DELETE(req: Request) {
+    try {
+        const user = await getCurrentUser();
+        if (!user) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+
+        const { searchParams } = new URL(req.url);
+        const sipId = searchParams.get("sipId");
+
+        if (!sipId) {
+            return NextResponse.json({ error: "SIP ID is required" }, { status: 400 });
+        }
+
+        await connectDB();
+
+        const sip = await SIP.findOneAndDelete({ _id: sipId, userId: user._id });
+        if (!sip) {
+            return NextResponse.json({ error: "SIP not found" }, { status: 404 });
+        }
+
+        return NextResponse.json({ success: true, message: "SIP deleted successfully" });
+    } catch (error: any) {
+        return NextResponse.json({ error: error.message || "Failed to delete SIP" }, { status: 500 });
+    }
+}

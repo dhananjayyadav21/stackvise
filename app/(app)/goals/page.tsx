@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { useCurrency } from "@/components/CurrencyProvider";
-import { Plus, Target, CheckCircle2, AlertCircle, Clock, Home, Car, GraduationCap, Briefcase, Plane, HeartPulse, XCircle, Loader2 } from "lucide-react";
+import { Plus, Target, CheckCircle2, AlertCircle, Clock, Home, Car, GraduationCap, Briefcase, Plane, HeartPulse, XCircle, Loader2, Trash2 } from "lucide-react";
 import { motion } from "framer-motion";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -25,6 +25,11 @@ export default function GoalsPage() {
     const [formData, setFormData] = useState({ name: "", targetAmount: "", targetDate: "", icon: "target" });
     const { formatPrice } = useCurrency();
 
+    const [isFundOpen, setIsFundOpen] = useState(false);
+    const [isFunding, setIsFunding] = useState(false);
+    const [selectedGoal, setSelectedGoal] = useState<Goal | null>(null);
+    const [fundAmount, setFundAmount] = useState("");
+
     const fetchGoals = () => {
         fetch("/api/goals")
             .then(res => res.json())
@@ -33,6 +38,48 @@ export default function GoalsPage() {
                 setLoading(false);
             })
             .catch(() => setLoading(false));
+    };
+
+    const handleFundGoal = async () => {
+        if (!selectedGoal || !fundAmount || parseFloat(fundAmount) <= 0) return;
+        setIsFunding(true);
+        try {
+            const res = await fetch("/api/goals", {
+                method: "PATCH",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ goalId: selectedGoal._id, amountToFund: parseFloat(fundAmount) })
+            });
+            const data = await res.json();
+            if (res.ok) {
+                setIsFundOpen(false);
+                setFundAmount("");
+                setSelectedGoal(null);
+                fetchGoals();
+            } else {
+                alert(data.error || "Failed to fund goal");
+            }
+        } catch (e) {
+            console.error(e);
+        } finally {
+            setIsFunding(false);
+        }
+    };
+
+    const handleDeleteGoal = async (goalId: string) => {
+        if (!confirm("Are you sure you want to delete this goal? Any accumulated funds will be refunded to your wallet balance.")) return;
+        try {
+            const res = await fetch(`/api/goals?goalId=${goalId}`, {
+                method: "DELETE"
+            });
+            const data = await res.json();
+            if (res.ok) {
+                fetchGoals();
+            } else {
+                alert(data.error || "Failed to delete goal");
+            }
+        } catch (e) {
+            console.error(e);
+        }
     };
 
     useEffect(() => {
@@ -172,16 +219,40 @@ export default function GoalsPage() {
                                             <div className="text-right text-[9px] text-emerald-500 font-extrabold uppercase">{progress}% Funded</div>
                                         </div>
 
-                                        <div className="pt-3 border-t border-[var(--border-color)] grid grid-cols-2 gap-2 bg-[var(--bg-primary)]/50 -mx-4 -mb-4 p-4">
-                                            <div>
-                                                <span className="text-[9px] font-bold text-[var(--text-secondary)] uppercase tracking-wider block mb-0.5">Monthly SIP</span>
-                                                <span className="font-extrabold text-[10px] text-[var(--text-primary)] tabular-nums truncate block">{formatPrice(monthlyReq)}</span>
+                                        <div className="pt-3 border-t border-[var(--border-color)] bg-[var(--bg-primary)]/50 -mx-4 -mb-4 p-4 space-y-3">
+                                            <div className="grid grid-cols-2 gap-2">
+                                                <div>
+                                                    <span className="text-[9px] font-bold text-[var(--text-secondary)] uppercase tracking-wider block mb-0.5">Monthly SIP</span>
+                                                    <span className="font-extrabold text-[10px] text-[var(--text-primary)] tabular-nums truncate block">{formatPrice(monthlyReq)}</span>
+                                                </div>
+                                                <div className="text-right">
+                                                    <span className="text-[9px] font-bold text-[var(--text-secondary)] uppercase tracking-wider block mb-0.5">Probability</span>
+                                                    <span className={`font-extrabold text-[10px] tabular-nums block ${goal.status === 'ON_TRACK' ? 'text-emerald-500' : 'text-amber-500'}`}>
+                                                        {goal.status === 'ON_TRACK' ? '85%' : '42%'}
+                                                    </span>
+                                                </div>
                                             </div>
-                                            <div className="text-right">
-                                                <span className="text-[9px] font-bold text-[var(--text-secondary)] uppercase tracking-wider block mb-0.5">Probability</span>
-                                                <span className={`font-extrabold text-[10px] tabular-nums block ${goal.status === 'ON_TRACK' ? 'text-emerald-500' : 'text-amber-500'}`}>
-                                                    {goal.status === 'ON_TRACK' ? '85%' : '42%'}
-                                                </span>
+                                            <div className="flex gap-2 pt-2 border-t border-[var(--border-color)]/60">
+                                                <Button 
+                                                    onClick={(e) => {
+                                                        e.stopPropagation();
+                                                        setSelectedGoal(goal);
+                                                        setIsFundOpen(true);
+                                                    }}
+                                                    className="flex-1 h-8 rounded-lg text-[10px] font-bold bg-emerald-500 hover:bg-emerald-600 text-white shadow-sm"
+                                                >
+                                                    Add Funds
+                                                </Button>
+                                                <Button 
+                                                    onClick={(e) => {
+                                                        e.stopPropagation();
+                                                        handleDeleteGoal(goal._id);
+                                                    }}
+                                                    variant="outline"
+                                                    className="h-8 w-8 p-0 rounded-lg border-red-500/20 hover:bg-red-500/10 text-red-500 flex items-center justify-center"
+                                                >
+                                                    <Trash2 size={14} />
+                                                </Button>
                                             </div>
                                         </div>
                                     </CardContent>
@@ -230,6 +301,48 @@ export default function GoalsPage() {
                             </div>
                             <Button disabled={isCreating} onClick={handleCreateGoal} className="w-full h-10 text-xs font-bold rounded-xl text-white bg-emerald-500 hover:bg-emerald-600 shadow-lg shadow-emerald-500/20 mt-2">
                                 {isCreating ? <Loader2 className="animate-spin" /> : "Save Goal"}
+                            </Button>
+                        </div>
+                    </div>
+                </div>
+            )}
+
+            {isFundOpen && selectedGoal && (
+                <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm animate-fade-in-up">
+                    <div className="w-full max-w-sm bg-[var(--bg-card)] border border-[var(--border-color)] rounded-xl shadow-2xl overflow-hidden">
+                        <div className="p-4 border-b border-[var(--border-color)] bg-[var(--bg-sidebar)]/50 flex justify-between items-center">
+                            <h2 className="font-extrabold text-[var(--text-primary)] text-sm flex items-center gap-2">
+                                <Plus size={16} className="text-emerald-500" /> Fund Goal: {selectedGoal.name}
+                            </h2>
+                            <button onClick={() => { setIsFundOpen(false); setSelectedGoal(null); setFundAmount(""); }} className="text-[var(--text-secondary)] hover:text-[var(--text-primary)]">
+                                <XCircle size={18} />
+                            </button>
+                        </div>
+                        <div className="p-4 space-y-4">
+                            <div className="flex justify-between text-[10px] bg-[var(--bg-primary)] p-3 rounded-lg border border-[var(--border-color)]">
+                                <span className="text-[var(--text-secondary)] font-bold">Target:</span>
+                                <span className="font-extrabold text-[var(--text-primary)] tabular-nums">{formatPrice(selectedGoal.targetAmount)}</span>
+                            </div>
+                            <div className="flex justify-between text-[10px] bg-[var(--bg-primary)] p-3 rounded-lg border border-[var(--border-color)] mt-1">
+                                <span className="text-[var(--text-secondary)] font-bold">Currently Funded:</span>
+                                <span className="font-extrabold text-[var(--text-primary)] tabular-nums">{formatPrice(selectedGoal.currentAmount)}</span>
+                            </div>
+                            <div>
+                                <label className="text-[10px] font-bold text-[var(--text-secondary)] uppercase tracking-wider mb-1 block">Amount to Allocate</label>
+                                <input 
+                                    type="number" 
+                                    value={fundAmount} 
+                                    onChange={e => setFundAmount(e.target.value)} 
+                                    placeholder="0.00" 
+                                    className="w-full px-4 py-2.5 text-xs rounded-xl bg-[var(--bg-primary)] border border-[var(--border-color)] text-[var(--text-primary)] font-bold outline-none focus:border-emerald-500" 
+                                />
+                            </div>
+                            <Button 
+                                disabled={isFunding} 
+                                onClick={handleFundGoal} 
+                                className="w-full h-10 text-xs font-bold rounded-xl text-white bg-emerald-500 hover:bg-emerald-600 shadow-lg shadow-emerald-500/20 mt-2"
+                            >
+                                {isFunding ? <Loader2 className="animate-spin" /> : "Confirm Allocation"}
                             </Button>
                         </div>
                     </div>

@@ -557,4 +557,63 @@ An ETF (Exchange-Traded Fund) is a type of investment fund that is traded on sto
 Popular ETFs include **SPY** (tracks S&P 500) and **QQQ** (tracks Nasdaq 100).
         `
     },
+    {
+        id: "l10",
+        title: "The Power of Compound Interest",
+        description: "See how starting early and reinvesting your earnings can grow your wealth exponentially.",
+        category: "Basics",
+        duration: "6 min",
+        difficulty: "Beginner",
+        icon: "🌱",
+        content: `
+## Reinvesting Your Wealth: Compound Interest
+
+Compound interest is the interest you earn on interest. It is one of the most powerful concepts in personal finance, often described as a snowball rolling down a hill.
+
+### How Compounding Works
+When you invest, your money earns returns. If you leave those returns invested, they will earn returns of their own in the next period. 
+
+* **Simple Interest**: You earn returns only on your initial principal.
+* **Compound Interest**: You earn returns on your principal AND on all accumulated returns.
+
+### The Rule of 72
+A quick way to estimate when your money will double is to divide 72 by your annual interest/growth rate:
+\`Years to Double = 72 / Interest Rate\`
+*Example*: At a 10% annual return, your money doubles in about 7.2 years.
+
+### Start Early
+The longer your money has to compound, the larger it grows. Investing \$100/month starting at age 20 will result in a vastly larger portfolio by age 65 than starting at age 30, even though you only contributed for 10 more years.
+        `
+    },
+    {
+        id: "l11",
+        title: "Fundamental vs. Technical Analysis",
+        description: "Learn how to choose stocks using company financials vs. reading stock charts.",
+        category: "Analysis",
+        duration: "10 min",
+        difficulty: "Intermediate",
+        icon: "📊",
+        content: `
+## Evaluating Stocks: Fundamental vs. Technical
+
+How do you choose which stocks to buy? Analysts generally use two primary schools of thought: **Fundamental Analysis** and **Technical Analysis**.
+
+### 1. Fundamental Analysis
+Fundamental analysis focuses on determining a stock's *intrinsic value* by studying the underlying business.
+
+* **Key Metrics**: P/E ratio, Revenue growth, Debt levels, Profit margins.
+* **Goal**: Find high-quality companies that are undervalued by the market.
+* **Time Horizon**: Long-term (months to years).
+
+### 2. Technical Analysis
+Technical analysis ignores the underlying business and focuses purely on *price action* and *volume* charts.
+
+* **Key Concepts**: Support and Resistance, Moving Averages, RSI indicators.
+* **Goal**: Identify short-term patterns and trends to time entry/exit points.
+* **Time Horizon**: Short-term (minutes, days, or weeks).
+
+### Combined Approach
+Many successful investors use both: Fundamental analysis to choose **what** to buy, and Technical analysis to decide **when** to buy it.
+        `
+    },
 ];

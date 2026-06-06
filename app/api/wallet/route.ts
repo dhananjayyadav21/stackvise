@@ -44,9 +44,37 @@ export async function POST(request: Request) {
             return NextResponse.json({ message: "Deposit successful", balance: updatedUser.balance });
         }
 
-        // Future: Implement Withdraw
+        if (type === "WITHDRAW") {
+            console.log(`[Wallet] Processing withdrawal for user ${user._id}: $${amount}`);
 
-        return NextResponse.json({ error: "Invalid transaction type" }, { status: 400 });
+            const dbUser = await User.findById(user._id);
+            if (!dbUser) {
+                return NextResponse.json({ error: "User not found" }, { status: 404 });
+            }
+
+            if (dbUser.balance < amount) {
+                return NextResponse.json({ error: "Insufficient balance" }, { status: 400 });
+            }
+
+            const updatedUser = await User.findByIdAndUpdate(
+                user._id,
+                { $inc: { balance: -amount } },
+                { new: true }
+            );
+
+            console.log(`[Wallet] Updated user balance (withdraw): ${updatedUser?.balance}`);
+
+            await Transaction.create({
+                userId: user._id,
+                type: "WITHDRAW",
+                totalAmount: amount,
+                symbol: "USD",
+                status: "COMPLETED",
+                description: "Wallet Withdrawal"
+            });
+
+            return NextResponse.json({ message: "Withdrawal successful", balance: updatedUser.balance });
+        }
 
     } catch (error) {
         console.error("Wallet error:", error);

@@ -21,6 +21,7 @@ export default function Navbar({ onMenuClick }: NavbarProps) {
     };
     const [unreadCount, setUnreadCount] = useState(0);
     const [showNotifications, setShowNotifications] = useState(false);
+    const [userInitials, setUserInitials] = useState("DK");
 
     const fetchNotifications = async () => {
         try {
@@ -42,6 +43,18 @@ export default function Navbar({ onMenuClick }: NavbarProps) {
         // Listen for custom event to trigger immediate update
         const handleUpdate = () => fetchNotifications();
         window.addEventListener("notification-update", handleUpdate);
+
+        // Fetch current user details for dynamic initials
+        fetch("/api/auth/me")
+            .then(res => res.json())
+            .then(data => {
+                if (data.user?.fullName) {
+                    const names = data.user.fullName.split(" ");
+                    const initials = names.map((n: string) => n[0]).join("").toUpperCase().slice(0, 2);
+                    setUserInitials(initials);
+                }
+            })
+            .catch(() => {});
 
         return () => {
             clearInterval(interval);
@@ -189,7 +202,9 @@ export default function Navbar({ onMenuClick }: NavbarProps) {
                     {currency === "INR" ? "₹" : "$"}
                 </button>
 
-                <div
+                <Link
+                    href="/profile"
+                    title="View Profile"
                     style={{
                         width: 36,
                         height: 36,
@@ -202,10 +217,14 @@ export default function Navbar({ onMenuClick }: NavbarProps) {
                         fontWeight: 700,
                         color: "white",
                         marginLeft: 4,
+                        textDecoration: "none",
+                        cursor: "pointer",
+                        transition: "all 0.2s ease",
                     }}
+                    className="hover:scale-105"
                 >
-                    DK
-                </div>
+                    {userInitials}
+                </Link>
             </div>
         </header >
     );
