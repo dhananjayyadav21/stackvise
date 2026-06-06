@@ -27,6 +27,7 @@ export interface IUser extends Document {
     balance: number; // Legacy balance, transitioning to Wallet model
     kycStatus: "PENDING" | "VERIFIED" | "REJECTED" | "NOT_STARTED";
     riskProfile: "CONSERVATIVE" | "MODERATE" | "AGGRESSIVE" | "UNKNOWN";
+    watchlist: mongoose.Types.ObjectId[];
 }
 
 const UserSchema = new Schema<IUser>(
@@ -53,6 +54,7 @@ const UserSchema = new Schema<IUser>(
         balance: { type: Number, default: 10000 },
         kycStatus: { type: String, enum: ["PENDING", "VERIFIED", "REJECTED", "NOT_STARTED"], default: "NOT_STARTED" },
         riskProfile: { type: String, enum: ["CONSERVATIVE", "MODERATE", "AGGRESSIVE", "UNKNOWN"], default: "UNKNOWN" },
+        watchlist: [{ type: Schema.Types.ObjectId, ref: "Stock" }],
     },
     { timestamps: true }
 );

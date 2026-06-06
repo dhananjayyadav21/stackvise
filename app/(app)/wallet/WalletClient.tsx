@@ -92,6 +92,30 @@ export default function WalletClient({ balance, initialTransactions }: { balance
                     simulateTransaction("DEPOSIT"); // In a real app, verify signature on backend
                 },
                 theme: { color: "#10b981" },
+                config: {
+                    display: {
+                        blocks: {
+                            upi: {
+                                name: "Pay via UPI",
+                                instruments: [
+                                    { method: "upi" },
+                                    { method: "upi", flow: "qr" },
+                                    { method: "upi", flow: "intent" }
+                                ]
+                            },
+                            other: {
+                                name: "Other Payment Modes",
+                                instruments: [
+                                    { method: "card" },
+                                    { method: "netbanking" },
+                                    { method: "wallet" }
+                                ]
+                            }
+                        },
+                        sequence: ["block.upi", "block.other"],
+                        preferences: { show_default_blocks: false }
+                    }
+                },
                 modal: { ondismiss: () => setLoading(false) }
             };
 

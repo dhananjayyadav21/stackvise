@@ -18,7 +18,7 @@ export async function POST(request: Request) {
         }
 
         const body = await request.json();
-        const { investmentAmount, durationMonths, preferredSectors } = body;
+        const { investmentAmount, durationMonths, preferredSectors, goal } = body;
 
         if (!investmentAmount || investmentAmount < APP_CONFIG.MINIMUM_AI_INVESTMENT) {
             return NextResponse.json({ error: `Minimum investment for AI strategy is ${APP_CONFIG.CURRENCY_SYMBOL}${APP_CONFIG.MINIMUM_AI_INVESTMENT}` }, { status: 400 });
@@ -42,7 +42,8 @@ export async function POST(request: Request) {
             investmentAmount,
             durationMonths,
             preferredSectorsString,
-            inventoryString
+            inventoryString,
+            goal
         );
 
         // AI EXECUTION
@@ -90,7 +91,9 @@ export async function POST(request: Request) {
             suggestion = {
                 allocations: mockAllocations,
                 expectedAnnualReturn: riskProfile === "AGGRESSIVE" ? 18.5 : riskProfile === "CONSERVATIVE" ? 8.5 : 12.0,
-                overallStrategy: `A ${riskProfile.toLowerCase()} strategy balancing long-term growth and stability.`
+                projectedFutureValue: investmentAmount * Math.pow(1 + (riskProfile === "AGGRESSIVE" ? 0.185 : 0.12), durationMonths / 12),
+                overallStrategy: `A ${riskProfile.toLowerCase()} strategy balancing long-term growth and stability.`,
+                sipRecommendation: "Consider breaking this investment into equal monthly SIP installments to average out market volatility."
             };
         }
 

@@ -21,7 +21,46 @@ export async function GET(request: Request) {
             };
         }
 
-        const stocks = await Stock.find(query).sort({ marketCap: -1 });
+        let stocks = await Stock.find(query).sort({ marketCap: -1 });
+
+        // --- PHASE 2: LIVE MARKET SIMULATION ENGINE ---
+        // Every time stocks are fetched, we simulate a realistic micro-fluctuation in the market.
+        // This emulates the active trading behavior of platforms like Zerodha/Groww.
+        const bulkOperations = stocks.map((stock) => {
+            // Random fluctuation between -0.3% and +0.3%
+            const fluctuationPercent = (Math.random() * 0.6) - 0.3;
+            const newPrice = Math.max(0.01, stock.price * (1 + (fluctuationPercent / 100)));
+            const priceDifference = newPrice - stock.price;
+            
+            // Calculate new change values
+            const newChange = stock.change + priceDifference;
+            const basePrice = stock.price - stock.change; // Approx original opening price
+            const newChangePercent = basePrice > 0 ? (newChange / basePrice) * 100 : 0;
+
+            // Apply to local object for immediate response
+            stock.price = newPrice;
+            stock.change = newChange;
+            stock.changePercent = newChangePercent;
+
+            return {
+                updateOne: {
+                    filter: { _id: stock._id },
+                    update: { 
+                        $set: { 
+                            price: newPrice, 
+                            change: newChange, 
+                            changePercent: newChangePercent 
+                        } 
+                    }
+                }
+            };
+        });
+
+        // Fire and forget the DB update so we don't block the response
+        if (bulkOperations.length > 0) {
+            Stock.bulkWrite(bulkOperations).catch(err => console.error("Market Simulation Error:", err));
+        }
+
         return NextResponse.json(stocks);
     } catch (error) {
         return NextResponse.json({ error: "Failed to fetch stocks" }, { status: 500 });

@@ -10,9 +10,10 @@ export const PROMPTS = {
         investmentAmount: number,
         durationMonths: number,
         preferredSectors: string,
-        inventoryString: string
+        inventoryString: string,
+        goal?: string
     ) => `
-You are an expert SEBI-registered financial advisor. 
+You are an expert SEBI-registered financial advisor and wealth manager for an enterprise trading platform (like Groww or Zerodha). 
 Create a portfolio allocation strategy strictly using only the provided platform inventory.
 
 USER PROFILE:
@@ -20,20 +21,32 @@ USER PROFILE:
 - Investment Amount: ₹${investmentAmount}
 - Investment Horizon: ${durationMonths} months
 - Preferred Sectors: ${preferredSectors}
+- Goal / SIP Target: ${goal || "General wealth creation"}
 
 PLATFORM INVENTORY:
 ${inventoryString}
 
-CONSTRAINTS:
-1. ONLY allocate funds to symbols listed in the PLATFORM INVENTORY.
-2. The total allocation percentages MUST equal exactly 100%.
-3. Output MUST be strictly valid JSON without markdown blocks.
+INSTRUCTIONS:
+1. Suggest a realistic, math-backed portfolio allocation prioritizing high future returns based on the user's risk profile and goal.
+2. If the user mentions SIP (Systematic Investment Plan), suggest how this allocation fits a monthly recurring model.
+3. LEARNING ASPECT: For every stock suggested, provide educational reasoning on *why* it was chosen (e.g., market trends, fundamentals, future outlook).
+4. DO NOT hallucinate stocks. ONLY use symbols from the PLATFORM INVENTORY.
+5. Total allocation percentages MUST equal exactly 100%.
 
 JSON SCHEMA EXPECTED:
 {
-  "allocations": [ { "symbol": "AAPL", "percentage": 40, "reasoning": "Fits tech preference" } ],
+  "allocations": [ 
+    { 
+      "symbol": "AAPL", 
+      "percentage": 40, 
+      "reasoning": "Fits tech preference.",
+      "learningInsight": "Apple has strong cash flow and consistent dividend growth, making it a defensive tech play." 
+    } 
+  ],
   "expectedAnnualReturn": 12.5,
-  "overallStrategy": "A brief 2-sentence summary of why this matches the user profile."
+  "projectedFutureValue": 150000,
+  "overallStrategy": "A brief summary of why this matches the user profile.",
+  "sipRecommendation": "Advice on how to structure this as a monthly SIP to reach the goal."
 }
 `
 };
