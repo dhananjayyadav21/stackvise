@@ -24,6 +24,7 @@ export async function GET(request: Request) {
 
         let totalInvested = 0;
         let currentValue = 0;
+        let totalDayChange = 0;
 
         const enrichedPortfolio = await Promise.all(portfolioItems.map(async (item) => {
             const stock = await Stock.findById(item.stockId).select("name price symbol change changePercent").lean();
@@ -31,9 +32,11 @@ export async function GET(request: Request) {
 
             const value = item.shares * stock.price;
             const invested = item.shares * item.averageBuyPrice;
+            const dayChange = item.shares * (stock.change || 0);
 
             totalInvested += invested;
             currentValue += value;
+            totalDayChange += dayChange;
 
             return {
                 stockId: item.stockId,
@@ -44,7 +47,8 @@ export async function GET(request: Request) {
                 currentPrice: stock.price,
                 currentValue: value,
                 gainLoss: value - invested,
-                gainLossPercent: invested > 0 ? ((value - invested) / invested) * 100 : 0
+                gainLossPercent: invested > 0 ? ((value - invested) / invested) * 100 : 0,
+                dayChange: dayChange
             };
         }));
 
@@ -58,12 +62,16 @@ export async function GET(request: Request) {
             .lean();
 
         const totalGainLoss = currentValue - totalInvested;
+        const oneDayReturn = totalDayChange;
+        const oneDayPercent = currentValue > 0 ? (totalDayChange / currentValue) * 100 : 0;
 
         return NextResponse.json({
             balance,
             totalInvested,
             currentValue,
             totalGainLoss,
+            oneDayReturn,
+            oneDayPercent,
             portfolio: validPortfolio,
             recentActivity: transactions
         });

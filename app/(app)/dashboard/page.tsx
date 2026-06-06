@@ -56,6 +56,17 @@ interface DashboardData {
     totalGainLoss: number;
     portfolio: PortfolioItem[];
     recentActivity: Transaction[];
+    oneDayReturn: number;
+    oneDayPercent: number;
+}
+
+interface GoalItem {
+    _id: string;
+    name: string;
+    targetAmount: number;
+    currentAmount: number;
+    icon: string;
+    color?: string;
 }
 
 const generateChartData = (currentValue: number, balance: number) => {
@@ -79,21 +90,22 @@ const generateChartData = (currentValue: number, balance: number) => {
     return data;
 };
 
-const mockGoals = [
-    { id: 1, name: "Retirement", target: 50000, current: 15000, color: "bg-indigo-500" },
-    { id: 2, name: "Emergency Fund", target: 10000, current: 9500, color: "bg-emerald-500" },
-];
+// Mock goals removed.
 
 export default function DashboardPage() {
     const [data, setData] = useState<DashboardData | null>(null);
+    const [goals, setGoals] = useState<GoalItem[]>([]);
     const [loading, setLoading] = useState(true);
     const { formatPrice } = useCurrency();
 
     useEffect(() => {
-        fetch("/api/portfolio")
-            .then((res) => res.json())
-            .then((data) => {
-                setData(data);
+        Promise.all([
+            fetch("/api/portfolio").then(res => res.json()),
+            fetch("/api/goals").then(res => res.json())
+        ])
+            .then(([portfolioData, goalsData]) => {
+                if (!portfolioData.error) setData(portfolioData);
+                if (Array.isArray(goalsData)) setGoals(goalsData);
                 setLoading(false);
             })
             .catch((err) => {
@@ -115,8 +127,8 @@ export default function DashboardPage() {
     const chartData = generateChartData(data.currentValue, data.balance);
     const totalNetWorth = data.currentValue + data.balance;
     const isPositive = data.totalGainLoss >= 0;
-    const oneDayReturn = Math.random() * 100; // Mock 1D return for Tier-1 feel
-    const oneDayPercent = (oneDayReturn / totalNetWorth) * 100;
+    const oneDayReturn = data.oneDayReturn || 0;
+    const oneDayPercent = data.oneDayPercent || 0;
 
     const containerVariants: Variants = {
         hidden: { opacity: 0 },
@@ -295,18 +307,26 @@ export default function DashboardPage() {
                                 <Plus size={14} className="text-[var(--text-secondary)] hover:text-indigo-500 transition-colors cursor-pointer" />
                             </h3>
                             <div className="space-y-3">
-                                {mockGoals.map(goal => (
-                                    <div key={goal.id} className="p-3 rounded-xl bg-[var(--bg-primary)] border border-[var(--border-color)]">
-                                        <div className="flex justify-between text-[10px] mb-2">
-                                            <span className="font-bold text-[var(--text-primary)]">{goal.name}</span>
-                                            <span className="text-[var(--text-secondary)] font-bold">{Math.round((goal.current/goal.target)*100)}%</span>
-                                        </div>
-                                        <div className="h-1 w-full bg-[var(--border-color)] rounded-full overflow-hidden mb-2">
-                                            <div className={`h-full ${goal.color} rounded-full`} style={{ width: `${(goal.current/goal.target)*100}%` }}></div>
-                                        </div>
-                                        <p className="text-[10px] text-[var(--text-secondary)] font-bold text-right tabular-nums">{formatPrice(goal.current)} <span className="opacity-50">/ {formatPrice(goal.target)}</span></p>
-                                    </div>
-                                ))}
+                                {goals.length === 0 ? (
+                                    <div className="p-3 text-center text-[10px] text-[var(--text-secondary)]">No goals set yet.</div>
+                                ) : (
+                                    goals.slice(0, 3).map((goal, index) => {
+                                        const colors = ["bg-indigo-500", "bg-emerald-500", "bg-purple-500"];
+                                        const color = colors[index % colors.length];
+                                        return (
+                                            <div key={goal._id} className="p-3 rounded-xl bg-[var(--bg-primary)] border border-[var(--border-color)]">
+                                                <div className="flex justify-between text-[10px] mb-2">
+                                                    <span className="font-bold text-[var(--text-primary)]">{goal.name}</span>
+                                                    <span className="text-[var(--text-secondary)] font-bold">{Math.round((goal.currentAmount/goal.targetAmount)*100) || 0}%</span>
+                                                </div>
+                                                <div className="h-1 w-full bg-[var(--border-color)] rounded-full overflow-hidden mb-2">
+                                                    <div className={`h-full ${color} rounded-full`} style={{ width: `${Math.min((goal.currentAmount/goal.targetAmount)*100, 100)}%` }}></div>
+                                                </div>
+                                                <p className="text-[10px] text-[var(--text-secondary)] font-bold text-right tabular-nums">{formatPrice(goal.currentAmount)} <span className="opacity-50">/ {formatPrice(goal.targetAmount)}</span></p>
+                                            </div>
+                                        );
+                                    })
+                                )}
                             </div>
                         </motion.div>
 

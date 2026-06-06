@@ -5,10 +5,10 @@ import User from "@/lib/models/User";
 import Stock from "@/lib/models/Stock";
 import { APP_CONFIG } from "@/lib/config/constants";
 import { PROMPTS } from "@/lib/config/prompts";
-import OpenAI from "openai";
+import { GoogleGenerativeAI } from "@google/generative-ai";
 
-// Initialize OpenAI conditionally
-const openai = process.env.OPENAI_API_KEY ? new OpenAI({ apiKey: process.env.OPENAI_API_KEY }) : null;
+// Initialize Gemini conditionally
+const genAI = process.env.GEMINI_API_KEY ? new GoogleGenerativeAI(process.env.GEMINI_API_KEY) : null;
 
 export async function POST(request: Request) {
     try {
@@ -48,27 +48,25 @@ export async function POST(request: Request) {
         // AI EXECUTION
         let suggestion;
 
-        if (openai) {
+        if (genAI) {
             try {
-                const aiResponse = await openai.chat.completions.create({
-                    model: "gpt-4-turbo",
-                    response_format: { type: "json_object" },
-                    messages: [
-                        { role: "system", content: systemPrompt }
-                    ]
+                const model = genAI.getGenerativeModel({ 
+                    model: "gemini-1.5-flash", 
+                    generationConfig: { responseMimeType: "application/json" } 
                 });
                 
-                const content = aiResponse.choices[0]?.message?.content;
+                const result = await model.generateContent(systemPrompt);
+                const content = result.response.text();
                 if (!content) throw new Error("Empty AI response");
                 
                 suggestion = JSON.parse(content);
             } catch (err) {
-                console.error("OpenAI Execution Error, falling back to heuristic mock:", err);
+                console.error("Gemini Execution Error, falling back to heuristic mock:", err);
                 // Fallback will run below
             }
         }
 
-        // FALLBACK: Run Programmatic Mock if OpenAI is not configured or fails
+        // FALLBACK: Run Programmatic Mock if Gemini is not configured or fails
         if (!suggestion) {
             let mockAllocations: any[] = [];
             let remaining = 100;

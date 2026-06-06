@@ -41,7 +41,7 @@ export function Logo({ className, showTagline = false }: { className?: string; s
                 fontFamily="sans-serif"
                 fontSize="24"
                 fontWeight="bold"
-                fill="var(--text-primary)"
+                fill={theme === "dark" ? "#ffffff" : "#000000"}
             >
                 Stake
             </text>
