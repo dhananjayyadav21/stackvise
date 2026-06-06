@@ -1,26 +1,29 @@
-import { clsx, type ClassValue } from "clsx";
-import { twMerge } from "tailwind-merge";
+import { type ClassValue, clsx } from "clsx"
+import { twMerge } from "tailwind-merge"
 
 export function cn(...inputs: ClassValue[]) {
-    return twMerge(clsx(inputs));
+  return twMerge(clsx(inputs))
 }
 
-export function formatCurrency(value: number): string {
-    return new Intl.NumberFormat("en-US", {
-        style: "currency",
-        currency: "USD",
-        minimumFractionDigits: 2,
-    }).format(value);
-}
-
-export function formatPercent(value: number): string {
-    const sign = value >= 0 ? "+" : "";
-    return `${sign}${value.toFixed(2)}%`;
-}
-
-export function formatCompact(value: number): string {
+export function formatCompact(number: number) {
     return new Intl.NumberFormat("en-US", {
         notation: "compact",
         maximumFractionDigits: 1,
-    }).format(value);
+    }).format(number);
+}
+
+export function formatPercent(number: number) {
+    return `${number >= 0 ? "+" : ""}${number.toFixed(2)}%`;
+}
+
+export function formatCurrency(number: number, currency: string = "INR") {
+    return new Intl.NumberFormat("en-IN", {
+        style: "currency",
+        currency: currency,
+        maximumFractionDigits: 2,
+    }).format(number);
+}
+
+export function formatPrice(number: number, currency: string = "INR") {
+    return formatCurrency(number, currency);
 }

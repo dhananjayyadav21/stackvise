@@ -2,8 +2,9 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { Logo } from "@/components/Logo";
-import { Mail, ArrowLeft, Check } from "lucide-react";
+import { Mail, ArrowLeft, CheckCircle2, Loader2 } from "lucide-react";
+import { Card, CardContent, CardHeader } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
 
 export default function ForgotPasswordPage() {
     const [email, setEmail] = useState("");
@@ -36,54 +37,73 @@ export default function ForgotPasswordPage() {
     };
 
     return (
-        <div style={{ minHeight: "100vh", display: "flex", alignItems: "center", justifyContent: "center", background: "var(--gradient-hero)", padding: 24 }}>
-            <div className="glass animate-fade-in-up" style={{ width: "100%", maxWidth: 420, padding: 40, borderRadius: 24 }}>
-                <div style={{ textAlign: "center", marginBottom: 32 }}>
-                    <div style={{ height: 50, display: "flex", justifyContent: "center" }}>
-                        <Logo className="h-full" />
+        <div className="min-h-screen flex items-center justify-center bg-slate-50 dark:bg-[#0B132B] p-4 font-sans selection:bg-emerald-500/30">
+            <Card className="w-full max-w-md bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800 shadow-2xl animate-fade-in-up relative overflow-hidden">
+                <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-indigo-500 via-emerald-500 to-indigo-500" />
+                
+                <CardHeader className="pt-8 pb-4 text-center space-y-2">
+                    <div className="mx-auto w-12 h-12 bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl flex items-center justify-center mb-2 shadow-inner">
+                        <Mail className="text-indigo-400" size={24} />
                     </div>
-                </div>
+                    {sent ? (
+                        <>
+                            <h1 className="text-2xl font-extrabold text-slate-900 dark:text-white tracking-tight">Check Your Email</h1>
+                            <p className="text-slate-500 dark:text-slate-400 text-sm px-4">If an account with <span className="text-emerald-400 font-bold">{email}</span> exists, we've sent a password reset link.</p>
+                        </>
+                    ) : (
+                        <>
+                            <h1 className="text-2xl font-extrabold text-slate-900 dark:text-white tracking-tight">Forgot Password?</h1>
+                            <p className="text-slate-500 dark:text-slate-400 text-sm">Enter your email and we'll send you a reset link.</p>
+                        </>
+                    )}
+                </CardHeader>
 
-                {sent ? (
-                    <div style={{ textAlign: "center" }}>
-                        <div style={{ width: 64, height: 64, borderRadius: "50%", background: "var(--green)", display: "flex", alignItems: "center", justifyContent: "center", margin: "0 auto 24px" }}>
-                            <Check size={32} color="white" />
-                        </div>
-                        <h1 style={{ fontSize: 22, fontWeight: 800, color: "var(--text-primary)", marginBottom: 8 }}>Check Your Email</h1>
-                        <p style={{ color: "var(--text-secondary)", fontSize: 14, marginBottom: 24 }}>If an account with <strong>{email}</strong> exists, we&apos;ve sent a password reset link.</p>
-                        <Link href="/login" style={{ color: "var(--accent)", fontWeight: 600, textDecoration: "none", fontSize: 14 }}>
-                            <ArrowLeft size={16} style={{ display: "inline", verticalAlign: "text-bottom", marginRight: 4 }} /> Back to Login
-                        </Link>
-                    </div>
-                ) : (
-                    <>
-                        <h1 style={{ fontSize: 22, fontWeight: 800, color: "var(--text-primary)", marginBottom: 4 }}>Forgot Password?</h1>
-                        <p style={{ color: "var(--text-secondary)", fontSize: 14, marginBottom: 24 }}>Enter your email and we&apos;ll send you a reset link.</p>
-
-                        {error && (
-                            <div style={{ padding: "12px 16px", borderRadius: 12, background: "var(--red-bg)", color: "var(--red)", fontSize: 13, fontWeight: 500, marginBottom: 16 }}>
-                                {error}
-                            </div>
-                        )}
-
-                        <form onSubmit={handleSubmit} style={{ display: "flex", flexDirection: "column", gap: 16 }}>
-                            <div style={{ position: "relative" }}>
-                                <Mail size={18} style={{ position: "absolute", left: 14, top: "50%", transform: "translateY(-50%)", color: "var(--text-muted)" }} />
-                                <input type="email" placeholder="Email address" value={email} onChange={(e) => setEmail(e.target.value)} required style={{ width: "100%", padding: "14px 14px 14px 42px", borderRadius: 12, border: "1px solid var(--border-color)", background: "var(--bg-primary)", color: "var(--text-primary)", fontSize: 14, outline: "none" }} />
-                            </div>
-                            <button type="submit" disabled={loading} style={{ width: "100%", padding: 14, borderRadius: 12, border: "none", background: "var(--gradient-card)", color: "white", fontSize: 15, fontWeight: 700, cursor: loading ? "not-allowed" : "pointer", opacity: loading ? 0.7 : 1 }}>
-                                {loading ? "Sending..." : "Send Reset Link"}
-                            </button>
-                        </form>
-
-                        <p style={{ textAlign: "center", marginTop: 24, fontSize: 14 }}>
-                            <Link href="/login" style={{ color: "var(--accent)", fontWeight: 600, textDecoration: "none" }}>
-                                <ArrowLeft size={14} style={{ display: "inline", verticalAlign: "text-bottom", marginRight: 4 }} /> Back to Login
+                <CardContent className="px-8 pb-8">
+                    {sent ? (
+                        <div className="flex flex-col items-center mt-4">
+                            <CheckCircle2 size={64} className="text-emerald-500 mb-8" />
+                            <Link href="/login" className="w-full">
+                                <Button variant="secondary" className="w-full h-12 text-sm font-bold bg-slate-50 dark:bg-slate-950 text-slate-700 dark:text-slate-300 hover:text-slate-900 dark:text-white border-slate-200 dark:border-slate-800">
+                                    <ArrowLeft size={16} className="mr-2" /> Back to Login
+                                </Button>
                             </Link>
-                        </p>
-                    </>
-                )}
-            </div>
+                        </div>
+                    ) : (
+                        <form onSubmit={handleSubmit} className="space-y-6 mt-4">
+                            {error && (
+                                <div className="p-3 rounded-xl bg-red-500/10 border border-red-500/20 text-red-500 text-sm font-bold text-center">
+                                    {error}
+                                </div>
+                            )}
+
+                            <div>
+                                <label className="text-xs font-bold text-slate-500 uppercase tracking-wider mb-2 block">Email Address</label>
+                                <div className="relative">
+                                    <Mail size={18} className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-500" />
+                                    <input 
+                                        type="email" 
+                                        placeholder="name@example.com" 
+                                        value={email} 
+                                        onChange={(e) => setEmail(e.target.value)} 
+                                        required 
+                                        className="w-full pl-11 pr-4 py-3 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-slate-900 dark:text-white outline-none focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 transition-all text-sm font-medium" 
+                                    />
+                                </div>
+                            </div>
+
+                            <Button type="submit" disabled={loading} className="w-full h-12 text-sm font-bold bg-indigo-600 hover:bg-indigo-500 text-slate-900 dark:text-white shadow-lg shadow-indigo-500/20">
+                                {loading ? <Loader2 className="animate-spin" size={18} /> : "Send Reset Link"}
+                            </Button>
+
+                            <div className="text-center pt-2">
+                                <Link href="/login" className="inline-flex items-center text-sm font-medium text-slate-500 hover:text-indigo-400 transition-colors">
+                                    <ArrowLeft size={14} className="mr-1.5" /> Back to Login
+                                </Link>
+                            </div>
+                        </form>
+                    )}
+                </CardContent>
+            </Card>
         </div>
     );
 }

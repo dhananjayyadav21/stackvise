@@ -12,7 +12,7 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
             <Sidebar open={sidebarOpen} onClose={() => setSidebarOpen(false)} />
             <div className="lg:pl-[260px] min-h-screen flex flex-col transition-all duration-300">
                 <Navbar onMenuClick={() => setSidebarOpen(true)} />
-                <main style={{ padding: "24px", maxWidth: 1400, margin: "0 auto" }}>
+                <main className="flex-1 w-full">
                     {children}
                 </main>
             </div>

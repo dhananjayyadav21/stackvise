@@ -51,25 +51,25 @@ export default function UsersPage() {
         <div className="space-y-6 animate-fade-in">
             <div className="flex justify-between items-center">
                 <div>
-                    <h1 className="text-3xl font-bold text-gray-900">User Management</h1>
-                    <p className="text-gray-500">View and manage platform users</p>
+                    <h1 className="text-3xl font-bold tracking-tight text-[var(--text-primary)]">User Management</h1>
+                    <p className="text-[var(--text-secondary)] mt-1">View and manage platform users</p>
                 </div>
-                <div className="bg-white rounded-xl shadow-sm border border-gray-200 px-4 py-2 flex items-center gap-2 w-64">
-                    <Search size={18} className="text-gray-400" />
+                <div className="bg-[var(--bg-sidebar)] rounded-xl shadow-sm border border-[var(--border-color)] px-4 py-2 flex items-center gap-2 w-64">
+                    <Search size={18} className="text-[var(--text-secondary)]" />
                     <input
                         type="text"
                         placeholder="Search users..."
-                        className="bg-transparent outline-none text-sm w-full"
+                        className="bg-transparent outline-none text-[var(--text-primary)] text-sm w-full"
                         value={search}
                         onChange={(e) => setSearch(e.target.value)}
                     />
                 </div>
             </div>
 
-            <div className="bg-white rounded-3xl border border-gray-200 shadow-sm overflow-hidden">
+            <div className="bg-[var(--bg-card)] rounded-2xl border border-[var(--border-color)] shadow-sm overflow-hidden">
                 <div className="overflow-x-auto">
                     <table className="w-full text-left text-sm">
-                        <thead className="bg-gray-50 text-gray-500 font-medium border-b border-gray-100">
+                        <thead className="bg-[var(--bg-sidebar)] text-[var(--text-secondary)] font-bold border-b border-[var(--border-color)] uppercase text-xs tracking-wider">
                             <tr>
                                 <th className="px-6 py-4">User</th>
                                 <th className="px-6 py-4">Role</th>
@@ -78,17 +78,17 @@ export default function UsersPage() {
                                 <th className="px-6 py-4">Joined</th>
                             </tr>
                         </thead>
-                        <tbody className="divide-y divide-gray-100 text-gray-900">
+                        <tbody className="divide-y divide-[var(--border-color)] text-[var(--text-primary)] font-medium">
                             {filteredUsers.map((user) => (
-                                <tr key={user._id} className="hover:bg-gray-50/50 transition-colors">
+                                <tr key={user._id} className="hover:bg-[var(--bg-primary)]/50 transition-colors">
                                     <td className="px-6 py-4">
                                         <div className="flex items-center gap-3">
-                                            <div className="w-10 h-10 rounded-full bg-indigo-100 flex items-center justify-center text-indigo-600 font-bold">
+                                            <div className="w-10 h-10 rounded-xl bg-indigo-500/10 flex items-center justify-center text-indigo-500 font-bold border border-indigo-500/20">
                                                 {user.fullName[0]}
                                             </div>
                                             <div>
-                                                <p className="font-bold text-gray-900">{user.fullName}</p>
-                                                <p className="text-xs text-gray-500">{user.email}</p>
+                                                <p className="font-bold text-[var(--text-primary)]">{user.fullName}</p>
+                                                <p className="text-xs text-[var(--text-secondary)]">{user.email}</p>
                                             </div>
                                         </div>
                                     </td>
@@ -121,7 +121,7 @@ export default function UsersPage() {
                                             </span>
                                         )}
                                     </td>
-                                    <td className="px-6 py-4 text-gray-500">
+                                    <td className="px-6 py-4 text-[var(--text-secondary)]">
                                         {new Date(user.createdAt).toLocaleDateString()}
                                     </td>
                                 </tr>
@@ -130,7 +130,7 @@ export default function UsersPage() {
                     </table>
                 </div>
                 {filteredUsers.length === 0 && (
-                    <div className="p-8 text-center text-gray-500">No users found.</div>
+                    <div className="p-8 text-center text-[var(--text-secondary)]">No users found.</div>
                 )}
             </div>
         </div>

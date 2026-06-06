@@ -24,9 +24,12 @@ export async function POST(req: NextRequest) {
 
         await connectDB();
 
-        const existing = await User.findOne({ email: parsed.data.email });
+        const existing = await User.findOne({ $or: [{ email: parsed.data.email }, { phone: parsed.data.phone }] });
         if (existing) {
-            return NextResponse.json({ error: "An account with this email already exists." }, { status: 409 });
+            if (existing.email === parsed.data.email) {
+                return NextResponse.json({ error: "An account with this email already exists." }, { status: 409 });
+            }
+            return NextResponse.json({ error: "An account with this phone number already exists." }, { status: 409 });
         }
 
         const hashedPassword = await hashPassword(parsed.data.password);

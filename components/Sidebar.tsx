@@ -12,13 +12,21 @@ import {
     X,
     Wallet,
     Shield,
+    Star,
+    Target,
+    CalendarClock,
+    Sparkles,
 } from "lucide-react";
 import { Logo } from "./Logo";
 
 const navItems = [
     { href: "/dashboard", label: "Dashboard", icon: LayoutDashboard },
-    { href: "/stocks", label: "Stocks", icon: TrendingUp },
-    { href: "/deposit", label: "Deposit", icon: Wallet },
+    { href: "/stocks", label: "Market", icon: TrendingUp },
+    { href: "/watchlist", label: "Watchlist", icon: Star },
+    { href: "/goals", label: "Goals", icon: Target },
+    { href: "/sip", label: "SIP", icon: CalendarClock },
+    { href: "/wallet", label: "Wallet", icon: Wallet },
+    { href: "/advisor", label: "AI Advisor", icon: Sparkles },
     { href: "/learn", label: "Learn", icon: BookOpen },
     { href: "/profile", label: "Profile", icon: UserCircle },
 ];

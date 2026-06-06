@@ -3,10 +3,9 @@
 import Link from "next/link";
 import { useState } from "react";
 import { Logo } from "@/components/Logo";
-import {
-    Mail, Lock, User, ArrowRight, ArrowLeft, Eye, EyeOff,
-    Phone, Calendar, MapPin, CreditCard, Building, FileText, Check, Shield
-} from "lucide-react";
+import { Mail, Lock, User, ArrowRight, ArrowLeft, Eye, EyeOff, Phone, Calendar, MapPin, CreditCard, Building, FileText, CheckCircle2, Shield, Loader2 } from "lucide-react";
+import { Card, CardContent } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
 
 const STEPS = ["Personal", "Identity", "Banking", "Security"];
 
@@ -46,217 +45,222 @@ export default function SignupPage() {
         } else if (step === 2) {
             if (!form.bankAccount.trim()) errs.bankAccount = ["Bank account is required"];
             if (!form.ifscCode.trim()) errs.ifscCode = ["IFSC code is required"];
+        } else if (step === 3) {
+            const hasUpper = /[A-Z]/.test(form.password);
+            const hasLower = /[a-z]/.test(form.password);
+            const hasNum = /[0-9]/.test(form.password);
+            const hasSpec = /[^A-Za-z0-9]/.test(form.password);
+            const isLong = form.password.length >= 8;
+
+            if (!isLong || !hasUpper || !hasLower || !hasNum || !hasSpec) {
+                errs.password = ["Password does not meet complexity requirements."];
+            }
+            if (form.password !== form.confirmPassword) {
+                errs.confirmPassword = ["Passwords do not match."];
+            }
         }
         setFieldErrors(errs);
         return Object.keys(errs).length === 0;
     };
 
-    const nextStep = () => {
-        if (validateStep()) setStep(step + 1);
-    };
+    const nextStep = () => { if (validateStep()) setStep(step + 1); };
 
     const handleSubmit = async () => {
-        setLoading(true);
-        setError("");
+        setLoading(true); setError("");
         try {
             const res = await fetch("/api/auth/signup", {
-                method: "POST",
-                headers: { "Content-Type": "application/json" },
+                method: "POST", headers: { "Content-Type": "application/json" },
                 body: JSON.stringify(form),
             });
             const data = await res.json();
             if (!res.ok) {
-                if (data.errors) setFieldErrors(data.errors);
+                if (data.errors) {
+                    setFieldErrors(data.errors);
+                }
                 setError(data.error || "Signup failed");
-            } else {
-                setSuccess(true);
-            }
-        } catch {
-            setError("Network error. Please try again.");
-        } finally {
-            setLoading(false);
-        }
+            } else { setSuccess(true); }
+        } catch { setError("Network error. Please try again."); } finally { setLoading(false); }
     };
 
-    const inputStyle = (hasError: boolean) => ({
-        width: "100%",
-        padding: "14px 14px 14px 42px",
-        borderRadius: 12,
-        border: `1px solid ${hasError ? "var(--red)" : "var(--border-color)"}`,
-        background: "var(--bg-primary)",
-        color: "var(--text-primary)",
-        fontSize: 14,
-        outline: "none",
-        transition: "border-color 0.2s",
-    });
+    const inputClass = (hasError: boolean) => `w-full pl-11 pr-4 py-3 rounded-xl bg-slate-50 dark:bg-slate-950 border text-slate-900 dark:text-white outline-none focus:ring-1 transition-all text-sm font-medium placeholder:text-slate-500 ${hasError ? 'border-red-500 focus:border-red-500 focus:ring-red-500' : 'border-slate-200 dark:border-slate-800 focus:border-indigo-500 focus:ring-indigo-500'}`;
 
     if (success) {
         return (
-            <div style={{ minHeight: "100vh", display: "flex", alignItems: "center", justifyContent: "center", background: "var(--gradient-hero)", padding: 24 }}>
-                <div className="glass animate-fade-in-up" style={{ width: "100%", maxWidth: 420, padding: 40, borderRadius: 24, textAlign: "center" }}>
-                    <div style={{ width: 64, height: 64, borderRadius: "50%", background: "var(--green)", display: "flex", alignItems: "center", justifyContent: "center", margin: "0 auto 24px" }}>
-                        <Check size={32} color="white" />
-                    </div>
-                    <h1 style={{ fontSize: 24, fontWeight: 800, color: "var(--text-primary)", marginBottom: 8 }}>Account Created!</h1>
-                    <p style={{ color: "var(--text-secondary)", fontSize: 14, lineHeight: 1.6, marginBottom: 24 }}>
-                        We&apos;ve sent a verification link to <strong>{form.email}</strong>. Please check your inbox and verify your email to log in.
-                    </p>
-                    <Link href="/login" style={{ display: "inline-flex", alignItems: "center", gap: 8, padding: "14px 32px", borderRadius: 12, background: "var(--gradient-card)", color: "white", fontWeight: 700, textDecoration: "none", fontSize: 15 }}>
-                        Go to Login <ArrowRight size={18} />
-                    </Link>
-                </div>
+            <div className="min-h-screen flex items-center justify-center bg-slate-50 dark:bg-[#0B132B] p-4 font-sans selection:bg-emerald-500/30">
+                <Card className="w-full max-w-md bg-white dark:bg-slate-900 border-emerald-500/30 shadow-2xl animate-fade-in-up">
+                    <CardContent className="pt-10 pb-8 px-8 text-center space-y-6">
+                        <CheckCircle2 size={64} className="text-emerald-500 mx-auto" />
+                        <div>
+                            <h1 className="text-2xl font-extrabold text-slate-900 dark:text-white tracking-tight mb-2">Account Created!</h1>
+                            <p className="text-slate-500 dark:text-slate-400 text-sm leading-relaxed">We've sent a verification link to <strong className="text-emerald-400">{form.email}</strong>. Please check your inbox and verify your email to log in.</p>
+                        </div>
+                        <Link href="/login" className="block w-full">
+                            <Button className="w-full h-12 bg-emerald-500 hover:bg-emerald-400 text-slate-900 font-bold text-sm shadow-lg shadow-emerald-500/20">
+                                Go to Login <ArrowRight size={16} className="ml-2" />
+                            </Button>
+                        </Link>
+                    </CardContent>
+                </Card>
             </div>
         );
     }
 
     return (
-        <div style={{ minHeight: "100vh", display: "flex", alignItems: "center", justifyContent: "center", background: "var(--gradient-hero)", padding: 24 }}>
-            <div className="glass animate-fade-in-up" style={{ width: "100%", maxWidth: 480, padding: 40, borderRadius: 24 }}>
-                {/* Logo */}
-                <div style={{ textAlign: "center", marginBottom: 24 }}>
-                    <div style={{ height: 50, display: "flex", justifyContent: "center" }}>
-                        <Logo className="h-full" showTagline />
-                    </div>
-                </div>
-
-                {/* Step Progress */}
-                <div style={{ display: "flex", alignItems: "center", gap: 4, marginBottom: 32 }}>
-                    {STEPS.map((label, i) => (
-                        <div key={label} style={{ flex: 1, display: "flex", flexDirection: "column", alignItems: "center", gap: 6 }}>
-                            <div style={{ width: "100%", height: 4, borderRadius: 2, background: i <= step ? "var(--accent)" : "var(--border-color)", transition: "background 0.3s" }} />
-                            <span style={{ fontSize: 11, fontWeight: i === step ? 700 : 400, color: i <= step ? "var(--accent)" : "var(--text-muted)" }}>{label}</span>
-                        </div>
-                    ))}
-                </div>
-
-                {error && (
-                    <div style={{ padding: "12px 16px", borderRadius: 12, background: "var(--red-bg)", color: "var(--red)", fontSize: 13, fontWeight: 500, marginBottom: 16 }}>
-                        {error}
-                    </div>
-                )}
-
-                {/* Step 0: Personal */}
-                {step === 0 && (
-                    <div style={{ display: "flex", flexDirection: "column", gap: 14 }}>
-                        <h2 style={{ fontSize: 18, fontWeight: 700, color: "var(--text-primary)", marginBottom: 4 }}>Personal Information</h2>
-                        <div style={{ position: "relative" }}>
-                            <User size={18} style={{ position: "absolute", left: 14, top: "50%", transform: "translateY(-50%)", color: "var(--text-muted)" }} />
-                            <input placeholder="Full Name" value={form.fullName} onChange={(e) => set("fullName", e.target.value)} style={inputStyle(!!getFieldError("fullName"))} />
-                            {getFieldError("fullName") && <span style={{ fontSize: 12, color: "var(--red)", marginTop: 4, display: "block" }}>{getFieldError("fullName")}</span>}
-                        </div>
-                        <div style={{ position: "relative" }}>
-                            <Mail size={18} style={{ position: "absolute", left: 14, top: "50%", transform: "translateY(-50%)", color: "var(--text-muted)" }} />
-                            <input type="email" placeholder="Email Address" value={form.email} onChange={(e) => set("email", e.target.value)} style={inputStyle(!!getFieldError("email"))} />
-                            {getFieldError("email") && <span style={{ fontSize: 12, color: "var(--red)", marginTop: 4, display: "block" }}>{getFieldError("email")}</span>}
-                        </div>
-                        <div style={{ position: "relative" }}>
-                            <Phone size={18} style={{ position: "absolute", left: 14, top: "50%", transform: "translateY(-50%)", color: "var(--text-muted)" }} />
-                            <input type="tel" placeholder="Phone Number" value={form.phone} onChange={(e) => set("phone", e.target.value)} style={inputStyle(!!getFieldError("phone"))} />
-                            {getFieldError("phone") && <span style={{ fontSize: 12, color: "var(--red)", marginTop: 4, display: "block" }}>{getFieldError("phone")}</span>}
-                        </div>
-                        <div style={{ position: "relative" }}>
-                            <Calendar size={18} style={{ position: "absolute", left: 14, top: "50%", transform: "translateY(-50%)", color: "var(--text-muted)" }} />
-                            <input type="date" placeholder="Date of Birth" value={form.dob} onChange={(e) => set("dob", e.target.value)} style={inputStyle(!!getFieldError("dob"))} />
-                            {getFieldError("dob") && <span style={{ fontSize: 12, color: "var(--red)", marginTop: 4, display: "block" }}>{getFieldError("dob")}</span>}
+        <div className="min-h-screen flex items-center justify-center bg-slate-50 dark:bg-[#0B132B] p-4 font-sans selection:bg-emerald-500/30">
+            <Card className="w-full max-w-lg bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800 shadow-2xl animate-fade-in-up relative overflow-hidden">
+                <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-emerald-500 via-indigo-500 to-emerald-500" />
+                
+                <CardContent className="pt-8 px-8 pb-8">
+                    <div className="text-center mb-8 relative">
+                        <div className="h-10 flex justify-center mb-6"><Logo className="h-full" showTagline /></div>
+                        <Button 
+                            variant="outline" 
+                            size="sm" 
+                            className="absolute right-0 top-0 text-[10px] h-6 bg-slate-50 dark:bg-slate-950 border-slate-200 dark:border-slate-800 text-slate-500 dark:text-slate-400 hover:text-emerald-400"
+                            onClick={() => {
+                                setForm({
+                                    fullName: "Demo User", email: `demo${Math.floor(Math.random() * 1000)}@stakewise.com`, phone: `98765${Math.floor(Math.random() * 90000)}`, dob: "1990-01-01",
+                                    address: "123 Wall Street", pan: "ABCDE1234F",
+                                    bankAccount: "1234567890", ifscCode: "SBIN0001234",
+                                    password: "Password@123", confirmPassword: "Password@123",
+                                });
+                                setError(""); setFieldErrors({});
+                            }}
+                        >
+                            Auto-Fill Demo
+                        </Button>
+                        
+                        <div className="flex items-center gap-2 mt-4">
+                            {STEPS.map((label, i) => (
+                                <div key={label} className="flex-1 flex flex-col items-center gap-2">
+                                    <div className={`w-full h-1 rounded-full transition-colors ${i <= step ? "bg-indigo-500 shadow-[0_0_8px_rgba(99,102,241,0.5)]" : "bg-slate-800"}`} />
+                                    <span className={`text-[10px] font-bold uppercase tracking-wider ${i <= step ? "text-indigo-400" : "text-slate-600"}`}>{label}</span>
+                                </div>
+                            ))}
                         </div>
                     </div>
-                )}
 
-                {/* Step 1: Identity */}
-                {step === 1 && (
-                    <div style={{ display: "flex", flexDirection: "column", gap: 14 }}>
-                        <h2 style={{ fontSize: 18, fontWeight: 700, color: "var(--text-primary)", marginBottom: 4 }}>Address & Identity</h2>
-                        <div style={{ position: "relative" }}>
-                            <MapPin size={18} style={{ position: "absolute", left: 14, top: 18, color: "var(--text-muted)" }} />
-                            <textarea placeholder="Full Address" value={form.address} onChange={(e) => set("address", e.target.value)} rows={3} style={{ ...inputStyle(!!getFieldError("address")), resize: "vertical" as const, paddingTop: 14 }} />
-                            {getFieldError("address") && <span style={{ fontSize: 12, color: "var(--red)", marginTop: 4, display: "block" }}>{getFieldError("address")}</span>}
-                        </div>
-                        <div style={{ position: "relative" }}>
-                            <FileText size={18} style={{ position: "absolute", left: 14, top: "50%", transform: "translateY(-50%)", color: "var(--text-muted)" }} />
-                            <input placeholder="PAN Number (e.g., ABCDE1234F)" value={form.pan} onChange={(e) => set("pan", e.target.value.toUpperCase())} maxLength={10} style={inputStyle(!!getFieldError("pan"))} />
-                            {getFieldError("pan") && <span style={{ fontSize: 12, color: "var(--red)", marginTop: 4, display: "block" }}>{getFieldError("pan")}</span>}
-                        </div>
-                    </div>
-                )}
+                    {error && <div className="mb-6 p-3 rounded-xl bg-red-500/10 border border-red-500/20 text-red-500 text-sm font-bold text-center">{error}</div>}
 
-                {/* Step 2: Banking */}
-                {step === 2 && (
-                    <div style={{ display: "flex", flexDirection: "column", gap: 14 }}>
-                        <h2 style={{ fontSize: 18, fontWeight: 700, color: "var(--text-primary)", marginBottom: 4 }}>Banking Details</h2>
-                        <div style={{ position: "relative" }}>
-                            <CreditCard size={18} style={{ position: "absolute", left: 14, top: "50%", transform: "translateY(-50%)", color: "var(--text-muted)" }} />
-                            <input placeholder="Bank Account Number" value={form.bankAccount} onChange={(e) => set("bankAccount", e.target.value.replace(/\D/g, ""))} style={inputStyle(!!getFieldError("bankAccount"))} />
-                            {getFieldError("bankAccount") && <span style={{ fontSize: 12, color: "var(--red)", marginTop: 4, display: "block" }}>{getFieldError("bankAccount")}</span>}
-                        </div>
-                        <div style={{ position: "relative" }}>
-                            <Building size={18} style={{ position: "absolute", left: 14, top: "50%", transform: "translateY(-50%)", color: "var(--text-muted)" }} />
-                            <input placeholder="IFSC Code (e.g., SBIN0001234)" value={form.ifscCode} onChange={(e) => set("ifscCode", e.target.value.toUpperCase())} maxLength={11} style={inputStyle(!!getFieldError("ifscCode"))} />
-                            {getFieldError("ifscCode") && <span style={{ fontSize: 12, color: "var(--red)", marginTop: 4, display: "block" }}>{getFieldError("ifscCode")}</span>}
-                        </div>
-                    </div>
-                )}
-
-                {/* Step 3: Security */}
-                {step === 3 && (
-                    <div style={{ display: "flex", flexDirection: "column", gap: 14 }}>
-                        <h2 style={{ fontSize: 18, fontWeight: 700, color: "var(--text-primary)", marginBottom: 4 }}>
-                            <Shield size={20} style={{ display: "inline", marginRight: 8, verticalAlign: "text-bottom" }} />Set Your Password
-                        </h2>
-                        <div style={{ position: "relative" }}>
-                            <Lock size={18} style={{ position: "absolute", left: 14, top: "50%", transform: "translateY(-50%)", color: "var(--text-muted)" }} />
-                            <input type={showPassword ? "text" : "password"} placeholder="Password" value={form.password} onChange={(e) => set("password", e.target.value)} style={{ ...inputStyle(!!getFieldError("password")), paddingRight: 42 }} />
-                            <button type="button" onClick={() => setShowPassword(!showPassword)} style={{ position: "absolute", right: 14, top: "50%", transform: "translateY(-50%)", background: "none", border: "none", cursor: "pointer", color: "var(--text-muted)", padding: 0 }}>
-                                {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
-                            </button>
-                            {getFieldError("password") && <span style={{ fontSize: 12, color: "var(--red)", marginTop: 4, display: "block" }}>{getFieldError("password")}</span>}
-                        </div>
-                        {/* Password strength */}
-                        {form.password && (
-                            <div style={{ fontSize: 12, display: "flex", flexDirection: "column", gap: 4 }}>
-                                {[
-                                    { label: "8+ characters", ok: form.password.length >= 8 },
-                                    { label: "Uppercase letter", ok: /[A-Z]/.test(form.password) },
-                                    { label: "Lowercase letter", ok: /[a-z]/.test(form.password) },
-                                    { label: "Number", ok: /[0-9]/.test(form.password) },
-                                    { label: "Special character", ok: /[^A-Za-z0-9]/.test(form.password) },
-                                ].map((r) => (
-                                    <span key={r.label} style={{ color: r.ok ? "var(--green)" : "var(--text-muted)" }}>
-                                        {r.ok ? "✓" : "○"} {r.label}
-                                    </span>
-                                ))}
-                            </div>
+                    <div className="space-y-4">
+                        {step === 0 && (
+                            <>
+                                <h2 className="text-lg font-bold text-slate-900 dark:text-white mb-2">Personal Information</h2>
+                                <div className="relative">
+                                    <User size={18} className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-500" />
+                                    <input placeholder="Full Name" value={form.fullName} onChange={(e) => set("fullName", e.target.value)} className={inputClass(!!getFieldError("fullName"))} />
+                                    {getFieldError("fullName") && <p className="text-xs text-red-500 mt-1 pl-2">{getFieldError("fullName")}</p>}
+                                </div>
+                                <div className="relative">
+                                    <Mail size={18} className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-500" />
+                                    <input type="email" placeholder="Email Address" value={form.email} onChange={(e) => set("email", e.target.value)} className={inputClass(!!getFieldError("email"))} />
+                                    {getFieldError("email") && <p className="text-xs text-red-500 mt-1 pl-2">{getFieldError("email")}</p>}
+                                </div>
+                                <div className="relative">
+                                    <Phone size={18} className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-500" />
+                                    <input type="tel" placeholder="Phone Number" value={form.phone} onChange={(e) => set("phone", e.target.value)} className={inputClass(!!getFieldError("phone"))} />
+                                    {getFieldError("phone") && <p className="text-xs text-red-500 mt-1 pl-2">{getFieldError("phone")}</p>}
+                                </div>
+                                <div className="relative">
+                                    <Calendar size={18} className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-500" />
+                                    <input type="date" placeholder="Date of Birth" value={form.dob} onChange={(e) => set("dob", e.target.value)} className={inputClass(!!getFieldError("dob"))} />
+                                    {getFieldError("dob") && <p className="text-xs text-red-500 mt-1 pl-2">{getFieldError("dob")}</p>}
+                                </div>
+                            </>
                         )}
-                        <div style={{ position: "relative" }}>
-                            <Lock size={18} style={{ position: "absolute", left: 14, top: "50%", transform: "translateY(-50%)", color: "var(--text-muted)" }} />
-                            <input type="password" placeholder="Confirm Password" value={form.confirmPassword} onChange={(e) => set("confirmPassword", e.target.value)} style={inputStyle(!!getFieldError("confirmPassword"))} />
-                            {getFieldError("confirmPassword") && <span style={{ fontSize: 12, color: "var(--red)", marginTop: 4, display: "block" }}>{getFieldError("confirmPassword")}</span>}
-                        </div>
+
+                        {step === 1 && (
+                            <>
+                                <h2 className="text-lg font-bold text-slate-900 dark:text-white mb-2">Address & Identity</h2>
+                                <div className="relative">
+                                    <MapPin size={18} className="absolute left-4 top-4 text-slate-500" />
+                                    <textarea placeholder="Full Address" rows={3} value={form.address} onChange={(e) => set("address", e.target.value)} className={`${inputClass(!!getFieldError("address"))} pt-4 resize-y`} />
+                                    {getFieldError("address") && <p className="text-xs text-red-500 mt-1 pl-2">{getFieldError("address")}</p>}
+                                </div>
+                                <div className="relative">
+                                    <FileText size={18} className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-500" />
+                                    <input placeholder="PAN Number (e.g. ABCDE1234F)" maxLength={10} value={form.pan} onChange={(e) => set("pan", e.target.value.toUpperCase())} className={inputClass(!!getFieldError("pan"))} />
+                                    {getFieldError("pan") && <p className="text-xs text-red-500 mt-1 pl-2">{getFieldError("pan")}</p>}
+                                </div>
+                            </>
+                        )}
+
+                        {step === 2 && (
+                            <>
+                                <h2 className="text-lg font-bold text-slate-900 dark:text-white mb-2">Banking Details</h2>
+                                <div className="relative">
+                                    <CreditCard size={18} className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-500" />
+                                    <input placeholder="Bank Account Number" value={form.bankAccount} onChange={(e) => set("bankAccount", e.target.value.replace(/\D/g, ""))} className={inputClass(!!getFieldError("bankAccount"))} />
+                                    {getFieldError("bankAccount") && <p className="text-xs text-red-500 mt-1 pl-2">{getFieldError("bankAccount")}</p>}
+                                </div>
+                                <div className="relative">
+                                    <Building size={18} className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-500" />
+                                    <input placeholder="IFSC Code (e.g. SBIN0001234)" maxLength={11} value={form.ifscCode} onChange={(e) => set("ifscCode", e.target.value.toUpperCase())} className={inputClass(!!getFieldError("ifscCode"))} />
+                                    {getFieldError("ifscCode") && <p className="text-xs text-red-500 mt-1 pl-2">{getFieldError("ifscCode")}</p>}
+                                </div>
+                            </>
+                        )}
+
+                        {step === 3 && (
+                            <>
+                                <h2 className="text-lg font-bold text-slate-900 dark:text-white mb-2 flex items-center gap-2"><Shield size={20} className="text-indigo-400" /> Set Your Password</h2>
+                                <div className="relative">
+                                    <Lock size={18} className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-500" />
+                                    <input type={showPassword ? "text" : "password"} placeholder="Password" value={form.password} onChange={(e) => set("password", e.target.value)} className={`${inputClass(!!getFieldError("password"))} pr-12`} />
+                                    <button type="button" onClick={() => setShowPassword(!showPassword)} className="absolute right-4 top-1/2 -translate-y-1/2 text-slate-500 hover:text-slate-700 dark:text-slate-300">
+                                        {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
+                                    </button>
+                                    {getFieldError("password") && <p className="text-xs text-red-500 mt-1 pl-2">{getFieldError("password")}</p>}
+                                </div>
+
+                                {form.password && (
+                                    <div className="grid grid-cols-2 gap-2 text-xs p-3 bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl">
+                                        {[
+                                            { label: "8+ chars", ok: form.password.length >= 8 },
+                                            { label: "Uppercase", ok: /[A-Z]/.test(form.password) },
+                                            { label: "Lowercase", ok: /[a-z]/.test(form.password) },
+                                            { label: "Number", ok: /[0-9]/.test(form.password) },
+                                            { label: "Special", ok: /[^A-Za-z0-9]/.test(form.password) },
+                                        ].map((r) => (
+                                            <span key={r.label} className={`flex items-center gap-1 font-semibold ${r.ok ? "text-emerald-500" : "text-slate-600"}`}>
+                                                {r.ok ? <CheckCircle2 size={12}/> : "○"} {r.label}
+                                            </span>
+                                        ))}
+                                    </div>
+                                )}
+
+                                <div className="relative">
+                                    <Lock size={18} className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-500" />
+                                    <input type="password" placeholder="Confirm Password" value={form.confirmPassword} onChange={(e) => set("confirmPassword", e.target.value)} className={inputClass(!!getFieldError("confirmPassword"))} />
+                                    {getFieldError("confirmPassword") && <p className="text-xs text-red-500 mt-1 pl-2">{getFieldError("confirmPassword")}</p>}
+                                </div>
+                            </>
+                        )}
                     </div>
-                )}
 
-                {/* Navigation Buttons */}
-                <div style={{ display: "flex", gap: 12, marginTop: 24 }}>
-                    {step > 0 && (
-                        <button onClick={() => setStep(step - 1)} style={{ flex: 1, padding: 14, borderRadius: 12, border: "1px solid var(--border-color)", background: "var(--bg-primary)", color: "var(--text-primary)", fontSize: 15, fontWeight: 600, cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center", gap: 8 }}>
-                            <ArrowLeft size={18} /> Back
-                        </button>
-                    )}
-                    {step < 3 ? (
-                        <button onClick={nextStep} style={{ flex: 1, padding: 14, borderRadius: 12, border: "none", background: "var(--gradient-card)", color: "white", fontSize: 15, fontWeight: 700, cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center", gap: 8 }}>
-                            Next <ArrowRight size={18} />
-                        </button>
-                    ) : (
-                        <button onClick={handleSubmit} disabled={loading} style={{ flex: 1, padding: 14, borderRadius: 12, border: "none", background: "var(--gradient-card)", color: "white", fontSize: 15, fontWeight: 700, cursor: loading ? "not-allowed" : "pointer", opacity: loading ? 0.7 : 1, display: "flex", alignItems: "center", justifyContent: "center", gap: 8 }}>
-                            {loading ? "Creating Account..." : "Create Account"} {!loading && <ArrowRight size={18} />}
-                        </button>
-                    )}
-                </div>
+                    <div className="flex gap-3 mt-8">
+                        {step > 0 && (
+                            <Button variant="secondary" onClick={() => setStep(step - 1)} className="flex-1 h-12 bg-slate-50 dark:bg-slate-950 border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 hover:text-slate-900 dark:text-white font-bold">
+                                <ArrowLeft size={18} className="mr-2" /> Back
+                            </Button>
+                        )}
+                        {step < 3 ? (
+                            <Button onClick={nextStep} className="flex-1 h-12 bg-indigo-600 hover:bg-indigo-500 text-slate-900 dark:text-white font-bold shadow-lg shadow-indigo-500/20">
+                                Next <ArrowRight size={18} className="ml-2" />
+                            </Button>
+                        ) : (
+                            <Button onClick={handleSubmit} disabled={loading} className="flex-1 h-12 bg-emerald-600 hover:bg-emerald-500 text-slate-900 dark:text-white font-bold shadow-lg shadow-emerald-500/20">
+                                {loading ? <Loader2 className="animate-spin" size={18} /> : <>Create Account <ArrowRight size={18} className="ml-2" /></>}
+                            </Button>
+                        )}
+                    </div>
 
-                <p style={{ textAlign: "center", marginTop: 24, fontSize: 14, color: "var(--text-secondary)" }}>
-                    Already have an account?{" "}
-                    <Link href="/login" style={{ color: "var(--accent)", fontWeight: 600, textDecoration: "none" }}>Sign in</Link>
-                </p>
-            </div>
+                    <div className="text-center mt-6 text-sm text-slate-500 dark:text-slate-400 font-medium">
+                        Already have an account?{" "}
+                        <Link href="/login" className="text-indigo-400 hover:text-indigo-300 transition-colors">Sign in</Link>
+                    </div>
+                </CardContent>
+            </Card>
         </div>
     );
 }

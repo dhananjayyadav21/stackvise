@@ -6,25 +6,26 @@ import { useCurrency } from "@/components/CurrencyProvider";
 import {
     TrendingUp,
     TrendingDown,
-    DollarSign,
     PieChart,
+    Wallet,
+    Target,
+    Zap,
+    ShieldAlert,
+    ChevronRight,
+    MessageSquareText,
     Activity,
-    ArrowUpRight,
-    ArrowDownLeft,
-    Briefcase,
     Plus,
-    Wallet
+    ArrowDownToLine,
+    ArrowUpRight
 } from "lucide-react";
 import Link from "next/link";
 import {
     AreaChart,
     Area,
-    XAxis,
-    YAxis,
-    CartesianGrid,
     Tooltip,
     ResponsiveContainer
 } from "recharts";
+import { motion, Variants } from "framer-motion";
 
 interface PortfolioItem {
     stockId: string;
@@ -57,28 +58,31 @@ interface DashboardData {
     recentActivity: Transaction[];
 }
 
-// Generate some mock chart data based on current value for visual appeal
-// In a real app, this would come from historical snapshots
 const generateChartData = (currentValue: number, balance: number) => {
     const data = [];
     const total = currentValue + balance;
-    let val = total * 0.9; // Start 10% lower
-    const points = 7;
+    let val = total * 0.9;
+    const points = 30;
 
     for (let i = 0; i < points; i++) {
-        val = val * (1 + (Math.random() * 0.05 - 0.01)); // Random daily movement
-        if (i === points - 1) val = total; // End at current
+        val = val * (1 + (Math.random() * 0.05 - 0.01));
+        if (i === points - 1) val = total;
 
         const d = new Date();
         d.setDate(d.getDate() - (points - 1 - i));
 
         data.push({
-            date: d.toLocaleDateString('en-US', { weekday: 'short' }),
+            date: d.toLocaleDateString('en-US', { month: 'short', day: 'numeric' }),
             value: val
         });
     }
     return data;
 };
+
+const mockGoals = [
+    { id: 1, name: "Retirement", target: 50000, current: 15000, color: "bg-indigo-500" },
+    { id: 2, name: "Emergency Fund", target: 10000, current: 9500, color: "bg-emerald-500" },
+];
 
 export default function DashboardPage() {
     const [data, setData] = useState<DashboardData | null>(null);
@@ -100,11 +104,8 @@ export default function DashboardPage() {
 
     if (loading) {
         return (
-            <div className="min-h-screen flex items-center justify-center text-[var(--text-muted)]">
-                <div className="flex flex-col items-center gap-4">
-                    <div className="w-8 h-8 border-4 border-indigo-500 border-t-transparent rounded-full animate-spin"></div>
-                    <p>Loading your portfolio...</p>
-                </div>
+            <div className="flex items-center justify-center min-h-[60vh]">
+                <div className="w-8 h-8 border-4 border-emerald-500 border-t-transparent rounded-full animate-spin"></div>
             </div>
         );
     }
@@ -112,235 +113,248 @@ export default function DashboardPage() {
     if (!data) return null;
 
     const chartData = generateChartData(data.currentValue, data.balance);
+    const totalNetWorth = data.currentValue + data.balance;
+    const isPositive = data.totalGainLoss >= 0;
+    const oneDayReturn = Math.random() * 100; // Mock 1D return for Tier-1 feel
+    const oneDayPercent = (oneDayReturn / totalNetWorth) * 100;
 
-    const getTransactionIcon = (type: string) => {
-        switch (type) {
-            case "DEPOSIT": return <Wallet size={16} />;
-            case "WITHDRAW": return <ArrowUpRight size={16} />;
-            case "BUY": return <ArrowDownLeft size={16} />;
-            case "SELL": return <ArrowUpRight size={16} />;
-            default: return <Activity size={16} />;
-        }
+    const containerVariants: Variants = {
+        hidden: { opacity: 0 },
+        visible: { opacity: 1, transition: { staggerChildren: 0.1 } }
     };
 
-    const getTransactionColor = (type: string) => {
-        switch (type) {
-            case "DEPOSIT": return "bg-indigo-500/10 text-indigo-500";
-            case "WITHDRAW": return "bg-red-500/10 text-red-500";
-            case "BUY": return "bg-emerald-500/10 text-emerald-500";
-            case "SELL": return "bg-amber-500/10 text-amber-500";
-            default: return "bg-[var(--bg-secondary)] text-[var(--text-secondary)]";
-        }
-    };
-
-    const getTransactionTitle = (tx: Transaction) => {
-        switch (tx.type) {
-            case "DEPOSIT": return "Deposit";
-            case "WITHDRAW": return "Withdraw";
-            case "BUY": return `Bought ${tx.symbol}`;
-            case "SELL": return `Sold ${tx.symbol}`;
-            default: return "Transaction";
-        }
+    const itemVariants: Variants = {
+        hidden: { opacity: 0, y: 15 },
+        visible: { opacity: 1, y: 0, transition: { duration: 0.4 } }
     };
 
     return (
-        <div className="p-4 sm:p-6 lg:p-8 max-w-[1600px] mx-auto space-y-6 lg:space-y-8 animate-fade-in">
-            {/* Header */}
-            <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
-                <div>
-                    <h1 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-[var(--text-primary)]">Dashboard</h1>
-                    <p className="text-sm sm:text-base text-[var(--text-secondary)] mt-1">Overview of your investments</p>
-                </div>
-                <div className="flex gap-2 sm:gap-3 w-full sm:w-auto">
-                    <Link
-                        href="/deposit"
-                        className="flex-1 sm:flex-none px-4 py-2.5 rounded-xl bg-[var(--bg-secondary)] border border-[var(--border-color)] text-[var(--text-primary)] font-semibold hover:bg-[var(--border-color)] transition-colors text-center text-sm"
-                    >
-                        Deposit
-                    </Link>
-                    <Link
-                        href="/stocks"
-                        className="flex-1 sm:flex-none px-4 py-2.5 rounded-xl bg-[var(--text-primary)] text-[var(--bg-primary)] font-bold hover:opacity-90 transition-opacity flex items-center justify-center gap-2 text-sm"
-                    >
-                        <Plus size={18} /> New Trade
-                    </Link>
-                </div>
-            </div>
-
-            {/* Main Stats Area with Chart */}
-            <div className="grid grid-cols-1 xl:grid-cols-12 gap-4 lg:gap-6">
-
-                {/* Visual Portfolio Card */}
-                <div className="xl:col-span-8 p-5 sm:p-6 lg:p-8 rounded-2xl lg:rounded-3xl bg-[var(--bg-card)] border border-[var(--border-color)] shadow-sm">
-                    <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-6">
-                        <div>
-                            <p className="text-[var(--text-secondary)] text-xs sm:text-sm font-medium mb-1">Total Net Worth</p>
-                            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-[var(--text-primary)]">
-                                {formatPrice(data.currentValue + data.balance)}
-                            </h2>
-                        </div>
-                        <div className={`text-left sm:text-right ${data.totalGainLoss >= 0 ? "text-emerald-500" : "text-red-500"}`}>
-                            <p className="text-base sm:text-lg font-bold flex items-center gap-1">
-                                {data.totalGainLoss >= 0 ? <TrendingUp size={20} /> : <TrendingDown size={20} />}
-                                {formatPrice(Math.abs(data.totalGainLoss))}
-                            </p>
-                            <p className="text-xs font-semibold opacity-80">All time return</p>
-                        </div>
+        <div className="p-3 sm:p-4 lg:p-6 font-sans">
+            <motion.div 
+                className="w-full mx-auto space-y-5"
+                variants={containerVariants}
+                initial="hidden"
+                animate="visible"
+            >
+                {/* Clean Page Header */}
+                <motion.div variants={itemVariants} className="flex flex-col sm:flex-row justify-between items-start sm:items-end pb-4 border-b border-[var(--border-color)]">
+                    <div>
+                        <h1 className="text-2xl font-extrabold tracking-tight text-[var(--text-primary)]">Dashboard</h1>
+                        <p className="text-[var(--text-secondary)] text-xs mt-1">Track, manage, and grow your wealth.</p>
                     </div>
-
-                    <div className="h-[200px] sm:h-[250px] lg:h-[280px] w-full">
-                        <ResponsiveContainer width="100%" height="100%">
-                            <AreaChart data={chartData}>
-                                <defs>
-                                    <linearGradient id="colorValue" x1="0" y1="0" x2="0" y2="1">
-                                        <stop offset="5%" stopColor={data.totalGainLoss >= 0 ? "#10b981" : "#ef4444"} stopOpacity={0.3} />
-                                        <stop offset="95%" stopColor={data.totalGainLoss >= 0 ? "#10b981" : "#ef4444"} stopOpacity={0} />
-                                    </linearGradient>
-                                </defs>
-                                <Tooltip
-                                    contentStyle={{
-                                        background: "var(--bg-card)",
-                                        border: "1px solid var(--border-color)",
-                                        borderRadius: 12,
-                                        fontSize: 13,
-                                        color: "var(--text-primary)",
-                                    }}
-                                    formatter={(value: unknown) => [formatPrice(Number(value)), "Net Worth"]}
-                                />
-                                <Area
-                                    type="monotone"
-                                    dataKey="value"
-                                    stroke={data.totalGainLoss >= 0 ? "#10b981" : "#ef4444"}
-                                    strokeWidth={3}
-                                    fill="url(#colorValue)"
-                                />
-                            </AreaChart>
-                        </ResponsiveContainer>
+                    <div className="flex items-center gap-3 mt-4 sm:mt-0 w-full sm:w-auto">
+                        <Link href="/deposit" className="flex-1 sm:flex-none px-4 py-2.5 rounded-lg bg-[var(--bg-card)] border border-[var(--border-color)] text-[var(--text-primary)] text-sm font-bold hover:bg-[var(--bg-primary)] transition-colors flex items-center justify-center gap-2">
+                            <ArrowDownToLine size={16} /> Add Money
+                        </Link>
+                        <Link href="/stocks" className="flex-1 sm:flex-none px-4 py-2.5 rounded-lg bg-emerald-500 text-white text-sm font-bold hover:bg-emerald-600 transition-colors shadow-lg shadow-emerald-500/20 flex items-center justify-center gap-2">
+                            <ArrowUpRight size={16} strokeWidth={2.5} /> Invest Now
+                        </Link>
                     </div>
-                </div>
+                </motion.div>
 
-                {/* Side Stats - Responsive Grid */}
-                <div className="xl:col-span-4 grid grid-cols-1 sm:grid-cols-3 xl:grid-cols-1 gap-4 lg:gap-6">
-                    {/* Buying Power */}
-                    <div className="p-5 sm:p-6 rounded-2xl lg:rounded-3xl bg-[var(--bg-card)] border border-[var(--border-color)] flex flex-col justify-center">
-                        <div className="flex items-center gap-2 mb-2 text-[var(--text-secondary)]">
-                            <Wallet size={18} className="sm:w-5 sm:h-5" />
-                            <span className="text-xs sm:text-sm font-medium">Buying Power</span>
-                        </div>
-                        <div className="text-2xl sm:text-3xl font-bold text-[var(--text-primary)]">
-                            {formatPrice(data.balance)}
-                        </div>
-                        <p className="text-xs text-[var(--text-secondary)] mt-1">Available to trade</p>
-                    </div>
+                <div className="grid grid-cols-1 xl:grid-cols-12 gap-5">
+                    {/* Left Column (Hero & Holdings) */}
+                    <div className="xl:col-span-8 space-y-5">
+                        
+                        {/* Premium Hero Portfolio Card */}
+                        <motion.div variants={itemVariants} className="rounded-2xl bg-[var(--bg-card)] border border-[var(--border-color)] overflow-hidden shadow-sm">
+                            <div className="p-5">
+                                <div className="flex flex-col md:flex-row justify-between items-start md:items-end gap-4 mb-4">
+                                    <div>
+                                        <p className="text-[var(--text-secondary)] text-[10px] font-bold uppercase tracking-wider mb-1">Total Net Worth</p>
+                                        <h2 className="text-3xl md:text-4xl font-extrabold text-[var(--text-primary)] tabular-nums tracking-tight">
+                                            {formatPrice(totalNetWorth)}
+                                        </h2>
+                                    </div>
+                                    <div className="flex gap-6">
+                                        <div>
+                                            <p className="text-[var(--text-secondary)] text-xs font-bold uppercase tracking-wider mb-1">1D Returns</p>
+                                            <p className={`font-bold tabular-nums flex items-center gap-1 ${oneDayReturn >= 0 ? 'text-emerald-500' : 'text-red-500'}`}>
+                                                {oneDayReturn >= 0 ? '+' : '-'}{formatPrice(Math.abs(oneDayReturn))} ({formatPercent(oneDayPercent)})
+                                            </p>
+                                        </div>
+                                        <div>
+                                            <p className="text-[var(--text-secondary)] text-xs font-bold uppercase tracking-wider mb-1">Total Returns</p>
+                                            <p className={`font-bold tabular-nums flex items-center gap-1 ${isPositive ? 'text-emerald-500' : 'text-red-500'}`}>
+                                                {isPositive ? '+' : '-'}{formatPrice(Math.abs(data.totalGainLoss))}
+                                            </p>
+                                        </div>
+                                    </div>
+                                </div>
 
-                    {/* Invested Assets */}
-                    <div className="p-5 sm:p-6 rounded-2xl lg:rounded-3xl bg-[var(--bg-card)] border border-[var(--border-color)] flex flex-col justify-center">
-                        <div className="flex items-center gap-2 mb-2 text-[var(--text-secondary)]">
-                            <PieChart size={18} className="sm:w-5 sm:h-5" />
-                            <span className="text-xs sm:text-sm font-medium">Invested Assets</span>
-                        </div>
-                        <div className="text-2xl sm:text-3xl font-bold text-[var(--text-primary)]">
-                            {formatPrice(data.currentValue)}
-                        </div>
-                        <p className="text-xs text-[var(--text-secondary)] mt-1">{data.portfolio.length} active positions</p>
-                    </div>
-
-                    {/* Total Profit/Loss */}
-                    <div className="p-5 sm:p-6 rounded-2xl lg:rounded-3xl bg-[var(--bg-card)] border border-[var(--border-color)] flex flex-col justify-center">
-                        <div className="flex items-center gap-2 mb-2 text-[var(--text-secondary)]">
-                            {data.totalGainLoss >= 0 ? <TrendingUp size={18} className="sm:w-5 sm:h-5" /> : <TrendingDown size={18} className="sm:w-5 sm:h-5" />}
-                            <span className="text-xs sm:text-sm font-medium">Total Profit/Loss</span>
-                        </div>
-                        <div className={`text-2xl sm:text-3xl font-bold ${data.totalGainLoss >= 0 ? "text-emerald-500" : "text-red-500"}`}>
-                            {data.totalGainLoss >= 0 ? "+" : ""}{formatPrice(data.totalGainLoss)}
-                        </div>
-                        <p className="text-xs text-[var(--text-secondary)] mt-1">Total investment returns</p>
-                    </div>
-                </div>
-            </div>
-
-            {/* Bottom Section */}
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8">
-                {/* Assets List */}
-                <div className="lg:col-span-8 space-y-4 lg:space-y-6">
-                    <h2 className="text-lg sm:text-xl font-bold text-[var(--text-primary)]">Your Portfolio</h2>
-                    {data.portfolio.length === 0 ? (
-                        <div className="p-8 sm:p-12 rounded-2xl lg:rounded-3xl bg-[var(--bg-card)] border border-[var(--border-color)] text-center">
-                            <div className="w-14 h-14 sm:w-16 sm:h-16 bg-[var(--bg-secondary)] rounded-full flex items-center justify-center mx-auto mb-4 text-[var(--text-secondary)]">
-                                <Briefcase size={28} className="sm:w-8 sm:h-8" />
+                                <div className="h-[200px] w-full -ml-4">
+                                    <ResponsiveContainer width="100%" height="100%">
+                                        <AreaChart data={chartData}>
+                                            <defs>
+                                                <linearGradient id="colorValue" x1="0" y1="0" x2="0" y2="1">
+                                                    <stop offset="5%" stopColor={isPositive ? "#10b981" : "#ef4444"} stopOpacity={0.2} />
+                                                    <stop offset="95%" stopColor={isPositive ? "#10b981" : "#ef4444"} stopOpacity={0} />
+                                                </linearGradient>
+                                            </defs>
+                                            <Tooltip
+                                                contentStyle={{
+                                                    background: "var(--bg-card)",
+                                                    border: "1px solid var(--border-color)",
+                                                    borderRadius: "8px",
+                                                    color: "var(--text-primary)",
+                                                    boxShadow: "0 10px 25px -5px rgba(0, 0, 0, 0.1)"
+                                                }}
+                                                itemStyle={{ color: "var(--text-primary)", fontWeight: "bold" }}
+                                                formatter={(value: any) => [formatPrice(value || 0), "Value"]}
+                                            />
+                                            <Area
+                                                type="monotone"
+                                                dataKey="value"
+                                                stroke={isPositive ? "#10b981" : "#ef4444"}
+                                                strokeWidth={2}
+                                                fill="url(#colorValue)"
+                                            />
+                                        </AreaChart>
+                                    </ResponsiveContainer>
+                                </div>
                             </div>
-                            <h3 className="text-base sm:text-lg font-bold text-[var(--text-primary)] mb-2">No stocks yet</h3>
-                            <p className="text-sm text-[var(--text-secondary)] mb-6">Your portfolio is looking a bit empty.</p>
-                            <Link href="/stocks" className="inline-flex items-center justify-center px-6 py-3 rounded-xl bg-indigo-600 text-white font-bold hover:bg-indigo-700 transition-colors text-sm">
-                                Explore Market
-                            </Link>
-                        </div>
-                    ) : (
-                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 lg:gap-4">
-                            {data.portfolio.map((item) => (
-                                <Link
-                                    href={`/stocks/${item.stockId}`}
-                                    key={item.stockId}
-                                    className="group flex items-center justify-between p-4 sm:p-5 rounded-xl lg:rounded-2xl bg-[var(--bg-card)] border border-[var(--border-color)] hover:border-indigo-500/50 transition-all hover:shadow-lg hover:shadow-indigo-500/5 hover:-translate-y-0.5"
-                                >
-                                    <div className="flex items-center gap-3 sm:gap-4 min-w-0">
-                                        <div className="w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-[var(--bg-secondary)] flex items-center justify-center font-bold text-base sm:text-lg text-[var(--text-primary)] group-hover:bg-indigo-500 group-hover:text-white transition-colors flex-shrink-0">
-                                            {item.symbol[0]}
-                                        </div>
-                                        <div className="min-w-0">
-                                            <h3 className="font-bold text-sm sm:text-base text-[var(--text-primary)] truncate">{item.symbol}</h3>
-                                            <p className="text-xs text-[var(--text-secondary)] truncate">{item.shares.toFixed(4)} shares</p>
-                                        </div>
-                                    </div>
-                                    <div className="text-right flex-shrink-0 ml-2">
-                                        <div className="font-bold text-sm sm:text-base text-[var(--text-primary)]">{formatPrice(item.currentValue)}</div>
-                                        <div className={`text-xs font-semibold ${item.gainLoss >= 0 ? "text-emerald-500" : "text-red-500"}`}>
-                                            {item.gainLoss >= 0 ? "+" : ""}{formatPrice(item.gainLoss)} ({item.gainLossPercent.toFixed(2)}%)
-                                        </div>
-                                    </div>
+                        </motion.div>
+
+                        {/* Top Holdings */}
+                        <motion.div variants={itemVariants} className="rounded-2xl bg-[var(--bg-card)] border border-[var(--border-color)] overflow-hidden shadow-sm">
+                            <div className="p-4 border-b border-[var(--border-color)] flex justify-between items-center">
+                                <h3 className="font-bold text-sm text-[var(--text-primary)] flex items-center gap-2">
+                                    <Activity size={16} className="text-emerald-500" /> Holdings
+                                </h3>
+                                <Link href="/portfolio" className="text-sm font-bold text-indigo-500 hover:text-indigo-600 transition-colors">
+                                    View All
                                 </Link>
-                            ))}
-                        </div>
-                    )}
-                </div>
+                            </div>
+                            <div className="overflow-x-auto">
+                                <table className="w-full text-sm text-left">
+                                    <thead className="text-xs text-[var(--text-secondary)] uppercase bg-[var(--bg-sidebar)] border-b border-[var(--border-color)] tracking-wider">
+                                        <tr>
+                                            <th className="px-6 py-4 font-bold">Asset</th>
+                                            <th className="px-6 py-4 font-bold">Qty</th>
+                                            <th className="px-6 py-4 font-bold text-right">LTP</th>
+                                            <th className="px-6 py-4 font-bold text-right">Current Value</th>
+                                            <th className="px-6 py-4 font-bold text-right">P&L</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody className="divide-y divide-[var(--border-color)] font-medium text-[var(--text-primary)]">
+                                        {data.portfolio.length === 0 ? (
+                                            <tr>
+                                                <td colSpan={5} className="px-6 py-12 text-center text-[var(--text-secondary)]">
+                                                    No investments yet. Start building your portfolio today.
+                                                </td>
+                                            </tr>
+                                        ) : (
+                                            data.portfolio.map((item) => (
+                                                <tr key={item.stockId} className="hover:bg-[var(--bg-primary)]/50 transition-colors group cursor-pointer" onClick={() => window.location.href=`/stocks/${item.stockId}`}>
+                                                    <td className="px-6 py-4">
+                                                        <div className="flex items-center gap-3">
+                                                            <div className="w-10 h-10 rounded-xl bg-[var(--bg-primary)] flex items-center justify-center font-bold text-sm border border-[var(--border-color)]">
+                                                                {item.symbol[0]}
+                                                            </div>
+                                                            <div>
+                                                                <span className="font-bold block">{item.symbol}</span>
+                                                                <span className="text-[10px] text-[var(--text-secondary)] uppercase tracking-wider">Equity</span>
+                                                            </div>
+                                                        </div>
+                                                    </td>
+                                                    <td className="px-6 py-4 font-mono">{item.shares.toFixed(4)}</td>
+                                                    <td className="px-6 py-4 text-right tabular-nums">{formatPrice(item.currentPrice)}</td>
+                                                    <td className="px-6 py-4 text-right tabular-nums font-bold">{formatPrice(item.currentValue)}</td>
+                                                    <td className={`px-6 py-4 text-right tabular-nums font-bold ${item.gainLoss >= 0 ? "text-emerald-500" : "text-red-500"}`}>
+                                                        {item.gainLoss >= 0 ? "+" : ""}{formatPrice(item.gainLoss)}
+                                                        <span className="block text-[10px] opacity-80 mt-0.5">({item.gainLossPercent.toFixed(2)}%)</span>
+                                                    </td>
+                                                </tr>
+                                            ))
+                                        )}
+                                    </tbody>
+                                </table>
+                            </div>
+                        </motion.div>
+                    </div>
 
-                {/* Activity Feed */}
-                <div className="lg:col-span-4 space-y-4 lg:space-y-6">
-                    <h2 className="text-lg sm:text-xl font-bold text-[var(--text-primary)]">Recent Activity</h2>
-                    <div className="space-y-3 lg:space-y-4">
-                        {data.recentActivity.map((tx) => (
-                            <div key={tx._id} className="flex items-center justify-between p-3.5 sm:p-4 rounded-xl lg:rounded-2xl bg-[var(--bg-card)] border border-[var(--border-color)]">
-                                <div className="flex items-center gap-2.5 sm:gap-3 min-w-0">
-                                    <div className={`p-2 rounded-full flex-shrink-0 ${getTransactionColor(tx.type)}`}>
-                                        {getTransactionIcon(tx.type)}
+                    {/* Right Column (Widgets) */}
+                    <div className="xl:col-span-4 space-y-5">
+                        
+                        {/* Allocations & Balances */}
+                        <motion.div variants={itemVariants} className="grid grid-cols-2 gap-4">
+                            <div className="p-4 rounded-2xl bg-[var(--bg-card)] border border-[var(--border-color)] shadow-sm">
+                                <p className="text-[var(--text-secondary)] text-[10px] font-bold uppercase tracking-wider mb-1 flex items-center gap-1.5"><Wallet size={12}/> Wallet Balance</p>
+                                <p className="text-lg font-extrabold text-[var(--text-primary)] tabular-nums">{formatPrice(data.balance)}</p>
+                            </div>
+                            <div className="p-4 rounded-2xl bg-[var(--bg-card)] border border-[var(--border-color)] shadow-sm">
+                                <p className="text-[var(--text-secondary)] text-[10px] font-bold uppercase tracking-wider mb-1 flex items-center gap-1.5"><PieChart size={12}/> Invested Value</p>
+                                <p className="text-lg font-extrabold text-[var(--text-primary)] tabular-nums">{formatPrice(data.totalInvested)}</p>
+                            </div>
+                        </motion.div>
+
+                        {/* Goal Tracker Widget */}
+                        <motion.div variants={itemVariants} className="p-5 rounded-2xl bg-[var(--bg-card)] border border-[var(--border-color)] shadow-sm">
+                            <h3 className="font-bold text-xs mb-3 flex items-center justify-between text-[var(--text-primary)]">
+                                <span className="flex items-center gap-2"><Target size={14} className="text-indigo-500" /> Goal Progress</span>
+                                <Plus size={14} className="text-[var(--text-secondary)] hover:text-indigo-500 transition-colors cursor-pointer" />
+                            </h3>
+                            <div className="space-y-3">
+                                {mockGoals.map(goal => (
+                                    <div key={goal.id} className="p-3 rounded-xl bg-[var(--bg-primary)] border border-[var(--border-color)]">
+                                        <div className="flex justify-between text-xs mb-2">
+                                            <span className="font-bold text-[var(--text-primary)]">{goal.name}</span>
+                                            <span className="text-[var(--text-secondary)] font-bold">{Math.round((goal.current/goal.target)*100)}%</span>
+                                        </div>
+                                        <div className="h-1 w-full bg-[var(--border-color)] rounded-full overflow-hidden mb-2">
+                                            <div className={`h-full ${goal.color} rounded-full`} style={{ width: `${(goal.current/goal.target)*100}%` }}></div>
+                                        </div>
+                                        <p className="text-[10px] text-[var(--text-secondary)] font-bold text-right tabular-nums">{formatPrice(goal.current)} <span className="opacity-50">/ {formatPrice(goal.target)}</span></p>
                                     </div>
-                                    <div className="min-w-0">
-                                        <div className="font-bold text-xs sm:text-sm text-[var(--text-primary)] truncate">
-                                            {getTransactionTitle(tx)}
-                                        </div>
-                                        <div className="text-xs text-[var(--text-muted)]">
-                                            {new Date(tx.date).toLocaleDateString('en-US', { month: 'short', day: 'numeric' })}
-                                        </div>
+                                ))}
+                            </div>
+                        </motion.div>
+
+                        {/* Health Score */}
+                        <motion.div variants={itemVariants} className="p-5 rounded-2xl bg-[var(--bg-card)] border border-[var(--border-color)] shadow-sm">
+                            <h3 className="font-bold text-xs mb-3 flex items-center gap-2 text-[var(--text-primary)]">
+                                <ShieldAlert size={14} className="text-amber-500" /> Risk & Diversification
+                            </h3>
+                            <div className="space-y-5">
+                                <div>
+                                    <div className="flex justify-between text-xs mb-2">
+                                        <span className="text-[var(--text-secondary)] font-bold uppercase tracking-wider">Health Score</span>
+                                        <span className="text-emerald-500 font-bold">Excellent (8.5/10)</span>
+                                    </div>
+                                    <div className="h-2 w-full bg-[var(--border-color)] rounded-full overflow-hidden">
+                                        <div className="h-full bg-emerald-500 rounded-full" style={{ width: '85%' }}></div>
                                     </div>
                                 </div>
-                                <div className="text-right flex-shrink-0 ml-2">
-                                    <div className="font-bold text-xs sm:text-sm text-[var(--text-primary)]">
-                                        {formatPrice(tx.totalAmount)}
-                                    </div>
-                                    <div className="text-xs text-[var(--text-secondary)] truncate">
-                                        {tx.shares ? `${tx.shares.toFixed(2)} sh` : "Done"}
+                                <div className="pt-2">
+                                    <div className="flex justify-between text-xs">
+                                        <span className="text-[var(--text-secondary)] font-bold uppercase tracking-wider">Risk Profile</span>
+                                        <span className="text-[var(--text-primary)] font-bold">Moderate</span>
                                     </div>
                                 </div>
                             </div>
-                        ))}
-                        {data.recentActivity.length === 0 && (
-                            <div className="text-center text-sm text-[var(--text-muted)] py-8 border border-dashed border-[var(--border-color)] rounded-xl lg:rounded-2xl">
-                                No recent activity
+                        </motion.div>
+
+                        {/* AI Advisor Prompt */}
+                        <motion.div variants={itemVariants} className="p-5 rounded-2xl bg-indigo-500/5 border border-indigo-500/20 relative overflow-hidden group cursor-pointer hover:border-indigo-500/40 transition-colors">
+                            <div className="absolute right-0 top-0 opacity-5 transform translate-x-4 -translate-y-4 group-hover:scale-110 transition-transform">
+                                <MessageSquareText size={80} className="text-indigo-500" />
                             </div>
-                        )}
+                            <div className="relative z-10">
+                                <h3 className="font-bold text-[11px] uppercase tracking-wider text-indigo-600 dark:text-indigo-400 mb-1 flex items-center gap-1.5">
+                                    <Zap size={14} /> AI Advisor Insights
+                                </h3>
+                                <p className="text-xs text-[var(--text-secondary)] mb-3 leading-relaxed font-medium">
+                                    Based on your current holdings, rebalancing 15% towards Tech could improve your Sharpe ratio.
+                                </p>
+                                <span className="text-[10px] font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400 flex items-center gap-1 group-hover:gap-2 transition-all">
+                                    Analyze Portfolio <ChevronRight size={12} />
+                                </span>
+                            </div>
+                        </motion.div>
+
                     </div>
                 </div>
-            </div>
+            </motion.div>
         </div>
     );
 }

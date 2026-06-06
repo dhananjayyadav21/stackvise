@@ -157,7 +157,7 @@ export default function LandingPage() {
                   </Link>
                   <Link
                     href="/signup"
-                    className="px-4 py-2 rounded-full bg-[var(--text-primary)] text-[var(--bg-primary)] text-sm font-bold hover:bg-[var(--accent)] hover:text-white transition-all transform hover:-translate-y-0.5 shadow-md hover:shadow-indigo-500/25"
+                    className="px-4 py-2 rounded-full bg-[var(--text-primary)] text-[var(--bg-primary)] text-sm font-bold hover:bg-[var(--accent)] hover:text-slate-900 dark:text-white transition-all transform hover:-translate-y-0.5 shadow-md hover:shadow-indigo-500/25"
                   >
                     Start Investing
                   </Link>
@@ -232,14 +232,14 @@ export default function LandingPage() {
             {user ? (
               <Link
                 href="/dashboard"
-                className="w-full sm:w-auto px-6 py-3 rounded-full bg-[var(--text-primary)] text-[var(--bg-primary)] font-bold text-base hover:bg-[var(--accent)] hover:text-white transition-all transform hover:-translate-y-1 shadow-lg hover:shadow-indigo-500/25 flex items-center justify-center gap-2"
+                className="w-full sm:w-auto px-6 py-3 rounded-full bg-[var(--text-primary)] text-[var(--bg-primary)] font-bold text-base hover:bg-[var(--accent)] hover:text-slate-900 dark:text-white transition-all transform hover:-translate-y-1 shadow-lg hover:shadow-indigo-500/25 flex items-center justify-center gap-2"
               >
                 Go to Dashboard <ArrowRight size={18} />
               </Link>
             ) : (
               <Link
                 href="/signup"
-                className="w-full sm:w-auto px-6 py-3 rounded-full bg-[var(--text-primary)] text-[var(--bg-primary)] font-bold text-base hover:bg-[var(--accent)] hover:text-white transition-all transform hover:-translate-y-1 shadow-lg hover:shadow-indigo-500/25 flex items-center justify-center gap-2"
+                className="w-full sm:w-auto px-6 py-3 rounded-full bg-[var(--text-primary)] text-[var(--bg-primary)] font-bold text-base hover:bg-[var(--accent)] hover:text-slate-900 dark:text-white transition-all transform hover:-translate-y-1 shadow-lg hover:shadow-indigo-500/25 flex items-center justify-center gap-2"
               >
                 Open Free Account <ArrowRight size={18} />
               </Link>
@@ -345,7 +345,7 @@ export default function LandingPage() {
 
       {/* CTA Section */}
       <section className="py-16 px-4">
-        <div className="max-w-4xl mx-auto rounded-[2rem] overflow-hidden relative bg-gradient-to-br from-indigo-600 to-purple-700 text-white text-center px-6 py-12 md:py-16 shadow-2xl">
+        <div className="max-w-4xl mx-auto rounded-[2rem] overflow-hidden relative bg-gradient-to-br from-indigo-600 to-purple-700 text-slate-900 dark:text-white text-center px-6 py-12 md:py-16 shadow-2xl">
           <div className="absolute inset-0 bg-[url('/noise.png')] opacity-10 mix-blend-overlay pointer-events-none"></div>
           <div className="relative z-10">
             <h2 className="text-2xl md:text-4xl font-bold mb-4">Ready to start your journey?</h2>

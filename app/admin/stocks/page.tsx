@@ -79,7 +79,7 @@ export default function AdminStocksPage() {
                     <h1 className="text-3xl font-bold text-gray-900">Stock Management</h1>
                     <p className="text-gray-500">Manage market listings and inventory</p>
                 </div>
-                <Link href="/admin/stocks/new" className="px-4 py-2 rounded-xl bg-indigo-600 text-white font-bold hover:bg-indigo-700 transition-colors flex items-center gap-2">
+                <Link href="/admin/stocks/new" className="px-4 py-2 rounded-xl bg-indigo-600 text-slate-900 dark:text-white font-bold hover:bg-indigo-700 transition-colors flex items-center gap-2">
                     <Plus size={20} /> Add Stock
                 </Link>
             </div>

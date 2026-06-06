@@ -3,7 +3,9 @@
 import Link from "next/link";
 import { useState } from "react";
 import { Logo } from "@/components/Logo";
-import { Mail, Lock, ArrowRight, Eye, EyeOff } from "lucide-react";
+import { Mail, Lock, ArrowRight, Eye, EyeOff, Loader2 } from "lucide-react";
+import { Card, CardContent, CardHeader } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
 
 export default function LoginPage() {
     const [email, setEmail] = useState("");
@@ -38,70 +40,98 @@ export default function LoginPage() {
         }
     };
 
-    const inputStyle = {
-        width: "100%",
-        padding: "14px 14px 14px 42px",
-        borderRadius: 12,
-        border: `1px solid ${error ? "var(--red)" : "var(--border-color)"}`,
-        background: "var(--bg-primary)",
-        color: "var(--text-primary)",
-        fontSize: 14,
-        outline: "none",
-        transition: "border-color 0.2s",
-    };
-
     return (
-        <div style={{ minHeight: "100vh", display: "flex", alignItems: "center", justifyContent: "center", background: "var(--gradient-hero)", padding: 24 }}>
-            <div className="glass animate-fade-in-up" style={{ width: "100%", maxWidth: 420, padding: 40, borderRadius: 24 }}>
-                {/* Logo */}
-                <div style={{ textAlign: "center", marginBottom: 32 }}>
-                    <div style={{ height: 60, display: "flex", justifyContent: "center" }}>
+        <div className="min-h-screen flex items-center justify-center bg-slate-50 dark:bg-[#0B132B] p-4 font-sans selection:bg-emerald-500/30">
+            <Card className="w-full max-w-md bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800 shadow-2xl animate-fade-in-up relative overflow-hidden">
+                <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-emerald-500 via-indigo-500 to-emerald-500" />
+                
+                <CardHeader className="pt-8 pb-4 text-center space-y-2 relative">
+                    <Button 
+                        variant="outline" 
+                        size="sm" 
+                        className="absolute right-4 top-4 text-[10px] h-6 bg-slate-50 dark:bg-slate-950 border-slate-200 dark:border-slate-800 text-slate-500 dark:text-slate-400 hover:text-emerald-400"
+                        onClick={(e) => {
+                            e.preventDefault();
+                            setEmail("demo@stakewise.com");
+                            setPassword("Demo@1234");
+                        }}
+                    >
+                        Demo User
+                    </Button>
+                    <div className="h-12 flex justify-center mb-4">
                         <Logo className="h-full" showTagline />
                     </div>
-                    <h1 style={{ fontSize: 24, fontWeight: 800, color: "var(--text-primary)", marginBottom: 4 }}>Welcome Back</h1>
-                    <p style={{ color: "var(--text-secondary)", fontSize: 14 }}>Sign in to your StakeWise account</p>
-                </div>
+                    <h1 className="text-2xl font-extrabold text-slate-900 dark:text-white tracking-tight">Welcome Back</h1>
+                    <p className="text-slate-500 dark:text-slate-400 text-sm">Sign in to your StakeWise account</p>
+                </CardHeader>
 
-                {error && (
-                    <div style={{ padding: "12px 16px", borderRadius: 12, background: "var(--red-bg)", color: "var(--red)", fontSize: 13, fontWeight: 500, marginBottom: 16 }}>
-                        {error}
-                    </div>
-                )}
+                <CardContent className="px-8 pb-8">
+                    {error && (
+                        <div className="mb-6 p-3 rounded-xl bg-red-500/10 border border-red-500/20 text-red-500 text-sm font-bold text-center">
+                            {error}
+                        </div>
+                    )}
 
-                <form onSubmit={handleSubmit} style={{ display: "flex", flexDirection: "column", gap: 16 }}>
-                    <div style={{ position: "relative" }}>
-                        <Mail size={18} style={{ position: "absolute", left: 14, top: "50%", transform: "translateY(-50%)", color: "var(--text-muted)" }} />
-                        <input type="email" placeholder="Email address" value={email} onChange={(e) => { setEmail(e.target.value); setError(""); }} required style={inputStyle} />
-                    </div>
+                    <form onSubmit={handleSubmit} className="space-y-5">
+                        <div>
+                            <div className="relative">
+                                <Mail size={18} className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-500" />
+                                <input 
+                                    type="email" 
+                                    placeholder="Email address" 
+                                    value={email} 
+                                    onChange={(e) => { setEmail(e.target.value); setError(""); }} 
+                                    required 
+                                    className="w-full pl-11 pr-4 py-3 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-slate-900 dark:text-white outline-none focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 transition-all text-sm font-medium placeholder:text-slate-500" 
+                                />
+                            </div>
+                        </div>
 
-                    <div style={{ position: "relative" }}>
-                        <Lock size={18} style={{ position: "absolute", left: 14, top: "50%", transform: "translateY(-50%)", color: "var(--text-muted)" }} />
-                        <input type={showPassword ? "text" : "password"} placeholder="Password" value={password} onChange={(e) => { setPassword(e.target.value); setError(""); }} required style={{ ...inputStyle, paddingRight: 42 }} />
-                        <button type="button" onClick={() => setShowPassword(!showPassword)} style={{ position: "absolute", right: 14, top: "50%", transform: "translateY(-50%)", background: "none", border: "none", cursor: "pointer", color: "var(--text-muted)", padding: 0 }}>
-                            {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
-                        </button>
-                    </div>
+                        <div>
+                            <div className="relative">
+                                <Lock size={18} className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-500" />
+                                <input 
+                                    type={showPassword ? "text" : "password"} 
+                                    placeholder="Password" 
+                                    value={password} 
+                                    onChange={(e) => { setPassword(e.target.value); setError(""); }} 
+                                    required 
+                                    className="w-full pl-11 pr-12 py-3 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-slate-900 dark:text-white outline-none focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 transition-all text-sm font-medium placeholder:text-slate-500" 
+                                />
+                                <button type="button" onClick={() => setShowPassword(!showPassword)} className="absolute right-4 top-1/2 -translate-y-1/2 text-slate-500 hover:text-slate-700 dark:text-slate-300">
+                                    {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
+                                </button>
+                            </div>
+                        </div>
 
-                    <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-                        <label style={{ display: "flex", alignItems: "center", gap: 8, fontSize: 13, color: "var(--text-secondary)", cursor: "pointer" }}>
-                            <input type="checkbox" checked={remember} onChange={(e) => setRemember(e.target.checked)} style={{ accentColor: "var(--accent)" }} />
-                            Remember me
-                        </label>
-                        <Link href="/forgot-password" style={{ fontSize: 13, color: "var(--accent)", fontWeight: 600, textDecoration: "none" }}>
-                            Forgot password?
+                        <div className="flex justify-between items-center text-sm font-medium">
+                            <label className="flex items-center gap-2 text-slate-500 dark:text-slate-400 cursor-pointer hover:text-slate-700 dark:text-slate-300">
+                                <input 
+                                    type="checkbox" 
+                                    checked={remember} 
+                                    onChange={(e) => setRemember(e.target.checked)} 
+                                    className="rounded border-slate-700 bg-slate-50 dark:bg-slate-950 text-indigo-500 focus:ring-indigo-500"
+                                />
+                                Remember me
+                            </label>
+                            <Link href="/forgot-password" className="text-indigo-400 hover:text-indigo-300 transition-colors">
+                                Forgot password?
+                            </Link>
+                        </div>
+
+                        <Button type="submit" disabled={loading} className="w-full h-12 mt-2 font-bold text-sm bg-indigo-600 hover:bg-indigo-500 text-slate-900 dark:text-white shadow-lg shadow-indigo-500/20">
+                            {loading ? <Loader2 className="animate-spin" size={18} /> : <>Sign In <ArrowRight size={18} className="ml-2" /></>}
+                        </Button>
+                    </form>
+
+                    <div className="text-center mt-6 text-sm text-slate-500 dark:text-slate-400 font-medium">
+                        Don't have an account?{" "}
+                        <Link href="/signup" className="text-emerald-400 hover:text-emerald-300 transition-colors">
+                            Sign up
                         </Link>
                     </div>
-
-                    <button type="submit" disabled={loading} style={{ width: "100%", padding: 14, borderRadius: 12, border: "none", background: "var(--gradient-card)", color: "white", fontSize: 15, fontWeight: 700, cursor: loading ? "not-allowed" : "pointer", opacity: loading ? 0.7 : 1, display: "flex", alignItems: "center", justifyContent: "center", gap: 8, marginTop: 4 }}>
-                        {loading ? "Signing in..." : "Sign In"} {!loading && <ArrowRight size={18} />}
-                    </button>
-                </form>
-
-                <p style={{ textAlign: "center", marginTop: 24, fontSize: 14, color: "var(--text-secondary)" }}>
-                    Don&apos;t have an account?{" "}
-                    <Link href="/signup" style={{ color: "var(--accent)", fontWeight: 600, textDecoration: "none" }}>Sign up</Link>
-                </p>
-            </div>
+                </CardContent>
+            </Card>
         </div>
     );
 }

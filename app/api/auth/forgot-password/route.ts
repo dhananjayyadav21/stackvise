@@ -36,8 +36,10 @@ export async function POST(req: NextRequest) {
 
         try {
             await sendPasswordResetEmail(user.email, resetToken);
-        } catch {
-            // Fail silently
+            console.log("Password reset email sent to:", user.email);
+        } catch (emailError) {
+            console.error("Failed to send password reset email:", emailError);
+            // Fail silently to client
         }
 
         return NextResponse.json({ message: "If an account exists, a reset link has been sent." });

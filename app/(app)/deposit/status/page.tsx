@@ -85,7 +85,7 @@ function TransactionStatus() {
                     <h1 className="text-3xl font-bold mb-2">Deposit Successful!</h1>
                     <p className="text-[var(--text-secondary)]">Funds have been added to your wallet.</p>
                 </div>
-                <Link href="/dashboard" className="px-8 py-3 bg-indigo-600 text-white rounded-xl font-bold hover:bg-indigo-700 transition flex items-center gap-2">
+                <Link href="/dashboard" className="px-8 py-3 bg-indigo-600 text-slate-900 dark:text-white rounded-xl font-bold hover:bg-indigo-700 transition flex items-center gap-2">
                     Go to Dashboard <ArrowRight size={18} />
                 </Link>
             </div>

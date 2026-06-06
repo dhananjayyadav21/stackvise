@@ -1,10 +1,11 @@
 "use client";
 
-import { useEffect, useState, useRef } from "react";
+import { useEffect, useState, useRef, Suspense } from "react";
 import { useSearchParams } from "next/navigation";
 import Link from "next/link";
-import { Check, XCircle, Loader2 } from "lucide-react";
-import { Suspense } from "react";
+import { CheckCircle2, XCircle, Loader2, ArrowRight } from "lucide-react";
+import { Card, CardContent } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
 
 function VerifyEmailContent() {
     const searchParams = useSearchParams();
@@ -36,51 +37,60 @@ function VerifyEmailContent() {
     }, [token]);
 
     return (
-        <div className="glass animate-fade-in-up" style={{ width: "100%", maxWidth: 420, padding: 48, borderRadius: 24, textAlign: "center" }}>
-            {status === "loading" && (
-                <>
-                    <Loader2 size={48} style={{ color: "var(--accent)", animation: "spin 1s linear infinite", margin: "0 auto 24px" }} />
-                    <h1 style={{ fontSize: 22, fontWeight: 800, color: "var(--text-primary)" }}>Verifying your email...</h1>
-                </>
-            )}
+        <Card className="w-full max-w-md bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800 shadow-2xl animate-fade-in-up">
+            <CardContent className="pt-10 pb-8 px-8 text-center space-y-6">
+                {status === "loading" && (
+                    <>
+                        <Loader2 size={48} className="text-indigo-500 animate-spin mx-auto mb-6" />
+                        <h1 className="text-2xl font-extrabold text-slate-900 dark:text-white tracking-tight">Verifying your email...</h1>
+                        <p className="text-slate-500 dark:text-slate-400 text-sm">Please wait while we confirm your credentials.</p>
+                    </>
+                )}
 
-            {status === "success" && (
-                <>
-                    <div style={{ width: 64, height: 64, borderRadius: "50%", background: "var(--green)", display: "flex", alignItems: "center", justifyContent: "center", margin: "0 auto 24px" }}>
-                        <Check size={32} color="white" />
-                    </div>
-                    <h1 style={{ fontSize: 22, fontWeight: 800, color: "var(--text-primary)", marginBottom: 8 }}>Email Verified!</h1>
-                    <p style={{ color: "var(--text-secondary)", fontSize: 14, marginBottom: 24 }}>{message}</p>
-                    <Link href="/login" style={{ display: "inline-flex", alignItems: "center", gap: 8, padding: "14px 32px", borderRadius: 12, background: "var(--gradient-card)", color: "white", fontWeight: 700, textDecoration: "none" }}>
-                        Sign In
-                    </Link>
-                </>
-            )}
+                {status === "success" && (
+                    <>
+                        <CheckCircle2 size={64} className="text-emerald-500 mx-auto mb-2" />
+                        <h1 className="text-2xl font-extrabold text-slate-900 dark:text-white tracking-tight">Email Verified!</h1>
+                        <p className="text-slate-500 dark:text-slate-400 text-sm">{message}</p>
+                        <div className="pt-4">
+                            <Link href="/login" className="block w-full">
+                                <Button className="w-full h-12 bg-emerald-500 hover:bg-emerald-400 text-slate-900 font-bold text-sm shadow-lg shadow-emerald-500/20">
+                                    Sign In <ArrowRight size={16} className="ml-2" />
+                                </Button>
+                            </Link>
+                        </div>
+                    </>
+                )}
 
-            {status === "error" && (
-                <>
-                    <div style={{ width: 64, height: 64, borderRadius: "50%", background: "var(--red)", display: "flex", alignItems: "center", justifyContent: "center", margin: "0 auto 24px" }}>
-                        <XCircle size={32} color="white" />
-                    </div>
-                    <h1 style={{ fontSize: 22, fontWeight: 800, color: "var(--text-primary)", marginBottom: 8 }}>Verification Failed</h1>
-                    <p style={{ color: "var(--text-secondary)", fontSize: 14, marginBottom: 24 }}>{message}</p>
-                    <Link href="/signup" style={{ display: "inline-flex", alignItems: "center", gap: 8, padding: "14px 32px", borderRadius: 12, background: "var(--gradient-card)", color: "white", fontWeight: 700, textDecoration: "none" }}>
-                        Sign Up Again
-                    </Link>
-                </>
-            )}
-        </div>
+                {status === "error" && (
+                    <>
+                        <XCircle size={64} className="text-red-500 mx-auto mb-2" />
+                        <h1 className="text-2xl font-extrabold text-slate-900 dark:text-white tracking-tight">Verification Failed</h1>
+                        <p className="text-slate-500 dark:text-slate-400 text-sm">{message}</p>
+                        <div className="pt-4">
+                            <Link href="/signup" className="block w-full">
+                                <Button variant="secondary" className="w-full h-12 bg-slate-800 hover:bg-slate-700 text-slate-900 dark:text-white font-bold text-sm border border-slate-700">
+                                    Sign Up Again
+                                </Button>
+                            </Link>
+                        </div>
+                    </>
+                )}
+            </CardContent>
+        </Card>
     );
 }
 
 export default function VerifyEmailPage() {
     return (
-        <div style={{ minHeight: "100vh", display: "flex", alignItems: "center", justifyContent: "center", background: "var(--gradient-hero)", padding: 24 }}>
+        <div className="min-h-screen flex items-center justify-center bg-slate-50 dark:bg-[#0B132B] p-4 font-sans selection:bg-emerald-500/30">
             <Suspense fallback={
-                <div className="glass" style={{ width: "100%", maxWidth: 420, padding: 48, borderRadius: 24, textAlign: "center" }}>
-                    <Loader2 size={48} style={{ color: "var(--accent)", animation: "spin 1s linear infinite", margin: "0 auto 24px" }} />
-                    <h1 style={{ fontSize: 22, fontWeight: 800, color: "var(--text-primary)" }}>Loading...</h1>
-                </div>
+                <Card className="w-full max-w-md bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800 shadow-2xl">
+                    <CardContent className="pt-10 pb-8 px-8 text-center space-y-6">
+                        <Loader2 size={48} className="text-indigo-500 animate-spin mx-auto mb-6" />
+                        <h1 className="text-2xl font-extrabold text-slate-900 dark:text-white tracking-tight">Loading...</h1>
+                    </CardContent>
+                </Card>
             }>
                 <VerifyEmailContent />
             </Suspense>

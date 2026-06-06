@@ -246,7 +246,7 @@ export default function EditStockPage() {
                     <button
                         type="submit"
                         disabled={submitting}
-                        className="w-full py-4 rounded-xl bg-indigo-600 text-white font-bold text-lg hover:bg-indigo-700 transition-colors flex items-center justify-center gap-2 disabled:opacity-50"
+                        className="w-full py-4 rounded-xl bg-indigo-600 text-slate-900 dark:text-white font-bold text-lg hover:bg-indigo-700 transition-colors flex items-center justify-center gap-2 disabled:opacity-50"
                     >
                         {submitting ? <Loader2 className="animate-spin" /> : <><Save size={20} /> Update Stock</>}
                     </button>

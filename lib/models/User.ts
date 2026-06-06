@@ -24,7 +24,9 @@ export interface IUser extends Document {
     lastLoginIP: string | null;
     createdAt: Date;
     updatedAt: Date;
-    balance: number;
+    balance: number; // Legacy balance, transitioning to Wallet model
+    kycStatus: "PENDING" | "VERIFIED" | "REJECTED" | "NOT_STARTED";
+    riskProfile: "CONSERVATIVE" | "MODERATE" | "AGGRESSIVE" | "UNKNOWN";
 }
 
 const UserSchema = new Schema<IUser>(
@@ -49,6 +51,8 @@ const UserSchema = new Schema<IUser>(
         lastLogin: { type: Date, default: null },
         lastLoginIP: { type: String, default: null },
         balance: { type: Number, default: 10000 },
+        kycStatus: { type: String, enum: ["PENDING", "VERIFIED", "REJECTED", "NOT_STARTED"], default: "NOT_STARTED" },
+        riskProfile: { type: String, enum: ["CONSERVATIVE", "MODERATE", "AGGRESSIVE", "UNKNOWN"], default: "UNKNOWN" },
     },
     { timestamps: true }
 );

@@ -7,6 +7,8 @@ import { connectDB } from "@/lib/db";
 import User from "@/lib/models/User";
 import Transaction from "@/lib/models/Transaction";
 import Notification from "@/lib/models/Notification";
+import Wallet from "@/lib/models/Wallet";
+import WalletTransaction from "@/lib/models/WalletTransaction";
 
 export async function POST(request: Request) {
     try {
@@ -53,12 +55,31 @@ export async function POST(request: Request) {
         // Payment is valid, update wallet
         await connectDB();
 
-        // Add funds to wallet
+        // For backward compatibility
         const updatedUser = await User.findByIdAndUpdate(
             user._id,
-            { $inc: { walletBalance: amountToAdd } },
+            { $inc: { balance: amountToAdd } },
             { new: true }
         );
+
+        // Advanced Wallet Management
+        let userWallet = await Wallet.findOne({ userId: user._id });
+        if (!userWallet) {
+            userWallet = await Wallet.create({ userId: user._id, balance: 0, currency: "INR" });
+        }
+        
+        userWallet.balance += amountToAdd;
+        await userWallet.save();
+
+        // Record Detailed Wallet Ledger Transaction
+        await WalletTransaction.create({
+            walletId: userWallet._id,
+            amount: amountToAdd,
+            type: "CREDIT",
+            status: "COMPLETED",
+            referenceId: razorpay_payment_id,
+            description: description,
+        });
 
         // Record Transaction
         await Transaction.create({
@@ -81,7 +102,7 @@ export async function POST(request: Request) {
         return NextResponse.json({
             success: true,
             message: "Payment verified and wallet updated",
-            newBalance: updatedUser.walletBalance
+            newBalance: userWallet.balance
         });
 
     } catch (error: any) {

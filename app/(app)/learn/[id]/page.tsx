@@ -16,9 +16,9 @@ export default function LessonPage({ params }: { params: Promise<{ id: string }>
 
     if (!lesson) {
         return (
-            <div className="flex flex-col items-center justify-center min-h-[50vh] gap-4">
-                <h2 className="text-2xl font-bold text-[var(--text-primary)]">Lesson Not Found</h2>
-                <Link href="/learn" className="text-[var(--accent)] hover:underline">
+            <div className="flex flex-col items-center justify-center min-h-[60vh] gap-4">
+                <h2 className="text-2xl font-extrabold text-[var(--text-primary)]">Lesson Not Found</h2>
+                <Link href="/learn" className="text-indigo-500 font-bold hover:underline">
                     Back to Lessons
                 </Link>
             </div>
@@ -48,39 +48,40 @@ export default function LessonPage({ params }: { params: Promise<{ id: string }>
     };
 
     return (
-        <div className="max-w-4xl mx-auto animate-fade-in relative">
-            {/* Toast for Copy Feedback */}
-            {showToast && (
-                <div className="fixed top-24 right-4 z-50 px-4 py-2 rounded-lg bg-[var(--text-primary)] text-[var(--bg-primary)] text-sm font-semibold shadow-lg animate-fade-in-up">
-                    Link copied to clipboard!
-                </div>
-            )}
+        <div className="p-3 sm:p-4 lg:p-6 font-sans">
+            <div className="w-full mx-auto space-y-5 animate-fade-in relative">
+                {/* Toast for Copy Feedback */}
+                {showToast && (
+                    <div className="fixed top-24 right-4 z-50 px-5 py-3 rounded-xl bg-emerald-500 text-white text-sm font-bold shadow-lg animate-fade-in-up">
+                        Link copied to clipboard!
+                    </div>
+                )}
 
-            {/* Back Button */}
-            <Link href="/learn" className="inline-flex items-center gap-2 text-sm font-semibold text-[var(--text-secondary)] hover:text-[var(--text-primary)] mb-6 transition-colors">
-                <ArrowLeft size={16} /> Back to Lessons
-            </Link>
+                {/* Back Button */}
+                <Link href="/learn" className="inline-flex items-center gap-2 text-sm font-bold text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors">
+                    <ArrowLeft size={16} /> Back to Lessons
+                </Link>
 
-            {/* Header */}
-            <div className="card p-6 md:p-10 mb-8 border-b-4 border-[var(--accent)]">
-                <div className="flex flex-col md:flex-row gap-6 items-start md:items-center justify-between">
-                    <div className="flex items-start gap-4">
-                        <div className="w-16 h-16 rounded-2xl bg-[var(--bg-secondary)] flex items-center justify-center text-4xl flex-shrink-0 shadow-sm">
+                {/* Header */}
+                <div className="bg-[var(--bg-card)] border border-[var(--border-color)] rounded-2xl p-5 md:p-6 border-t-4 border-t-indigo-500 shadow-sm">
+                    <div className="flex flex-col md:flex-row gap-6 items-start md:items-center justify-between">
+                        <div className="flex items-start gap-5">
+                            <div className="w-16 h-16 rounded-2xl bg-[var(--bg-primary)] border border-[var(--border-color)] flex items-center justify-center text-4xl flex-shrink-0 shadow-sm">
                             {lesson.icon}
                         </div>
-                        <div>
-                            <div className="flex items-center gap-2 mb-2">
-                                <span className={`px-2.5 py-0.5 rounded text-[11px] font-bold uppercase tracking-wider ${lesson.difficulty === "Beginner"
-                                    ? "bg-[var(--green-bg)] text-[var(--green)]"
-                                    : lesson.difficulty === "Intermediate"
-                                        ? "bg-[var(--yellow-bg)] text-[var(--yellow)]"
-                                        : "bg-[var(--red-bg)] text-[var(--red)]"
-                                    }`}>
-                                    {lesson.difficulty}
-                                </span>
-                                <span className="text-xs font-semibold text-[var(--text-muted)] uppercase tracking-wider">
-                                    {lesson.category}
-                                </span>
+                            <div>
+                                <div className="flex items-center gap-2 mb-3">
+                                    <span className={`px-2.5 py-1 rounded-md text-[10px] font-bold uppercase tracking-wider ${lesson.difficulty === "Beginner"
+                                        ? "bg-emerald-500/10 text-emerald-500"
+                                        : lesson.difficulty === "Intermediate"
+                                            ? "bg-amber-500/10 text-amber-500"
+                                            : "bg-red-500/10 text-red-500"
+                                        }`}>
+                                        {lesson.difficulty}
+                                    </span>
+                                    <span className="text-[10px] font-bold text-[var(--text-secondary)] uppercase tracking-wider">
+                                        {lesson.category}
+                                    </span>
                             </div>
                             <h1 className="text-2xl md:text-4xl font-extrabold text-[var(--text-primary)] leading-tight mb-2">
                                 {lesson.title}
@@ -97,17 +98,17 @@ export default function LessonPage({ params }: { params: Promise<{ id: string }>
                     </div>
                     {/* Share Button */}
                     <button
-                        onClick={handleShare}
-                        className="p-3 rounded-full bg-[var(--bg-secondary)] text-[var(--text-primary)] hover:bg-[var(--border-color)] transition-colors"
-                        title="Share Lesson"
-                    >
-                        <Share2 size={20} />
-                    </button>
+                            onClick={handleShare}
+                            className="p-3.5 rounded-xl bg-[var(--bg-primary)] border border-[var(--border-color)] text-[var(--text-secondary)] hover:text-indigo-500 hover:border-indigo-500/50 transition-all shadow-sm"
+                            title="Share Lesson"
+                        >
+                            <Share2 size={16} />
+                        </button>
+                    </div>
                 </div>
-            </div>
 
-            {/* Content */}
-            <div className="card p-8 md:p-12">
+                {/* Content */}
+                <div className="bg-[var(--bg-card)] border border-[var(--border-color)] rounded-2xl p-5 md:p-6 shadow-sm">
                 <article className="prose prose-lg dark:prose-invert max-w-none">
                     <div
                         dangerouslySetInnerHTML={{ __html: marked(lesson.content || "") }}
@@ -119,16 +120,17 @@ export default function LessonPage({ params }: { params: Promise<{ id: string }>
                     <AILessonAssistant lesson={lesson} />
                 </div>
 
-                <div className="mt-12 pt-8 border-t border-[var(--border-color)] flex justify-between items-center">
-                    <p className="text-sm text-[var(--text-muted)] italic">
-                        Congratulations! You've completed this lesson.
-                    </p>
-                    <Link
-                        href="/learn"
-                        className="px-6 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold shadow-lg hover:shadow-xl hover:-translate-y-1 transition-all flex items-center gap-2"
-                    >
-                        <BookOpen size={18} /> Complete & Return
-                    </Link>
+                    <div className="mt-8 pt-6 border-t border-[var(--border-color)] flex justify-between items-center bg-[var(--bg-primary)]/30 -mx-5 md:-mx-6 -mb-5 md:-mb-6 p-5 md:p-6 rounded-b-2xl">
+                        <p className="text-xs font-bold text-[var(--text-secondary)] italic">
+                            Congratulations! You've completed this lesson.
+                        </p>
+                        <Link
+                            href="/learn"
+                            className="px-4 py-2.5 rounded-xl bg-[var(--text-primary)] hover:bg-[var(--text-primary)]/90 text-[var(--bg-card)] font-bold text-sm shadow-lg shadow-black/10 transition-all flex items-center gap-2"
+                        >
+                            <BookOpen size={16} /> Complete & Return
+                        </Link>
+                    </div>
                 </div>
             </div>
         </div>
