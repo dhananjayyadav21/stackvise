@@ -9,8 +9,7 @@ export const metadata: Metadata = {
     "Own Smarter, Grow Together. A modern fractional investing platform with AI-powered suggestions and beginner-friendly tools.",
   icons: {
     icon: [
-      { url: '/icon.svg', type: 'image/svg+xml' },
-      { url: '/favicon.ico', sizes: 'any' }
+      { url: '/icon.svg', type: 'image/svg+xml' }
     ],
     apple: '/icon.svg',
   },
