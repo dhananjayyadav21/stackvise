@@ -112,15 +112,15 @@ export default function WalletClient({ balance, initialTransactions }: { balance
     };
 
     return (
-        <div className="p-3 sm:p-4 lg:p-6 font-sans">
+        <div className="p-3 sm:p-4 lg:p-4 font-sans">
             <Script src="https://checkout.razorpay.com/v1/checkout.js" />
             <div className="w-full mx-auto space-y-5">
                 
                 {/* Header */}
                 <div className="flex flex-col sm:flex-row justify-between items-start sm:items-end pb-4 border-b border-[var(--border-color)]">
                     <div>
-                        <h1 className="text-2xl font-extrabold tracking-tight text-[var(--text-primary)]">Wallet</h1>
-                        <p className="text-[var(--text-secondary)] text-xs mt-1">Manage your funds and transaction history securely.</p>
+                        <h1 className="text-xl font-extrabold tracking-tight text-[var(--text-primary)]">Wallet</h1>
+                        <p className="text-[var(--text-secondary)] text-[10px] mt-1">Manage your funds and transaction history securely.</p>
                     </div>
                 </div>
 
@@ -128,33 +128,33 @@ export default function WalletClient({ balance, initialTransactions }: { balance
                     
                     {/* Left Col: Balance & Actions */}
                     <div className="xl:col-span-1 space-y-5">
-                        <Card className="bg-[var(--bg-card)] border border-[var(--border-color)] shadow-sm rounded-2xl overflow-hidden relative">
-                            <div className="absolute top-0 right-0 p-5 opacity-10">
+                        <Card className="bg-[var(--bg-card)] border border-[var(--border-color)] shadow-sm rounded-xl overflow-hidden relative">
+                            <div className="absolute top-0 right-0 p-4 opacity-10">
                                 <Wallet size={100} />
                             </div>
-                            <CardContent className="p-5 relative z-10">
+                            <CardContent className="p-4 relative z-10">
                                 <p className="text-[10px] font-bold text-[var(--text-secondary)] uppercase tracking-wider mb-2">Available Balance</p>
-                                <h2 className="text-3xl font-extrabold text-[var(--text-primary)] tabular-nums tracking-tight mb-6">
+                                <h2 className="text-2xl font-extrabold text-[var(--text-primary)] tabular-nums tracking-tight mb-6">
                                     {formatPrice(balance)}
                                 </h2>
                                 <div className="grid grid-cols-2 gap-3">
-                                    <Button onClick={() => setDepositModalOpen(true)} className="h-10 text-xs bg-[var(--text-primary)] hover:bg-[var(--text-primary)]/90 text-[var(--bg-card)] font-bold shadow-lg w-full flex items-center justify-center gap-1.5 rounded-xl">
+                                    <Button onClick={() => setDepositModalOpen(true)} className="h-10 text-[10px] bg-[var(--text-primary)] hover:bg-[var(--text-primary)]/90 text-[var(--bg-card)] font-bold shadow-lg w-full flex items-center justify-center gap-1.5 rounded-xl">
                                         <ArrowDownToLine size={14} /> Add Money
                                     </Button>
-                                    <Button onClick={() => setWithdrawModalOpen(true)} variant="outline" className="h-10 text-xs border border-[var(--border-color)] bg-[var(--bg-card)] hover:bg-[var(--bg-primary)] text-[var(--text-primary)] font-bold w-full flex items-center justify-center gap-1.5 rounded-xl">
+                                    <Button onClick={() => setWithdrawModalOpen(true)} variant="outline" className="h-10 text-[10px] border border-[var(--border-color)] bg-[var(--bg-card)] hover:bg-[var(--bg-primary)] text-[var(--text-primary)] font-bold w-full flex items-center justify-center gap-1.5 rounded-xl">
                                         <ArrowUpFromLine size={14} /> Withdraw
                                     </Button>
                                 </div>
                             </CardContent>
                         </Card>
 
-                        <Card className="bg-emerald-500/5 border border-emerald-500/20 shadow-sm rounded-2xl">
+                        <Card className="bg-emerald-500/5 border border-emerald-500/20 shadow-sm rounded-xl">
                             <CardContent className="p-4">
                                 <div className="flex items-center gap-2 mb-2">
                                     <ShieldCheck className="text-emerald-500" size={18} />
-                                    <h3 className="font-bold text-sm text-emerald-600 dark:text-emerald-400">Bank-Grade Security</h3>
+                                    <h3 className="font-bold text-xs text-emerald-600 dark:text-emerald-400">Bank-Grade Security</h3>
                                 </div>
-                                <p className="text-xs text-[var(--text-secondary)] font-medium leading-relaxed">
+                                <p className="text-[10px] text-[var(--text-secondary)] font-medium leading-relaxed">
                                     Your funds are protected with 256-bit encryption. Settlements are processed instantly via Razorpay Secure.
                                 </p>
                             </CardContent>
@@ -163,17 +163,17 @@ export default function WalletClient({ balance, initialTransactions }: { balance
 
                     {/* Right Col: Ledger */}
                     <div className="xl:col-span-2 space-y-5">
-                        <Card className="bg-[var(--bg-card)] border border-[var(--border-color)] shadow-sm rounded-2xl overflow-hidden h-full">
+                        <Card className="bg-[var(--bg-card)] border border-[var(--border-color)] shadow-sm rounded-xl overflow-hidden h-full">
                             <div className="p-4 border-b border-[var(--border-color)] flex justify-between items-center bg-[var(--bg-sidebar)]/30">
-                                <h3 className="font-bold text-[var(--text-primary)] flex items-center gap-2 text-base">
+                                <h3 className="font-bold text-[var(--text-primary)] flex items-center gap-2 text-sm">
                                     <History size={16} className="text-indigo-500" /> Transaction Ledger
                                 </h3>
-                                <Button variant="outline" size="sm" className="h-8 text-xs font-bold rounded-lg border-[var(--border-color)] px-3">
+                                <Button variant="outline" size="sm" className="h-8 text-[10px] font-bold rounded-lg border-[var(--border-color)] px-3">
                                     <Download size={14} className="mr-1.5" /> Export
                                 </Button>
                             </div>
                             <div className="overflow-x-auto">
-                                <table className="w-full text-sm text-left">
+                                <table className="w-full text-xs text-left">
                                     <thead className="text-[10px] text-[var(--text-secondary)] uppercase bg-[var(--bg-sidebar)] border-b border-[var(--border-color)] tracking-wider">
                                         <tr>
                                             <th className="px-4 py-3 font-bold">Transaction</th>
@@ -182,7 +182,7 @@ export default function WalletClient({ balance, initialTransactions }: { balance
                                             <th className="px-4 py-3 font-bold text-right">Amount</th>
                                         </tr>
                                     </thead>
-                                    <tbody className="divide-y divide-[var(--border-color)] font-medium text-[var(--text-primary)] text-sm">
+                                    <tbody className="divide-y divide-[var(--border-color)] font-medium text-[var(--text-primary)] text-xs">
                                         {transactions.length === 0 ? (
                                             <tr>
                                                 <td colSpan={4} className="px-4 py-10 text-center text-[var(--text-secondary)]">No transactions found.</td>
@@ -201,13 +201,13 @@ export default function WalletClient({ balance, initialTransactions }: { balance
                                                                 {t.type === 'DEPOSIT' ? <ArrowDownToLine size={14}/> : t.type === 'WITHDRAW' ? <ArrowUpFromLine size={14}/> : <Wallet size={14}/>}
                                                             </div>
                                                             <div>
-                                                                <span className="font-bold block text-[var(--text-primary)] text-xs">{t.type}</span>
+                                                                <span className="font-bold block text-[var(--text-primary)] text-[10px]">{t.type}</span>
                                                                 <span className="text-[10px] text-[var(--text-secondary)] block">{t.description || "Wallet Transfer"}</span>
                                                             </div>
                                                         </div>
                                                     </td>
                                                     <td className="px-4 py-3 font-mono text-[10px] text-[var(--text-secondary)]">{t.paymentId || t._id.slice(-8)}</td>
-                                                    <td className="px-4 py-3 text-xs text-[var(--text-secondary)]">
+                                                    <td className="px-4 py-3 text-[10px] text-[var(--text-secondary)]">
                                                         {new Date(t.createdAt).toLocaleDateString("en-US", { month: "short", day: "numeric", hour: "2-digit", minute: "2-digit" })}
                                                     </td>
                                                     <td className={`px-4 py-3 text-right font-extrabold tabular-nums ${t.type === 'DEPOSIT' || t.type === 'SELL' ? 'text-emerald-500' : 'text-red-500'}`}>
@@ -226,17 +226,17 @@ export default function WalletClient({ balance, initialTransactions }: { balance
                 {/* Modals */}
                 {(isDepositModalOpen || isWithdrawModalOpen) && (
                     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm animate-fade-in-up">
-                        <div className="w-full max-w-sm bg-[var(--bg-card)] border border-[var(--border-color)] rounded-2xl shadow-2xl overflow-hidden">
-                            <div className="p-5 border-b border-[var(--border-color)] bg-[var(--bg-sidebar)]/50 flex justify-between items-center">
-                                <h2 className="font-extrabold text-[var(--text-primary)] text-base flex items-center gap-2">
+                        <div className="w-full max-w-sm bg-[var(--bg-card)] border border-[var(--border-color)] rounded-xl shadow-2xl overflow-hidden">
+                            <div className="p-4 border-b border-[var(--border-color)] bg-[var(--bg-sidebar)]/50 flex justify-between items-center">
+                                <h2 className="font-extrabold text-[var(--text-primary)] text-sm flex items-center gap-2">
                                     {isDepositModalOpen ? <ArrowDownToLine size={16} className="text-emerald-500"/> : <ArrowUpFromLine size={16} className="text-red-500"/>}
                                     {isDepositModalOpen ? "Deposit Funds" : "Withdraw Funds"}
                                 </h2>
                                 <button onClick={() => { setDepositModalOpen(false); setWithdrawModalOpen(false); }} className="text-[var(--text-secondary)] hover:text-[var(--text-primary)]"><XCircle size={18}/></button>
                             </div>
-                            <div className="p-5 space-y-4">
+                            <div className="p-4 space-y-4">
                                 {isWithdrawModalOpen && (
-                                    <div className="flex justify-between text-xs bg-[var(--bg-primary)] p-3 rounded-lg border border-[var(--border-color)]">
+                                    <div className="flex justify-between text-[10px] bg-[var(--bg-primary)] p-3 rounded-lg border border-[var(--border-color)]">
                                         <span className="text-[var(--text-secondary)] font-bold">Available:</span>
                                         <span className="font-extrabold text-[var(--text-primary)] tabular-nums">{formatPrice(balance)}</span>
                                     </div>
@@ -244,8 +244,8 @@ export default function WalletClient({ balance, initialTransactions }: { balance
                                 <div>
                                     <label className="text-[10px] font-bold text-[var(--text-secondary)] uppercase tracking-wider mb-1 block">Amount</label>
                                     <div className="relative">
-                                        <span className="absolute left-3 top-1/2 -translate-y-1/2 text-[var(--text-secondary)] font-bold text-base">{currency === 'INR' ? '₹' : '$'}</span>
-                                        <input type="number" value={amount} onChange={(e) => setAmount(e.target.value)} placeholder="0.00" className="w-full pl-7 pr-3 py-2.5 rounded-xl bg-[var(--bg-primary)] border border-[var(--border-color)] text-[var(--text-primary)] font-extrabold text-lg outline-none focus:border-emerald-500 tabular-nums" />
+                                        <span className="absolute left-3 top-1/2 -translate-y-1/2 text-[var(--text-secondary)] font-bold text-sm">{currency === 'INR' ? '₹' : '$'}</span>
+                                        <input type="number" value={amount} onChange={(e) => setAmount(e.target.value)} placeholder="0.00" className="w-full pl-7 pr-3 py-2.5 rounded-xl bg-[var(--bg-primary)] border border-[var(--border-color)] text-[var(--text-primary)] font-extrabold text-base outline-none focus:border-emerald-500 tabular-nums" />
                                     </div>
                                 </div>
                                 <div className="grid grid-cols-4 gap-2">
@@ -255,7 +255,7 @@ export default function WalletClient({ balance, initialTransactions }: { balance
                                         </button>
                                     ))}
                                 </div>
-                                <Button disabled={loading} onClick={isDepositModalOpen ? handleDeposit : handleWithdraw} className={`w-full h-10 text-xs font-bold rounded-xl text-white ${isDepositModalOpen ? 'bg-emerald-500 hover:bg-emerald-600 shadow-emerald-500/20' : 'bg-[var(--text-primary)] hover:bg-[var(--text-primary)]/90 shadow-black/20'} shadow-lg mt-2`}>
+                                <Button disabled={loading} onClick={isDepositModalOpen ? handleDeposit : handleWithdraw} className={`w-full h-10 text-[10px] font-bold rounded-xl text-white ${isDepositModalOpen ? 'bg-emerald-500 hover:bg-emerald-600 shadow-emerald-500/20' : 'bg-[var(--text-primary)] hover:bg-[var(--text-primary)]/90 shadow-black/20'} shadow-lg mt-2`}>
                                     {loading ? <Loader2 className="animate-spin" /> : isDepositModalOpen ? "Proceed to Payment" : "Confirm Withdrawal"}
                                 </Button>
                             </div>

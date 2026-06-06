@@ -108,22 +108,22 @@ export default function StockDetailPage() {
     };
 
     return (
-        <div className="p-3 sm:p-4 lg:p-6 font-sans">
+        <div className="p-3 sm:p-4 lg:p-4 font-sans">
             <div className="w-full mx-auto space-y-5">
                 
                 {/* AI Suggestion Modal */}
                 {showSuggestion && (
                     <div className="fixed bottom-6 right-6 z-50 w-full max-w-sm animate-fade-in-up">
-                        <div className="bg-[var(--bg-card)] border border-indigo-500/30 rounded-2xl shadow-2xl overflow-hidden">
+                        <div className="bg-[var(--bg-card)] border border-indigo-500/30 rounded-xl shadow-2xl overflow-hidden">
                             <div className="p-4 bg-indigo-500/10 border-b border-indigo-500/20 flex justify-between items-center">
                                 <div className="flex items-center gap-2 text-indigo-500 font-bold"><Brain size={18}/> AI Insight: {stock.symbol}</div>
                                 <button onClick={() => setShowSuggestion(false)} className="text-[var(--text-secondary)] hover:text-[var(--text-primary)]"><X size={16}/></button>
                             </div>
-                            <div className="p-5 space-y-4">
-                                <div className="p-3 bg-[var(--bg-primary)] rounded-xl text-sm text-[var(--text-primary)] border border-[var(--border-color)]">
+                            <div className="p-4 space-y-4">
+                                <div className="p-3 bg-[var(--bg-primary)] rounded-xl text-xs text-[var(--text-primary)] border border-[var(--border-color)]">
                                     <span className="font-bold text-cyan-500 block mb-1">Performance</span> {aiInsights.pastAnalysis}
                                 </div>
-                                <div className="p-3 bg-[var(--bg-primary)] rounded-xl text-sm text-[var(--text-primary)] border border-[var(--border-color)]">
+                                <div className="p-3 bg-[var(--bg-primary)] rounded-xl text-xs text-[var(--text-primary)] border border-[var(--border-color)]">
                                     <span className="font-bold text-violet-500 block mb-1">Outlook</span> {aiInsights.futureOutlook}
                                 </div>
                                 <Button className="w-full bg-indigo-600 hover:bg-indigo-500 text-white font-bold" onClick={() => { setShowSuggestion(false); setActiveTab(aiInsights.action === 'buy' ? 'BUY' : 'SELL'); }}>
@@ -134,22 +134,22 @@ export default function StockDetailPage() {
                     </div>
                 )}
 
-                <Link href="/stocks" className="inline-flex items-center gap-2 text-sm font-bold text-[var(--text-secondary)] hover:text-emerald-500 transition-colors">
+                <Link href="/stocks" className="inline-flex items-center gap-2 text-xs font-bold text-[var(--text-secondary)] hover:text-emerald-500 transition-colors">
                     <ArrowLeft size={16} /> Back to Market
                 </Link>
 
                 {/* Header */}
                 <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-4 border-b border-[var(--border-color)]">
                     <div className="flex items-center gap-4">
-                        <div className="w-12 h-12 rounded-2xl bg-[var(--bg-primary)] border border-[var(--border-color)] flex items-center justify-center text-2xl shadow-sm">{stock.logo}</div>
+                        <div className="w-12 h-12 rounded-xl bg-[var(--bg-primary)] border border-[var(--border-color)] flex items-center justify-center text-xl shadow-sm">{stock.logo}</div>
                         <div>
-                            <h1 className="text-3xl font-extrabold tracking-tight text-[var(--text-primary)]">{stock.symbol}</h1>
-                            <p className="text-xs text-[var(--text-secondary)] font-medium mt-0.5">{stock.name}</p>
+                            <h1 className="text-2xl font-extrabold tracking-tight text-[var(--text-primary)]">{stock.symbol}</h1>
+                            <p className="text-[10px] text-[var(--text-secondary)] font-medium mt-0.5">{stock.name}</p>
                         </div>
                     </div>
                     <div className="flex flex-col md:items-end">
-                        <div className="text-3xl font-extrabold tabular-nums tracking-tight text-[var(--text-primary)]">{formatPrice(stock.price)}</div>
-                        <div className={`flex items-center gap-1.5 font-bold text-xs tabular-nums mt-0.5 ${stock.changePercent >= 0 ? "text-emerald-500" : "text-red-500"}`}>
+                        <div className="text-2xl font-extrabold tabular-nums tracking-tight text-[var(--text-primary)]">{formatPrice(stock.price)}</div>
+                        <div className={`flex items-center gap-1.5 font-bold text-[10px] tabular-nums mt-0.5 ${stock.changePercent >= 0 ? "text-emerald-500" : "text-red-500"}`}>
                             {stock.changePercent >= 0 ? <TrendingUp size={14} /> : <TrendingDown size={14} />}
                             {stock.changePercent >= 0 ? "+" : ""}{formatPrice(Math.abs(stock.change))} ({formatPercent(stock.changePercent)})
                         </div>
@@ -161,10 +161,10 @@ export default function StockDetailPage() {
                     {/* Left Col */}
                     <div className="xl:col-span-2 space-y-5">
                         {/* Interactive Chart */}
-                        <Card className="bg-[var(--bg-card)] border border-[var(--border-color)] shadow-sm rounded-2xl overflow-hidden">
-                            <CardContent className="p-5">
+                        <Card className="bg-[var(--bg-card)] border border-[var(--border-color)] shadow-sm rounded-xl overflow-hidden">
+                            <CardContent className="p-4">
                                 <div className="flex justify-between items-center mb-4">
-                                    <h3 className="font-bold text-base text-[var(--text-primary)]">Price History</h3>
+                                    <h3 className="font-bold text-sm text-[var(--text-primary)]">Price History</h3>
                                     <div className="flex bg-[var(--bg-primary)] border border-[var(--border-color)] rounded-lg p-1">
                                         {["1M", "3M", "6M", "1Y", "ALL"].map(t => (
                                             <button key={t} onClick={() => setTimeRange(t)} className={`px-2.5 py-1 text-[10px] font-bold rounded-md transition-colors ${timeRange === t ? 'bg-[var(--bg-sidebar)] text-[var(--text-primary)] shadow-sm border border-[var(--border-color)]' : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'}`}>
@@ -193,9 +193,9 @@ export default function StockDetailPage() {
                         </Card>
 
                         {/* Market Stats Grid */}
-                        <Card className="bg-[var(--bg-card)] border border-[var(--border-color)] shadow-sm rounded-2xl overflow-hidden">
-                            <CardContent className="p-5">
-                                <h3 className="font-bold mb-4 text-base text-[var(--text-primary)]">Market Stats</h3>
+                        <Card className="bg-[var(--bg-card)] border border-[var(--border-color)] shadow-sm rounded-xl overflow-hidden">
+                            <CardContent className="p-4">
+                                <h3 className="font-bold mb-4 text-sm text-[var(--text-primary)]">Market Stats</h3>
                                 <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
                                     {[
                                         { label: "Market Cap", value: formatCompact(stock.marketCap) },
@@ -209,7 +209,7 @@ export default function StockDetailPage() {
                                     ].map(item => (
                                         <div key={item.label} className="flex flex-col gap-0.5">
                                             <div className="text-[10px] text-[var(--text-secondary)] font-bold uppercase tracking-wider">{item.label}</div>
-                                            <div className="font-extrabold text-sm text-[var(--text-primary)] tabular-nums">{item.value}</div>
+                                            <div className="font-extrabold text-xs text-[var(--text-primary)] tabular-nums">{item.value}</div>
                                         </div>
                                     ))}
                                 </div>
@@ -220,28 +220,28 @@ export default function StockDetailPage() {
                     {/* Right Col (Trading & AI) */}
                     <div className="space-y-5">
                         {/* Trading Widget */}
-                        <Card className="bg-[var(--bg-card)] border border-[var(--border-color)] shadow-xl shadow-black/5 rounded-2xl sticky top-24">
-                            <CardContent className="p-5">
+                        <Card className="bg-[var(--bg-card)] border border-[var(--border-color)] shadow-xl shadow-black/5 rounded-xl sticky top-24">
+                            <CardContent className="p-4">
                                 <div className="flex items-center gap-2 mb-4 text-emerald-500 font-bold"><Calculator size={18} /> Trade {stock.symbol}</div>
                                 <div className="flex p-1 mb-4 bg-[var(--bg-primary)] rounded-xl border border-[var(--border-color)]">
-                                    <button onClick={() => setActiveTab("BUY")} className={`flex-1 py-1.5 text-xs font-bold rounded-lg transition-all ${activeTab === "BUY" ? "bg-[var(--bg-card)] text-[var(--text-primary)] shadow-sm border border-[var(--border-color)]" : "text-[var(--text-secondary)] hover:text-[var(--text-primary)]"}`}>Buy</button>
-                                    <button onClick={() => setActiveTab("SELL")} className={`flex-1 py-1.5 text-xs font-bold rounded-lg transition-all ${activeTab === "SELL" ? "bg-[var(--bg-card)] text-[var(--text-primary)] shadow-sm border border-[var(--border-color)]" : "text-[var(--text-secondary)] hover:text-[var(--text-primary)]"}`}>Sell</button>
+                                    <button onClick={() => setActiveTab("BUY")} className={`flex-1 py-1.5 text-[10px] font-bold rounded-lg transition-all ${activeTab === "BUY" ? "bg-[var(--bg-card)] text-[var(--text-primary)] shadow-sm border border-[var(--border-color)]" : "text-[var(--text-secondary)] hover:text-[var(--text-primary)]"}`}>Buy</button>
+                                    <button onClick={() => setActiveTab("SELL")} className={`flex-1 py-1.5 text-[10px] font-bold rounded-lg transition-all ${activeTab === "SELL" ? "bg-[var(--bg-card)] text-[var(--text-primary)] shadow-sm border border-[var(--border-color)]" : "text-[var(--text-secondary)] hover:text-[var(--text-primary)]"}`}>Sell</button>
                                 </div>
                                 <div className="flex justify-between text-[10px] text-[var(--text-secondary)] mb-2 font-bold uppercase tracking-wider">
                                     {activeTab === "BUY" ? <span>Balance: <span className="text-emerald-500 tabular-nums">{formatPrice(stock.userBalance || 0)}</span></span> : <span>Owned: <span className="text-[var(--text-primary)] tabular-nums">{(stock.userShares || 0).toFixed(4)} shares</span></span>}
                                 </div>
                                 <div className="space-y-4">
                                     <div className="relative">
-                                        <span className="absolute left-3 top-1/2 -translate-y-1/2 text-[var(--text-secondary)] font-bold text-base">{currency === 'INR' ? '₹' : '$'}</span>
-                                        <input type="number" placeholder="0.00" value={amount} onChange={(e) => setAmount(e.target.value)} className="w-full pl-7 pr-3 py-3 rounded-xl bg-[var(--bg-sidebar)] border border-[var(--border-color)] text-[var(--text-primary)] text-xl font-extrabold outline-none focus:border-emerald-500 transition-all tabular-nums placeholder:text-[var(--text-muted)]" />
+                                        <span className="absolute left-3 top-1/2 -translate-y-1/2 text-[var(--text-secondary)] font-bold text-sm">{currency === 'INR' ? '₹' : '$'}</span>
+                                        <input type="number" placeholder="0.00" value={amount} onChange={(e) => setAmount(e.target.value)} className="w-full pl-7 pr-3 py-3 rounded-xl bg-[var(--bg-sidebar)] border border-[var(--border-color)] text-[var(--text-primary)] text-lg font-extrabold outline-none focus:border-emerald-500 transition-all tabular-nums placeholder:text-[var(--text-muted)]" />
                                     </div>
                                     {amount && parseFloat(amount) > 0 && (
-                                        <div className="p-3 rounded-xl bg-[var(--bg-sidebar)] border border-[var(--border-color)] text-xs space-y-2">
+                                        <div className="p-3 rounded-xl bg-[var(--bg-sidebar)] border border-[var(--border-color)] text-[10px] space-y-2">
                                             <div className="flex justify-between"><span className="text-[var(--text-secondary)] font-bold">Est. Shares</span><span className="font-extrabold text-[var(--text-primary)] tabular-nums">{sharesToTrade.toFixed(4)}</span></div>
                                             {activeTab === "BUY" && <div className="flex justify-between"><span className="text-[var(--text-secondary)] font-bold">Est. 1Y Return</span><span className="font-extrabold text-emerald-500 tabular-nums">+{formatPrice(simReturn1y)}</span></div>}
                                         </div>
                                     )}
-                                    <Button className={`w-full py-5 text-sm font-bold rounded-xl ${activeTab === "BUY" ? "bg-emerald-500 hover:bg-emerald-600 text-white shadow-lg shadow-emerald-500/20" : "bg-red-500 hover:bg-red-600 text-white shadow-lg shadow-red-500/20"}`} onClick={handleTrade} disabled={isTrading}>
+                                    <Button className={`w-full py-5 text-xs font-bold rounded-xl ${activeTab === "BUY" ? "bg-emerald-500 hover:bg-emerald-600 text-white shadow-lg shadow-emerald-500/20" : "bg-red-500 hover:bg-red-600 text-white shadow-lg shadow-red-500/20"}`} onClick={handleTrade} disabled={isTrading}>
                                         {isTrading ? <Loader2 className="animate-spin" /> : `${activeTab === "BUY" ? "Buy" : "Sell"} ${stock.symbol}`}
                                     </Button>
                                 </div>
@@ -249,14 +249,14 @@ export default function StockDetailPage() {
                         </Card>
 
                         {/* AI Analysis Widget */}
-                        <Card className="bg-[var(--bg-card)] border border-[var(--border-color)] shadow-sm rounded-2xl">
-                            <CardContent className="p-5">
+                        <Card className="bg-[var(--bg-card)] border border-[var(--border-color)] shadow-sm rounded-xl">
+                            <CardContent className="p-4">
                                 <div className="flex items-center gap-2 mb-3 text-indigo-500 font-bold"><Sparkles size={16} /> AI Analysis</div>
                                 <div className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg font-bold text-[10px] mb-3 ${recStyle.bg} ${recStyle.text}`}><RecIcon size={12} /> {stock.aiRecommendation}</div>
-                                <p className="text-xs text-[var(--text-secondary)] leading-relaxed mb-4 font-medium">{stock.description}</p>
+                                <p className="text-[10px] text-[var(--text-secondary)] leading-relaxed mb-4 font-medium">{stock.description}</p>
                                 <div className="flex items-center justify-between p-3 rounded-xl bg-[var(--bg-primary)] border border-[var(--border-color)]">
                                     <span className="text-[10px] font-bold text-[var(--text-secondary)] uppercase tracking-wider">Growth Score</span>
-                                    <div className="flex items-center gap-1.5 font-extrabold text-amber-500 text-xs"><Star size={14} fill="currentColor" /> {stock.growthScore}/100</div>
+                                    <div className="flex items-center gap-1.5 font-extrabold text-amber-500 text-[10px]"><Star size={14} fill="currentColor" /> {stock.growthScore}/100</div>
                                 </div>
                             </CardContent>
                         </Card>

@@ -91,7 +91,7 @@ export default function GoalsPage() {
     }
 
     return (
-        <div className="p-3 sm:p-4 lg:p-6 font-sans">
+        <div className="p-3 sm:p-4 lg:p-4 font-sans">
             <motion.div 
                 className="w-full mx-auto space-y-5"
                 variants={containerVariants}
@@ -101,10 +101,10 @@ export default function GoalsPage() {
                 {/* Header Section */}
                 <motion.div variants={itemVariants} className="flex flex-col sm:flex-row justify-between items-start sm:items-end pb-4 border-b border-[var(--border-color)]">
                     <div>
-                        <h1 className="text-2xl font-extrabold tracking-tight text-[var(--text-primary)]">Goal-Based Investing</h1>
-                        <p className="text-[var(--text-secondary)] text-xs mt-1">Map your investments to life milestones.</p>
+                        <h1 className="text-xl font-extrabold tracking-tight text-[var(--text-primary)]">Goal-Based Investing</h1>
+                        <p className="text-[var(--text-secondary)] text-[10px] mt-1">Map your investments to life milestones.</p>
                     </div>
-                    <Button onClick={() => setIsCreateOpen(true)} className="rounded-xl h-9 text-xs px-4 mt-3 sm:mt-0 bg-emerald-500 hover:bg-emerald-600 text-white font-bold shadow-lg shadow-emerald-500/20">
+                    <Button onClick={() => setIsCreateOpen(true)} className="rounded-xl h-9 text-[10px] px-4 mt-3 sm:mt-0 bg-emerald-500 hover:bg-emerald-600 text-white font-bold shadow-lg shadow-emerald-500/20">
                         <Plus size={14} className="mr-1.5" /> Create New Goal
                     </Button>
                 </motion.div>
@@ -112,13 +112,13 @@ export default function GoalsPage() {
                 {/* Goals Grid */}
                 <motion.div variants={itemVariants} className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
                     {goals.length === 0 ? (
-                        <div className="col-span-full p-8 rounded-2xl bg-[var(--bg-card)] border border-[var(--border-color)] flex flex-col items-center justify-center text-center shadow-sm">
+                        <div className="col-span-full p-6 rounded-xl bg-[var(--bg-card)] border border-[var(--border-color)] flex flex-col items-center justify-center text-center shadow-sm">
                             <Target size={48} className="text-[var(--text-muted)] mb-4" />
-                            <h3 className="text-xl font-extrabold mb-2 text-[var(--text-primary)]">No Goals Set</h3>
-                            <p className="text-xs text-[var(--text-secondary)] font-medium mb-6 max-w-md leading-relaxed">
+                            <h3 className="text-lg font-extrabold mb-2 text-[var(--text-primary)]">No Goals Set</h3>
+                            <p className="text-[10px] text-[var(--text-secondary)] font-medium mb-6 max-w-md leading-relaxed">
                                 Setting specific financial targets increases your likelihood of achieving them. Start your first goal today and let our AI optimize your portfolio.
                             </p>
-                            <Button onClick={() => setIsCreateOpen(true)} className="px-6 h-10 rounded-xl bg-indigo-500 hover:bg-indigo-600 text-white font-bold text-sm shadow-lg shadow-indigo-500/20">
+                            <Button onClick={() => setIsCreateOpen(true)} className="px-6 h-10 rounded-xl bg-indigo-500 hover:bg-indigo-600 text-white font-bold text-xs shadow-lg shadow-indigo-500/20">
                                 Set a Goal
                             </Button>
                         </div>
@@ -151,7 +151,7 @@ export default function GoalsPage() {
                                             )}
                                         </div>
                                         
-                                        <h3 className="text-base font-extrabold mb-0.5 text-[var(--text-primary)]">{goal.name}</h3>
+                                        <h3 className="text-sm font-extrabold mb-0.5 text-[var(--text-primary)]">{goal.name}</h3>
                                         <p className="text-[10px] font-bold text-[var(--text-secondary)] flex items-center gap-1 mb-4">
                                             <Clock size={12} /> {monthsLeft} months left ({targetDate.getFullYear()})
                                         </p>
@@ -175,11 +175,11 @@ export default function GoalsPage() {
                                         <div className="pt-3 border-t border-[var(--border-color)] grid grid-cols-2 gap-2 bg-[var(--bg-primary)]/50 -mx-4 -mb-4 p-4">
                                             <div>
                                                 <span className="text-[9px] font-bold text-[var(--text-secondary)] uppercase tracking-wider block mb-0.5">Monthly SIP</span>
-                                                <span className="font-extrabold text-xs text-[var(--text-primary)] tabular-nums truncate block">{formatPrice(monthlyReq)}</span>
+                                                <span className="font-extrabold text-[10px] text-[var(--text-primary)] tabular-nums truncate block">{formatPrice(monthlyReq)}</span>
                                             </div>
                                             <div className="text-right">
                                                 <span className="text-[9px] font-bold text-[var(--text-secondary)] uppercase tracking-wider block mb-0.5">Probability</span>
-                                                <span className={`font-extrabold text-xs tabular-nums block ${goal.status === 'ON_TRACK' ? 'text-emerald-500' : 'text-amber-500'}`}>
+                                                <span className={`font-extrabold text-[10px] tabular-nums block ${goal.status === 'ON_TRACK' ? 'text-emerald-500' : 'text-amber-500'}`}>
                                                     {goal.status === 'ON_TRACK' ? '85%' : '42%'}
                                                 </span>
                                             </div>
@@ -194,31 +194,31 @@ export default function GoalsPage() {
 
             {isCreateOpen && (
                 <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm animate-fade-in-up">
-                    <div className="w-full max-w-md bg-[var(--bg-card)] border border-[var(--border-color)] rounded-2xl shadow-2xl overflow-hidden">
-                        <div className="p-5 border-b border-[var(--border-color)] bg-[var(--bg-sidebar)]/50 flex justify-between items-center">
-                            <h2 className="font-extrabold text-[var(--text-primary)] text-base flex items-center gap-2">
+                    <div className="w-full max-w-md bg-[var(--bg-card)] border border-[var(--border-color)] rounded-xl shadow-2xl overflow-hidden">
+                        <div className="p-4 border-b border-[var(--border-color)] bg-[var(--bg-sidebar)]/50 flex justify-between items-center">
+                            <h2 className="font-extrabold text-[var(--text-primary)] text-sm flex items-center gap-2">
                                 <Target size={16} className="text-emerald-500" /> Create Financial Goal
                             </h2>
                             <button onClick={() => setIsCreateOpen(false)} className="text-[var(--text-secondary)] hover:text-[var(--text-primary)]">
                                 <XCircle size={18} />
                             </button>
                         </div>
-                        <div className="p-5 space-y-4">
+                        <div className="p-4 space-y-4">
                             <div>
                                 <label className="text-[10px] font-bold text-[var(--text-secondary)] uppercase tracking-wider mb-1 block">Goal Name</label>
-                                <input type="text" value={formData.name} onChange={e => setFormData({ ...formData, name: e.target.value })} placeholder="e.g. Dream House" className="w-full px-4 py-2.5 text-sm rounded-xl bg-[var(--bg-primary)] border border-[var(--border-color)] text-[var(--text-primary)] font-bold outline-none focus:border-emerald-500" />
+                                <input type="text" value={formData.name} onChange={e => setFormData({ ...formData, name: e.target.value })} placeholder="e.g. Dream House" className="w-full px-4 py-2.5 text-xs rounded-xl bg-[var(--bg-primary)] border border-[var(--border-color)] text-[var(--text-primary)] font-bold outline-none focus:border-emerald-500" />
                             </div>
                             <div>
                                 <label className="text-[10px] font-bold text-[var(--text-secondary)] uppercase tracking-wider mb-1 block">Target Amount</label>
-                                <input type="number" value={formData.targetAmount} onChange={e => setFormData({ ...formData, targetAmount: e.target.value })} placeholder="0" className="w-full px-4 py-2.5 text-sm rounded-xl bg-[var(--bg-primary)] border border-[var(--border-color)] text-[var(--text-primary)] font-bold outline-none focus:border-emerald-500" />
+                                <input type="number" value={formData.targetAmount} onChange={e => setFormData({ ...formData, targetAmount: e.target.value })} placeholder="0" className="w-full px-4 py-2.5 text-xs rounded-xl bg-[var(--bg-primary)] border border-[var(--border-color)] text-[var(--text-primary)] font-bold outline-none focus:border-emerald-500" />
                             </div>
                             <div>
                                 <label className="text-[10px] font-bold text-[var(--text-secondary)] uppercase tracking-wider mb-1 block">Target Date</label>
-                                <input type="date" value={formData.targetDate} onChange={e => setFormData({ ...formData, targetDate: e.target.value })} className="w-full px-4 py-2.5 text-sm rounded-xl bg-[var(--bg-primary)] border border-[var(--border-color)] text-[var(--text-primary)] font-bold outline-none focus:border-emerald-500" />
+                                <input type="date" value={formData.targetDate} onChange={e => setFormData({ ...formData, targetDate: e.target.value })} className="w-full px-4 py-2.5 text-xs rounded-xl bg-[var(--bg-primary)] border border-[var(--border-color)] text-[var(--text-primary)] font-bold outline-none focus:border-emerald-500" />
                             </div>
                             <div>
                                 <label className="text-[10px] font-bold text-[var(--text-secondary)] uppercase tracking-wider mb-1 block">Category</label>
-                                <select value={formData.icon} onChange={e => setFormData({ ...formData, icon: e.target.value })} className="w-full px-4 py-2.5 text-sm rounded-xl bg-[var(--bg-primary)] border border-[var(--border-color)] text-[var(--text-primary)] font-bold outline-none focus:border-emerald-500">
+                                <select value={formData.icon} onChange={e => setFormData({ ...formData, icon: e.target.value })} className="w-full px-4 py-2.5 text-xs rounded-xl bg-[var(--bg-primary)] border border-[var(--border-color)] text-[var(--text-primary)] font-bold outline-none focus:border-emerald-500">
                                     <option value="target">General Goal</option>
                                     <option value="house">House / Real Estate</option>
                                     <option value="car">Vehicle / Car</option>
@@ -228,7 +228,7 @@ export default function GoalsPage() {
                                     <option value="wedding">Wedding / Event</option>
                                 </select>
                             </div>
-                            <Button disabled={isCreating} onClick={handleCreateGoal} className="w-full h-10 text-sm font-bold rounded-xl text-white bg-emerald-500 hover:bg-emerald-600 shadow-lg shadow-emerald-500/20 mt-2">
+                            <Button disabled={isCreating} onClick={handleCreateGoal} className="w-full h-10 text-xs font-bold rounded-xl text-white bg-emerald-500 hover:bg-emerald-600 shadow-lg shadow-emerald-500/20 mt-2">
                                 {isCreating ? <Loader2 className="animate-spin" /> : "Save Goal"}
                             </Button>
                         </div>

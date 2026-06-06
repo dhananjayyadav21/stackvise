@@ -69,7 +69,7 @@ function TransactionStatus() {
         return (
             <div className="flex flex-col items-center justify-center min-h-[50vh] gap-4">
                 <Loader2 className="w-12 h-12 text-indigo-500 animate-spin" />
-                <h2 className="text-xl font-bold">Verifying Payment...</h2>
+                <h2 className="text-lg font-bold">Verifying Payment...</h2>
                 <p className="text-[var(--text-secondary)]">Please do not close this window.</p>
             </div>
         );
@@ -82,7 +82,7 @@ function TransactionStatus() {
                     <CheckCircle2 size={48} />
                 </div>
                 <div className="text-center">
-                    <h1 className="text-3xl font-bold mb-2">Deposit Successful!</h1>
+                    <h1 className="text-2xl font-bold mb-2">Deposit Successful!</h1>
                     <p className="text-[var(--text-secondary)]">Funds have been added to your wallet.</p>
                 </div>
                 <Link href="/dashboard" className="px-8 py-3 bg-indigo-600 text-slate-900 dark:text-white rounded-xl font-bold hover:bg-indigo-700 transition flex items-center gap-2">
@@ -98,7 +98,7 @@ function TransactionStatus() {
                 <XCircle size={48} />
             </div>
             <div className="text-center">
-                <h1 className="text-3xl font-bold mb-2">Payment Failed</h1>
+                <h1 className="text-2xl font-bold mb-2">Payment Failed</h1>
                 <p className="text-[var(--text-secondary)]">We couldn't verify your transaction.</p>
             </div>
             <Link href="/deposit" className="px-8 py-3 bg-[var(--bg-secondary)] border border-[var(--border-color)] rounded-xl font-bold hover:bg-[var(--border-color)] transition">

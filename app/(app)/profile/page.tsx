@@ -149,16 +149,16 @@ export default function ProfilePage() {
     if (!user) return null;
 
     return (
-        <div className="p-3 sm:p-4 lg:p-6 font-sans">
+        <div className="p-3 sm:p-4 lg:p-4 font-sans">
             <div className="w-full mx-auto space-y-5">
                 
                 {/* Header */}
                 <div className="flex flex-col sm:flex-row justify-between items-start sm:items-end pb-4 border-b border-[var(--border-color)]">
                     <div>
-                        <h1 className="text-2xl font-extrabold tracking-tight text-[var(--text-primary)]">My Profile</h1>
-                        <p className="text-[var(--text-secondary)] text-xs mt-1">Manage your account settings, KYC, and security.</p>
+                        <h1 className="text-xl font-extrabold tracking-tight text-[var(--text-primary)]">My Profile</h1>
+                        <p className="text-[var(--text-secondary)] text-[10px] mt-1">Manage your account settings, KYC, and security.</p>
                     </div>
-                    <Button onClick={handleLogout} variant="outline" className="mt-3 sm:mt-0 rounded-xl border-red-500/20 bg-red-500/10 text-red-500 hover:bg-red-500 hover:text-white font-bold transition-all shadow-none text-xs h-9 px-3">
+                    <Button onClick={handleLogout} variant="outline" className="mt-3 sm:mt-0 rounded-xl border-red-500/20 bg-red-500/10 text-red-500 hover:bg-red-500 hover:text-white font-bold transition-all shadow-none text-[10px] h-9 px-3">
                         <LogOut size={14} className="mr-2" /> Logout
                     </Button>
                 </div>
@@ -167,13 +167,13 @@ export default function ProfilePage() {
                     
                     {/* Left Column: User Card */}
                     <div className="lg:col-span-4 flex flex-col gap-4">
-                        <Card className="bg-[var(--bg-card)] border-[var(--border-color)] shadow-sm rounded-2xl overflow-hidden">
-                            <CardContent className="p-5 flex flex-col items-center text-center">
-                                <div className="w-20 h-20 rounded-3xl bg-indigo-500/10 border border-indigo-500/20 flex items-center justify-center mb-4 text-indigo-500">
+                        <Card className="bg-[var(--bg-card)] border-[var(--border-color)] shadow-sm rounded-xl overflow-hidden">
+                            <CardContent className="p-4 flex flex-col items-center text-center">
+                                <div className="w-20 h-20 rounded-xl bg-indigo-500/10 border border-indigo-500/20 flex items-center justify-center mb-4 text-indigo-500">
                                     <User size={32} />
                                 </div>
-                                <h2 className="text-xl font-extrabold text-[var(--text-primary)] mb-1">{user.fullName}</h2>
-                                <p className="text-xs font-medium text-[var(--text-secondary)] mb-4">{user.email}</p>
+                                <h2 className="text-lg font-extrabold text-[var(--text-primary)] mb-1">{user.fullName}</h2>
+                                <p className="text-[10px] font-medium text-[var(--text-secondary)] mb-4">{user.email}</p>
 
                                 <div className="flex flex-col w-full gap-2 mb-4">
                                     <div className={`flex items-center justify-center gap-1.5 p-2.5 rounded-xl font-bold text-[10px] uppercase tracking-wider border ${user.isVerified ? "bg-emerald-500/10 border-emerald-500/20 text-emerald-500" : "bg-amber-500/10 border-amber-500/20 text-amber-500"}`}>
@@ -186,7 +186,7 @@ export default function ProfilePage() {
                                 </div>
 
                                 {!editing && (
-                                    <Button onClick={() => setEditing(true)} className="w-full h-10 rounded-xl bg-[var(--bg-sidebar)] border border-[var(--border-color)] text-[var(--text-primary)] text-xs font-bold hover:bg-[var(--bg-primary)]">
+                                    <Button onClick={() => setEditing(true)} className="w-full h-10 rounded-xl bg-[var(--bg-sidebar)] border border-[var(--border-color)] text-[var(--text-primary)] text-[10px] font-bold hover:bg-[var(--bg-primary)]">
                                         <Edit3 size={14} className="mr-2" /> Edit Profile
                                     </Button>
                                 )}
@@ -205,7 +205,7 @@ export default function ProfilePage() {
                                 <button
                                     key={t.key}
                                     onClick={() => setTab(t.key)}
-                                    className={`flex items-center justify-center gap-2 px-6 py-2.5 rounded-lg text-sm font-bold transition-all ${tab === t.key ? "bg-[var(--bg-card)] text-[var(--text-primary)] shadow-sm border border-[var(--border-color)]" : "text-[var(--text-secondary)] hover:text-[var(--text-primary)]"}`}
+                                    className={`flex items-center justify-center gap-2 px-6 py-2.5 rounded-lg text-xs font-bold transition-all ${tab === t.key ? "bg-[var(--bg-card)] text-[var(--text-primary)] shadow-sm border border-[var(--border-color)]" : "text-[var(--text-secondary)] hover:text-[var(--text-primary)]"}`}
                                 >
                                     <t.icon size={16} /> {t.label}
                                 </button>
@@ -215,9 +215,9 @@ export default function ProfilePage() {
                         {tab === "info" && (
                             <div className="flex flex-col gap-4 animate-fade-in-up">
                                 {/* Details */}
-                                <Card className="bg-[var(--bg-card)] border-[var(--border-color)] shadow-sm rounded-2xl">
-                                    <CardContent className="p-5">
-                                        <h3 className="text-base font-bold text-[var(--text-primary)] mb-4 flex items-center gap-2">Personal Information</h3>
+                                <Card className="bg-[var(--bg-card)] border-[var(--border-color)] shadow-sm rounded-xl">
+                                    <CardContent className="p-4">
+                                        <h3 className="text-sm font-bold text-[var(--text-primary)] mb-4 flex items-center gap-2">Personal Information</h3>
                                         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                                             {[
                                                 { icon: User, label: "Full Name", value: user.fullName, key: "fullName", editable: true },
@@ -228,28 +228,28 @@ export default function ProfilePage() {
                                                 <div key={f.key}>
                                                     <div className="text-[10px] font-bold text-[var(--text-secondary)] uppercase tracking-wider mb-1 flex items-center gap-1.5"><f.icon size={12} /> {f.label}</div>
                                                     {editing && f.editable ? (
-                                                        <input value={editForm[f.key as keyof typeof editForm] || ""} onChange={(e) => setEditForm({ ...editForm, [f.key]: e.target.value })} className="w-full px-3 py-2 text-xs rounded-xl bg-[var(--bg-sidebar)] border border-[var(--border-color)] text-[var(--text-primary)] font-bold outline-none focus:border-indigo-500 transition-colors" />
+                                                        <input value={editForm[f.key as keyof typeof editForm] || ""} onChange={(e) => setEditForm({ ...editForm, [f.key]: e.target.value })} className="w-full px-3 py-2 text-[10px] rounded-xl bg-[var(--bg-sidebar)] border border-[var(--border-color)] text-[var(--text-primary)] font-bold outline-none focus:border-indigo-500 transition-colors" />
                                                     ) : (
-                                                        <div className="font-extrabold text-sm text-[var(--text-primary)] px-3 py-2 bg-[var(--bg-primary)] rounded-xl border border-[var(--border-color)]">{f.value || "—"}</div>
+                                                        <div className="font-extrabold text-xs text-[var(--text-primary)] px-3 py-2 bg-[var(--bg-primary)] rounded-xl border border-[var(--border-color)]">{f.value || "—"}</div>
                                                     )}
                                                 </div>
                                             ))}
                                             <div className="col-span-1 md:col-span-2">
                                                 <div className="text-[10px] font-bold text-[var(--text-secondary)] uppercase tracking-wider mb-1 flex items-center gap-1.5"><MapPin size={12} /> Address</div>
                                                 {editing ? (
-                                                    <textarea value={editForm.address} onChange={(e) => setEditForm({ ...editForm, address: e.target.value })} rows={2} className="w-full px-3 py-2 text-xs rounded-xl bg-[var(--bg-sidebar)] border border-[var(--border-color)] text-[var(--text-primary)] font-bold outline-none focus:border-indigo-500 transition-colors resize-none" />
+                                                    <textarea value={editForm.address} onChange={(e) => setEditForm({ ...editForm, address: e.target.value })} rows={2} className="w-full px-3 py-2 text-[10px] rounded-xl bg-[var(--bg-sidebar)] border border-[var(--border-color)] text-[var(--text-primary)] font-bold outline-none focus:border-indigo-500 transition-colors resize-none" />
                                                 ) : (
-                                                    <div className="font-extrabold text-sm text-[var(--text-primary)] px-3 py-2 bg-[var(--bg-primary)] rounded-xl border border-[var(--border-color)]">{user.address || "—"}</div>
+                                                    <div className="font-extrabold text-xs text-[var(--text-primary)] px-3 py-2 bg-[var(--bg-primary)] rounded-xl border border-[var(--border-color)]">{user.address || "—"}</div>
                                                 )}
                                             </div>
                                         </div>
 
                                         {editing && (
                                             <div className="flex gap-2 mt-6 pt-4 border-t border-[var(--border-color)]">
-                                                <Button onClick={handleSaveProfile} disabled={isSaving} className="px-6 h-10 text-xs rounded-xl bg-indigo-500 hover:bg-indigo-600 text-white font-bold shadow-lg shadow-indigo-500/20">
+                                                <Button onClick={handleSaveProfile} disabled={isSaving} className="px-6 h-10 text-[10px] rounded-xl bg-indigo-500 hover:bg-indigo-600 text-white font-bold shadow-lg shadow-indigo-500/20">
                                                     {isSaving ? <Loader2 className="animate-spin" /> : <><Save size={14} className="mr-2" /> Save Changes</>}
                                                 </Button>
-                                                <Button onClick={() => setEditing(false)} variant="outline" className="px-6 h-10 text-xs rounded-xl border border-[var(--border-color)] bg-[var(--bg-sidebar)] hover:bg-[var(--bg-primary)] text-[var(--text-primary)] font-bold">
+                                                <Button onClick={() => setEditing(false)} variant="outline" className="px-6 h-10 text-[10px] rounded-xl border border-[var(--border-color)] bg-[var(--bg-sidebar)] hover:bg-[var(--bg-primary)] text-[var(--text-primary)] font-bold">
                                                     Cancel
                                                 </Button>
                                             </div>
@@ -258,9 +258,9 @@ export default function ProfilePage() {
                                 </Card>
 
                                 {/* Financial Details */}
-                                <Card className="bg-[var(--bg-card)] border-[var(--border-color)] shadow-sm rounded-2xl">
-                                    <CardContent className="p-5">
-                                        <h3 className="text-base font-bold text-[var(--text-primary)] mb-4 flex items-center gap-2">Financial & KYC Data</h3>
+                                <Card className="bg-[var(--bg-card)] border-[var(--border-color)] shadow-sm rounded-xl">
+                                    <CardContent className="p-4">
+                                        <h3 className="text-sm font-bold text-[var(--text-primary)] mb-4 flex items-center gap-2">Financial & KYC Data</h3>
                                         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                                             {[
                                                 { icon: FileText, label: "PAN Number", value: user.pan },
@@ -269,7 +269,7 @@ export default function ProfilePage() {
                                             ].map((f) => (
                                                 <div key={f.label}>
                                                     <div className="text-[10px] font-bold text-[var(--text-secondary)] uppercase tracking-wider mb-1 flex items-center gap-1.5"><f.icon size={12} /> {f.label}</div>
-                                                    <div className="font-extrabold text-[var(--text-primary)] text-sm px-3 py-2 bg-[var(--bg-primary)] rounded-xl border border-[var(--border-color)]">{f.value || "—"}</div>
+                                                    <div className="font-extrabold text-[var(--text-primary)] text-xs px-3 py-2 bg-[var(--bg-primary)] rounded-xl border border-[var(--border-color)]">{f.value || "—"}</div>
                                                 </div>
                                             ))}
                                         </div>
@@ -281,32 +281,32 @@ export default function ProfilePage() {
                         {tab === "security" && (
                             <div className="flex flex-col gap-4 animate-fade-in-up">
                                 {/* Change Password */}
-                                <Card className="bg-[var(--bg-card)] border-[var(--border-color)] shadow-sm rounded-2xl">
-                                    <CardContent className="p-5">
-                                        <h3 className="text-base font-bold text-[var(--text-primary)] mb-1">Account Security</h3>
-                                        <p className="text-xs font-medium text-[var(--text-secondary)] mb-4">Update your password regularly to ensure account safety.</p>
+                                <Card className="bg-[var(--bg-card)] border-[var(--border-color)] shadow-sm rounded-xl">
+                                    <CardContent className="p-4">
+                                        <h3 className="text-sm font-bold text-[var(--text-primary)] mb-1">Account Security</h3>
+                                        <p className="text-[10px] font-medium text-[var(--text-secondary)] mb-4">Update your password regularly to ensure account safety.</p>
 
                                         {!changingPassword ? (
-                                            <Button onClick={() => setChangingPassword(true)} className="h-10 text-xs px-4 rounded-xl bg-[var(--bg-sidebar)] border border-[var(--border-color)] text-[var(--text-primary)] font-bold hover:bg-[var(--bg-primary)]">
+                                            <Button onClick={() => setChangingPassword(true)} className="h-10 text-[10px] px-4 rounded-xl bg-[var(--bg-sidebar)] border border-[var(--border-color)] text-[var(--text-primary)] font-bold hover:bg-[var(--bg-primary)]">
                                                 <Lock size={14} className="mr-2" /> Change Password
                                             </Button>
                                         ) : (
                                             <div className="flex flex-col gap-3 max-w-sm">
-                                                {pwError && <div className="p-3 rounded-xl bg-red-500/10 border border-red-500/20 text-red-500 font-bold text-xs flex items-center gap-2"><AlertTriangle size={14}/> {pwError}</div>}
+                                                {pwError && <div className="p-3 rounded-xl bg-red-500/10 border border-red-500/20 text-red-500 font-bold text-[10px] flex items-center gap-2"><AlertTriangle size={14}/> {pwError}</div>}
                                                 <div className="relative">
-                                                    <input type={showPassword ? "text" : "password"} placeholder="Current password" value={pwForm.currentPassword} onChange={(e) => setPwForm({ ...pwForm, currentPassword: e.target.value })} className="w-full px-4 py-2.5 text-sm rounded-xl bg-[var(--bg-sidebar)] border border-[var(--border-color)] text-[var(--text-primary)] font-bold outline-none focus:border-indigo-500 transition-colors" />
+                                                    <input type={showPassword ? "text" : "password"} placeholder="Current password" value={pwForm.currentPassword} onChange={(e) => setPwForm({ ...pwForm, currentPassword: e.target.value })} className="w-full px-4 py-2.5 text-xs rounded-xl bg-[var(--bg-sidebar)] border border-[var(--border-color)] text-[var(--text-primary)] font-bold outline-none focus:border-indigo-500 transition-colors" />
                                                     <button type="button" onClick={() => setShowPassword(!showPassword)} className="absolute right-3 top-1/2 -translate-y-1/2 text-[var(--text-secondary)] hover:text-[var(--text-primary)]">
                                                         {showPassword ? <EyeOff size={16} /> : <Eye size={16} />}
                                                     </button>
                                                 </div>
-                                                <input type="password" placeholder="New password" value={pwForm.newPassword} onChange={(e) => setPwForm({ ...pwForm, newPassword: e.target.value })} className="w-full px-4 py-2.5 text-sm rounded-xl bg-[var(--bg-sidebar)] border border-[var(--border-color)] text-[var(--text-primary)] font-bold outline-none focus:border-indigo-500 transition-colors" />
-                                                <input type="password" placeholder="Confirm new password" value={pwForm.confirmPassword} onChange={(e) => setPwForm({ ...pwForm, confirmPassword: e.target.value })} className="w-full px-4 py-2.5 text-sm rounded-xl bg-[var(--bg-sidebar)] border border-[var(--border-color)] text-[var(--text-primary)] font-bold outline-none focus:border-indigo-500 transition-colors" />
+                                                <input type="password" placeholder="New password" value={pwForm.newPassword} onChange={(e) => setPwForm({ ...pwForm, newPassword: e.target.value })} className="w-full px-4 py-2.5 text-xs rounded-xl bg-[var(--bg-sidebar)] border border-[var(--border-color)] text-[var(--text-primary)] font-bold outline-none focus:border-indigo-500 transition-colors" />
+                                                <input type="password" placeholder="Confirm new password" value={pwForm.confirmPassword} onChange={(e) => setPwForm({ ...pwForm, confirmPassword: e.target.value })} className="w-full px-4 py-2.5 text-xs rounded-xl bg-[var(--bg-sidebar)] border border-[var(--border-color)] text-[var(--text-primary)] font-bold outline-none focus:border-indigo-500 transition-colors" />
                                                 
                                                 <div className="flex gap-2 mt-1">
-                                                    <Button onClick={handleChangePassword} disabled={isSaving} className="flex-1 h-10 text-xs rounded-xl bg-indigo-500 hover:bg-indigo-600 text-white font-bold shadow-lg shadow-indigo-500/20">
+                                                    <Button onClick={handleChangePassword} disabled={isSaving} className="flex-1 h-10 text-[10px] rounded-xl bg-indigo-500 hover:bg-indigo-600 text-white font-bold shadow-lg shadow-indigo-500/20">
                                                         {isSaving ? <Loader2 className="animate-spin" /> : "Update Password"}
                                                     </Button>
-                                                    <Button onClick={() => { setChangingPassword(false); setPwError(""); }} variant="outline" className="flex-1 h-10 text-xs rounded-xl border border-[var(--border-color)] bg-[var(--bg-sidebar)] hover:bg-[var(--bg-primary)] text-[var(--text-primary)] font-bold">
+                                                    <Button onClick={() => { setChangingPassword(false); setPwError(""); }} variant="outline" className="flex-1 h-10 text-[10px] rounded-xl border border-[var(--border-color)] bg-[var(--bg-sidebar)] hover:bg-[var(--bg-primary)] text-[var(--text-primary)] font-bold">
                                                         Cancel
                                                     </Button>
                                                 </div>
@@ -316,31 +316,31 @@ export default function ProfilePage() {
                                 </Card>
 
                                 {/* Session Info & Logs */}
-                                <Card className="bg-[var(--bg-card)] border-[var(--border-color)] shadow-sm rounded-2xl">
-                                    <CardContent className="p-5">
-                                        <h3 className="text-base font-bold text-[var(--text-primary)] mb-4 flex items-center gap-2">
+                                <Card className="bg-[var(--bg-card)] border-[var(--border-color)] shadow-sm rounded-xl">
+                                    <CardContent className="p-4">
+                                        <h3 className="text-sm font-bold text-[var(--text-primary)] mb-4 flex items-center gap-2">
                                             <Activity size={16} className="text-indigo-500" /> Recent Security Activity
                                         </h3>
                                         
                                         <div className="grid grid-cols-2 gap-3 mb-6 bg-[var(--bg-primary)] p-3 rounded-xl border border-[var(--border-color)]">
                                             <div>
                                                 <div className="text-[10px] font-bold text-[var(--text-secondary)] uppercase tracking-wider mb-0.5 flex items-center gap-1"><Clock size={10} /> Last Login</div>
-                                                <div className="font-extrabold text-sm text-[var(--text-primary)]">{user.lastLogin ? new Date(user.lastLogin).toLocaleString(undefined, {month:'short', day:'numeric', hour:'2-digit', minute:'2-digit'}) : "—"}</div>
+                                                <div className="font-extrabold text-xs text-[var(--text-primary)]">{user.lastLogin ? new Date(user.lastLogin).toLocaleString(undefined, {month:'short', day:'numeric', hour:'2-digit', minute:'2-digit'}) : "—"}</div>
                                             </div>
                                             <div>
                                                 <div className="text-[10px] font-bold text-[var(--text-secondary)] uppercase tracking-wider mb-0.5 flex items-center gap-1"><Globe size={10} /> IP Address</div>
-                                                <div className="font-extrabold text-sm text-[var(--text-primary)]">{user.lastLoginIP || "—"}</div>
+                                                <div className="font-extrabold text-xs text-[var(--text-primary)]">{user.lastLoginIP || "—"}</div>
                                             </div>
                                         </div>
 
                                         <div className="space-y-2">
                                             {logs.length === 0 ? (
-                                                <p className="text-xs font-medium text-[var(--text-secondary)]">No recent activity detected.</p>
+                                                <p className="text-[10px] font-medium text-[var(--text-secondary)]">No recent activity detected.</p>
                                             ) : (
                                                 logs.map((log) => (
                                                     <div key={log._id} className="flex justify-between items-center p-3 rounded-xl bg-[var(--bg-sidebar)] border border-[var(--border-color)]">
                                                         <div>
-                                                            <p className="font-bold text-[var(--text-primary)] text-xs capitalize">{log.action.replace("_", " ")}</p>
+                                                            <p className="font-bold text-[var(--text-primary)] text-[10px] capitalize">{log.action.replace("_", " ")}</p>
                                                             {log.detail && <p className="text-[10px] font-bold text-[var(--text-secondary)] mt-0.5">{log.detail}</p>}
                                                         </div>
                                                         <span className="text-[10px] font-bold text-[var(--text-secondary)] whitespace-nowrap">

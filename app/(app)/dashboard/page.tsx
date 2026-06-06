@@ -129,7 +129,7 @@ export default function DashboardPage() {
     };
 
     return (
-        <div className="p-3 sm:p-4 lg:p-6 font-sans">
+        <div className="p-3 sm:p-4 lg:p-4 font-sans">
             <motion.div 
                 className="w-full mx-auto space-y-5"
                 variants={containerVariants}
@@ -139,14 +139,14 @@ export default function DashboardPage() {
                 {/* Clean Page Header */}
                 <motion.div variants={itemVariants} className="flex flex-col sm:flex-row justify-between items-start sm:items-end pb-4 border-b border-[var(--border-color)]">
                     <div>
-                        <h1 className="text-2xl font-extrabold tracking-tight text-[var(--text-primary)]">Dashboard</h1>
-                        <p className="text-[var(--text-secondary)] text-xs mt-1">Track, manage, and grow your wealth.</p>
+                        <h1 className="text-xl font-extrabold tracking-tight text-[var(--text-primary)]">Dashboard</h1>
+                        <p className="text-[var(--text-secondary)] text-[10px] mt-1">Track, manage, and grow your wealth.</p>
                     </div>
                     <div className="flex items-center gap-3 mt-4 sm:mt-0 w-full sm:w-auto">
-                        <Link href="/deposit" className="flex-1 sm:flex-none px-4 py-2.5 rounded-lg bg-[var(--bg-card)] border border-[var(--border-color)] text-[var(--text-primary)] text-sm font-bold hover:bg-[var(--bg-primary)] transition-colors flex items-center justify-center gap-2">
+                        <Link href="/deposit" className="flex-1 sm:flex-none px-4 py-2.5 rounded-lg bg-[var(--bg-card)] border border-[var(--border-color)] text-[var(--text-primary)] text-xs font-bold hover:bg-[var(--bg-primary)] transition-colors flex items-center justify-center gap-2">
                             <ArrowDownToLine size={16} /> Add Money
                         </Link>
-                        <Link href="/stocks" className="flex-1 sm:flex-none px-4 py-2.5 rounded-lg bg-emerald-500 text-white text-sm font-bold hover:bg-emerald-600 transition-colors shadow-lg shadow-emerald-500/20 flex items-center justify-center gap-2">
+                        <Link href="/stocks" className="flex-1 sm:flex-none px-4 py-2.5 rounded-lg bg-emerald-500 text-white text-xs font-bold hover:bg-emerald-600 transition-colors shadow-lg shadow-emerald-500/20 flex items-center justify-center gap-2">
                             <ArrowUpRight size={16} strokeWidth={2.5} /> Invest Now
                         </Link>
                     </div>
@@ -157,24 +157,24 @@ export default function DashboardPage() {
                     <div className="xl:col-span-8 space-y-5">
                         
                         {/* Premium Hero Portfolio Card */}
-                        <motion.div variants={itemVariants} className="rounded-2xl bg-[var(--bg-card)] border border-[var(--border-color)] overflow-hidden shadow-sm">
-                            <div className="p-5">
+                        <motion.div variants={itemVariants} className="rounded-xl bg-[var(--bg-card)] border border-[var(--border-color)] overflow-hidden shadow-sm">
+                            <div className="p-4">
                                 <div className="flex flex-col md:flex-row justify-between items-start md:items-end gap-4 mb-4">
                                     <div>
                                         <p className="text-[var(--text-secondary)] text-[10px] font-bold uppercase tracking-wider mb-1">Total Net Worth</p>
-                                        <h2 className="text-3xl md:text-4xl font-extrabold text-[var(--text-primary)] tabular-nums tracking-tight">
+                                        <h2 className="text-2xl md:text-4xl font-extrabold text-[var(--text-primary)] tabular-nums tracking-tight">
                                             {formatPrice(totalNetWorth)}
                                         </h2>
                                     </div>
                                     <div className="flex gap-6">
                                         <div>
-                                            <p className="text-[var(--text-secondary)] text-xs font-bold uppercase tracking-wider mb-1">1D Returns</p>
+                                            <p className="text-[var(--text-secondary)] text-[10px] font-bold uppercase tracking-wider mb-1">1D Returns</p>
                                             <p className={`font-bold tabular-nums flex items-center gap-1 ${oneDayReturn >= 0 ? 'text-emerald-500' : 'text-red-500'}`}>
                                                 {oneDayReturn >= 0 ? '+' : '-'}{formatPrice(Math.abs(oneDayReturn))} ({formatPercent(oneDayPercent)})
                                             </p>
                                         </div>
                                         <div>
-                                            <p className="text-[var(--text-secondary)] text-xs font-bold uppercase tracking-wider mb-1">Total Returns</p>
+                                            <p className="text-[var(--text-secondary)] text-[10px] font-bold uppercase tracking-wider mb-1">Total Returns</p>
                                             <p className={`font-bold tabular-nums flex items-center gap-1 ${isPositive ? 'text-emerald-500' : 'text-red-500'}`}>
                                                 {isPositive ? '+' : '-'}{formatPrice(Math.abs(data.totalGainLoss))}
                                             </p>
@@ -216,24 +216,24 @@ export default function DashboardPage() {
                         </motion.div>
 
                         {/* Top Holdings */}
-                        <motion.div variants={itemVariants} className="rounded-2xl bg-[var(--bg-card)] border border-[var(--border-color)] overflow-hidden shadow-sm">
+                        <motion.div variants={itemVariants} className="rounded-xl bg-[var(--bg-card)] border border-[var(--border-color)] overflow-hidden shadow-sm">
                             <div className="p-4 border-b border-[var(--border-color)] flex justify-between items-center">
-                                <h3 className="font-bold text-sm text-[var(--text-primary)] flex items-center gap-2">
+                                <h3 className="font-bold text-xs text-[var(--text-primary)] flex items-center gap-2">
                                     <Activity size={16} className="text-emerald-500" /> Holdings
                                 </h3>
-                                <Link href="/portfolio" className="text-sm font-bold text-indigo-500 hover:text-indigo-600 transition-colors">
+                                <Link href="/portfolio" className="text-xs font-bold text-indigo-500 hover:text-indigo-600 transition-colors">
                                     View All
                                 </Link>
                             </div>
                             <div className="overflow-x-auto">
-                                <table className="w-full text-sm text-left">
-                                    <thead className="text-xs text-[var(--text-secondary)] uppercase bg-[var(--bg-sidebar)] border-b border-[var(--border-color)] tracking-wider">
+                                <table className="w-full text-xs text-left">
+                                    <thead className="text-[10px] text-[var(--text-secondary)] uppercase bg-[var(--bg-sidebar)] border-b border-[var(--border-color)] tracking-wider">
                                         <tr>
-                                            <th className="px-6 py-4 font-bold">Asset</th>
-                                            <th className="px-6 py-4 font-bold">Qty</th>
-                                            <th className="px-6 py-4 font-bold text-right">LTP</th>
-                                            <th className="px-6 py-4 font-bold text-right">Current Value</th>
-                                            <th className="px-6 py-4 font-bold text-right">P&L</th>
+                                            <th className="px-4 py-3 font-bold">Asset</th>
+                                            <th className="px-4 py-3 font-bold">Qty</th>
+                                            <th className="px-4 py-3 font-bold text-right">LTP</th>
+                                            <th className="px-4 py-3 font-bold text-right">Current Value</th>
+                                            <th className="px-4 py-3 font-bold text-right">P&L</th>
                                         </tr>
                                     </thead>
                                     <tbody className="divide-y divide-[var(--border-color)] font-medium text-[var(--text-primary)]">
@@ -246,9 +246,9 @@ export default function DashboardPage() {
                                         ) : (
                                             data.portfolio.map((item) => (
                                                 <tr key={item.stockId} className="hover:bg-[var(--bg-primary)]/50 transition-colors group cursor-pointer" onClick={() => window.location.href=`/stocks/${item.stockId}`}>
-                                                    <td className="px-6 py-4">
+                                                    <td className="px-4 py-3">
                                                         <div className="flex items-center gap-3">
-                                                            <div className="w-10 h-10 rounded-xl bg-[var(--bg-primary)] flex items-center justify-center font-bold text-sm border border-[var(--border-color)]">
+                                                            <div className="w-10 h-10 rounded-xl bg-[var(--bg-primary)] flex items-center justify-center font-bold text-xs border border-[var(--border-color)]">
                                                                 {item.symbol[0]}
                                                             </div>
                                                             <div>
@@ -257,10 +257,10 @@ export default function DashboardPage() {
                                                             </div>
                                                         </div>
                                                     </td>
-                                                    <td className="px-6 py-4 font-mono">{item.shares.toFixed(4)}</td>
-                                                    <td className="px-6 py-4 text-right tabular-nums">{formatPrice(item.currentPrice)}</td>
-                                                    <td className="px-6 py-4 text-right tabular-nums font-bold">{formatPrice(item.currentValue)}</td>
-                                                    <td className={`px-6 py-4 text-right tabular-nums font-bold ${item.gainLoss >= 0 ? "text-emerald-500" : "text-red-500"}`}>
+                                                    <td className="px-4 py-3 font-mono">{item.shares.toFixed(4)}</td>
+                                                    <td className="px-4 py-3 text-right tabular-nums">{formatPrice(item.currentPrice)}</td>
+                                                    <td className="px-4 py-3 text-right tabular-nums font-bold">{formatPrice(item.currentValue)}</td>
+                                                    <td className={`px-4 py-3 text-right tabular-nums font-bold ${item.gainLoss >= 0 ? "text-emerald-500" : "text-red-500"}`}>
                                                         {item.gainLoss >= 0 ? "+" : ""}{formatPrice(item.gainLoss)}
                                                         <span className="block text-[10px] opacity-80 mt-0.5">({item.gainLossPercent.toFixed(2)}%)</span>
                                                     </td>
@@ -278,26 +278,26 @@ export default function DashboardPage() {
                         
                         {/* Allocations & Balances */}
                         <motion.div variants={itemVariants} className="grid grid-cols-2 gap-4">
-                            <div className="p-4 rounded-2xl bg-[var(--bg-card)] border border-[var(--border-color)] shadow-sm">
+                            <div className="p-4 rounded-xl bg-[var(--bg-card)] border border-[var(--border-color)] shadow-sm">
                                 <p className="text-[var(--text-secondary)] text-[10px] font-bold uppercase tracking-wider mb-1 flex items-center gap-1.5"><Wallet size={12}/> Wallet Balance</p>
-                                <p className="text-lg font-extrabold text-[var(--text-primary)] tabular-nums">{formatPrice(data.balance)}</p>
+                                <p className="text-base font-extrabold text-[var(--text-primary)] tabular-nums">{formatPrice(data.balance)}</p>
                             </div>
-                            <div className="p-4 rounded-2xl bg-[var(--bg-card)] border border-[var(--border-color)] shadow-sm">
+                            <div className="p-4 rounded-xl bg-[var(--bg-card)] border border-[var(--border-color)] shadow-sm">
                                 <p className="text-[var(--text-secondary)] text-[10px] font-bold uppercase tracking-wider mb-1 flex items-center gap-1.5"><PieChart size={12}/> Invested Value</p>
-                                <p className="text-lg font-extrabold text-[var(--text-primary)] tabular-nums">{formatPrice(data.totalInvested)}</p>
+                                <p className="text-base font-extrabold text-[var(--text-primary)] tabular-nums">{formatPrice(data.totalInvested)}</p>
                             </div>
                         </motion.div>
 
                         {/* Goal Tracker Widget */}
-                        <motion.div variants={itemVariants} className="p-5 rounded-2xl bg-[var(--bg-card)] border border-[var(--border-color)] shadow-sm">
-                            <h3 className="font-bold text-xs mb-3 flex items-center justify-between text-[var(--text-primary)]">
+                        <motion.div variants={itemVariants} className="p-4 rounded-xl bg-[var(--bg-card)] border border-[var(--border-color)] shadow-sm">
+                            <h3 className="font-bold text-[10px] mb-3 flex items-center justify-between text-[var(--text-primary)]">
                                 <span className="flex items-center gap-2"><Target size={14} className="text-indigo-500" /> Goal Progress</span>
                                 <Plus size={14} className="text-[var(--text-secondary)] hover:text-indigo-500 transition-colors cursor-pointer" />
                             </h3>
                             <div className="space-y-3">
                                 {mockGoals.map(goal => (
                                     <div key={goal.id} className="p-3 rounded-xl bg-[var(--bg-primary)] border border-[var(--border-color)]">
-                                        <div className="flex justify-between text-xs mb-2">
+                                        <div className="flex justify-between text-[10px] mb-2">
                                             <span className="font-bold text-[var(--text-primary)]">{goal.name}</span>
                                             <span className="text-[var(--text-secondary)] font-bold">{Math.round((goal.current/goal.target)*100)}%</span>
                                         </div>
@@ -311,13 +311,13 @@ export default function DashboardPage() {
                         </motion.div>
 
                         {/* Health Score */}
-                        <motion.div variants={itemVariants} className="p-5 rounded-2xl bg-[var(--bg-card)] border border-[var(--border-color)] shadow-sm">
-                            <h3 className="font-bold text-xs mb-3 flex items-center gap-2 text-[var(--text-primary)]">
+                        <motion.div variants={itemVariants} className="p-4 rounded-xl bg-[var(--bg-card)] border border-[var(--border-color)] shadow-sm">
+                            <h3 className="font-bold text-[10px] mb-3 flex items-center gap-2 text-[var(--text-primary)]">
                                 <ShieldAlert size={14} className="text-amber-500" /> Risk & Diversification
                             </h3>
                             <div className="space-y-5">
                                 <div>
-                                    <div className="flex justify-between text-xs mb-2">
+                                    <div className="flex justify-between text-[10px] mb-2">
                                         <span className="text-[var(--text-secondary)] font-bold uppercase tracking-wider">Health Score</span>
                                         <span className="text-emerald-500 font-bold">Excellent (8.5/10)</span>
                                     </div>
@@ -326,7 +326,7 @@ export default function DashboardPage() {
                                     </div>
                                 </div>
                                 <div className="pt-2">
-                                    <div className="flex justify-between text-xs">
+                                    <div className="flex justify-between text-[10px]">
                                         <span className="text-[var(--text-secondary)] font-bold uppercase tracking-wider">Risk Profile</span>
                                         <span className="text-[var(--text-primary)] font-bold">Moderate</span>
                                     </div>
@@ -335,7 +335,7 @@ export default function DashboardPage() {
                         </motion.div>
 
                         {/* AI Advisor Prompt */}
-                        <motion.div variants={itemVariants} className="p-5 rounded-2xl bg-indigo-500/5 border border-indigo-500/20 relative overflow-hidden group cursor-pointer hover:border-indigo-500/40 transition-colors">
+                        <motion.div variants={itemVariants} className="p-4 rounded-xl bg-indigo-500/5 border border-indigo-500/20 relative overflow-hidden group cursor-pointer hover:border-indigo-500/40 transition-colors">
                             <div className="absolute right-0 top-0 opacity-5 transform translate-x-4 -translate-y-4 group-hover:scale-110 transition-transform">
                                 <MessageSquareText size={80} className="text-indigo-500" />
                             </div>
@@ -343,7 +343,7 @@ export default function DashboardPage() {
                                 <h3 className="font-bold text-[11px] uppercase tracking-wider text-indigo-600 dark:text-indigo-400 mb-1 flex items-center gap-1.5">
                                     <Zap size={14} /> AI Advisor Insights
                                 </h3>
-                                <p className="text-xs text-[var(--text-secondary)] mb-3 leading-relaxed font-medium">
+                                <p className="text-[10px] text-[var(--text-secondary)] mb-3 leading-relaxed font-medium">
                                     Based on your current holdings, rebalancing 15% towards Tech could improve your Sharpe ratio.
                                 </p>
                                 <span className="text-[10px] font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400 flex items-center gap-1 group-hover:gap-2 transition-all">

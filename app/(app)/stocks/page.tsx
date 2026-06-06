@@ -63,17 +63,17 @@ export default function MarketDiscoveryPage() {
                     <div>
                         <div className="flex justify-between items-start mb-3">
                             <div className="flex items-center gap-2.5">
-                                <div className="w-10 h-10 rounded-xl bg-[var(--bg-primary)] border border-[var(--border-color)] flex items-center justify-center text-lg">
+                                <div className="w-10 h-10 rounded-xl bg-[var(--bg-primary)] border border-[var(--border-color)] flex items-center justify-center text-base">
                                     {stock.logo}
                                 </div>
                                 <div>
-                                    <h3 className="font-bold text-base text-[var(--text-primary)] group-hover:text-emerald-500 transition-colors">{stock.symbol}</h3>
+                                    <h3 className="font-bold text-sm text-[var(--text-primary)] group-hover:text-emerald-500 transition-colors">{stock.symbol}</h3>
                                     <p className="text-[10px] text-[var(--text-secondary)] truncate max-w-[120px]">{stock.name}</p>
                                 </div>
                             </div>
                         </div>
                         <div className="mt-2">
-                            <div className="text-xl font-extrabold text-[var(--text-primary)] tabular-nums mb-0.5">{formatPrice(stock.price)}</div>
+                            <div className="text-lg font-extrabold text-[var(--text-primary)] tabular-nums mb-0.5">{formatPrice(stock.price)}</div>
                             <div className={`flex items-center gap-1 text-[11px] font-bold tabular-nums ${stock.changePercent >= 0 ? "text-emerald-500" : "text-red-500"}`}>
                                 {stock.changePercent >= 0 ? <TrendingUp size={14} /> : <TrendingDown size={14} />}
                                 {formatPrice(Math.abs(stock.change))} ({formatPercent(stock.changePercent)})
@@ -88,14 +88,14 @@ export default function MarketDiscoveryPage() {
     if (loading) return <div className="flex items-center justify-center min-h-[60vh]"><div className="w-8 h-8 border-4 border-emerald-500 border-t-transparent rounded-full animate-spin"></div></div>;
 
     return (
-        <div className="p-3 sm:p-4 lg:p-6 font-sans">
+        <div className="p-3 sm:p-4 lg:p-4 font-sans">
             <div className="w-full mx-auto space-y-6">
                 
                 {/* Clean Header & Search */}
                 <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-4 border-b border-[var(--border-color)]">
                     <div>
-                        <h1 className="text-2xl font-extrabold tracking-tight text-[var(--text-primary)]">Market Discovery</h1>
-                        <p className="text-[var(--text-secondary)] text-xs mt-1">Explore top performers and trending sectors.</p>
+                        <h1 className="text-xl font-extrabold tracking-tight text-[var(--text-primary)]">Market Discovery</h1>
+                        <p className="text-[var(--text-secondary)] text-[10px] mt-1">Explore top performers and trending sectors.</p>
                     </div>
                     <div className="flex items-center gap-3 w-full md:w-auto">
                         <div className="relative flex-1 md:w-64">
@@ -105,12 +105,12 @@ export default function MarketDiscoveryPage() {
                                 placeholder="Search any stock..." 
                                 value={searchQuery} 
                                 onChange={(e) => setSearchQuery(e.target.value)}
-                                className="w-full pl-9 pr-3 py-2.5 rounded-xl bg-[var(--bg-card)] border border-[var(--border-color)] text-[var(--text-primary)] outline-none focus:border-emerald-500 transition-all font-bold text-xs shadow-sm" 
+                                className="w-full pl-9 pr-3 py-2.5 rounded-xl bg-[var(--bg-card)] border border-[var(--border-color)] text-[var(--text-primary)] outline-none focus:border-emerald-500 transition-all font-bold text-[10px] shadow-sm" 
                             />
                         </div>
                         {isAdmin && (
                             <Link href="/admin/stocks/new">
-                                <Button className="rounded-xl h-9 text-xs px-4 bg-[var(--bg-sidebar)] border border-[var(--border-color)] text-[var(--text-primary)] hover:bg-[var(--bg-primary)]"><Plus size={14} className="mr-1.5" /> Add Stock</Button>
+                                <Button className="rounded-xl h-9 text-[10px] px-4 bg-[var(--bg-sidebar)] border border-[var(--border-color)] text-[var(--text-primary)] hover:bg-[var(--bg-primary)]"><Plus size={14} className="mr-1.5" /> Add Stock</Button>
                             </Link>
                         )}
                     </div>
@@ -119,10 +119,10 @@ export default function MarketDiscoveryPage() {
                 {/* Search Results Overlay (If Searching) */}
                 {searchQuery ? (
                     <div className="space-y-4">
-                        <h2 className="text-lg font-bold flex items-center gap-2 text-[var(--text-primary)]">Search Results</h2>
+                        <h2 className="text-base font-bold flex items-center gap-2 text-[var(--text-primary)]">Search Results</h2>
                         <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-4">
                             {searchResults.map(stock => <StockCard key={stock._id} stock={stock} />)}
-                            {searchResults.length === 0 && <p className="text-[var(--text-secondary)] py-10 col-span-full text-sm">No stocks found matching "{searchQuery}"</p>}
+                            {searchResults.length === 0 && <p className="text-[var(--text-secondary)] py-10 col-span-full text-xs">No stocks found matching "{searchQuery}"</p>}
                         </div>
                     </div>
                 ) : (
@@ -143,7 +143,7 @@ export default function MarketDiscoveryPage() {
                         {/* Top Gainers Row */}
                         <div className="space-y-3">
                             <div className="flex justify-between items-center">
-                                <h2 className="text-base font-bold flex items-center gap-2 text-[var(--text-primary)]"><TrendingUp className="text-emerald-500" size={16}/> Top Gainers</h2>
+                                <h2 className="text-sm font-bold flex items-center gap-2 text-[var(--text-primary)]"><TrendingUp className="text-emerald-500" size={16}/> Top Gainers</h2>
                                 <span className="text-[10px] uppercase tracking-wider font-bold text-indigo-500 cursor-pointer hover:underline">See All</span>
                             </div>
                             <div className="flex overflow-x-auto gap-4 pb-2 snap-x hide-scrollbar">
@@ -154,7 +154,7 @@ export default function MarketDiscoveryPage() {
                         {/* Most Active Row */}
                         <div className="space-y-3">
                             <div className="flex justify-between items-center">
-                                <h2 className="text-base font-bold flex items-center gap-2 text-[var(--text-primary)]"><Activity className="text-indigo-500" size={16}/> Most Active</h2>
+                                <h2 className="text-sm font-bold flex items-center gap-2 text-[var(--text-primary)]"><Activity className="text-indigo-500" size={16}/> Most Active</h2>
                                 <span className="text-[10px] uppercase tracking-wider font-bold text-indigo-500 cursor-pointer hover:underline">See All</span>
                             </div>
                             <div className="flex overflow-x-auto gap-4 pb-2 snap-x hide-scrollbar">
@@ -165,7 +165,7 @@ export default function MarketDiscoveryPage() {
                         {/* Top Losers Row */}
                         <div className="space-y-3">
                             <div className="flex justify-between items-center">
-                                <h2 className="text-base font-bold flex items-center gap-2 text-[var(--text-primary)]"><TrendingDown className="text-red-500" size={16}/> Top Losers</h2>
+                                <h2 className="text-sm font-bold flex items-center gap-2 text-[var(--text-primary)]"><TrendingDown className="text-red-500" size={16}/> Top Losers</h2>
                                 <span className="text-[10px] uppercase tracking-wider font-bold text-indigo-500 cursor-pointer hover:underline">See All</span>
                             </div>
                             <div className="flex overflow-x-auto gap-4 pb-2 snap-x hide-scrollbar">

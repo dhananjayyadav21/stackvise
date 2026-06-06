@@ -42,50 +42,50 @@ export default function KYCClient({ initialUsers, counts }: { initialUsers: any[
             {/* Header */}
             <div className="flex justify-between items-end">
                 <div>
-                    <h1 className="text-3xl font-bold tracking-tight">KYC Management</h1>
+                    <h1 className="text-2xl font-bold tracking-tight">KYC Management</h1>
                     <p className="text-[var(--text-secondary)] mt-1">Review and verify user identity documents.</p>
                 </div>
             </div>
 
             {/* Stats */}
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-                <div className="p-6 bg-[var(--bg-card)] rounded-2xl border border-[var(--border-color)] shadow-sm">
+                <div className="p-4 bg-[var(--bg-card)] rounded-xl border border-[var(--border-color)] shadow-sm">
                     <div className="flex items-center gap-4">
                         <div className="p-3 bg-amber-500/10 text-amber-500 rounded-xl">
                             <Clock size={24} />
                         </div>
                         <div>
-                            <p className="text-sm text-[var(--text-secondary)] font-bold uppercase tracking-wider">Pending Review</p>
-                            <h3 className="text-3xl font-extrabold text-[var(--text-primary)]">{counts.pending}</h3>
+                            <p className="text-xs text-[var(--text-secondary)] font-bold uppercase tracking-wider">Pending Review</p>
+                            <h3 className="text-2xl font-extrabold text-[var(--text-primary)]">{counts.pending}</h3>
                         </div>
                     </div>
                 </div>
-                <div className="p-6 bg-[var(--bg-card)] rounded-2xl border border-[var(--border-color)] shadow-sm">
+                <div className="p-4 bg-[var(--bg-card)] rounded-xl border border-[var(--border-color)] shadow-sm">
                     <div className="flex items-center gap-4">
                         <div className="p-3 bg-emerald-500/10 text-emerald-500 rounded-xl">
                             <CheckCircle2 size={24} />
                         </div>
                         <div>
-                            <p className="text-sm text-[var(--text-secondary)] font-bold uppercase tracking-wider">Verified Users</p>
-                            <h3 className="text-3xl font-extrabold text-[var(--text-primary)]">{counts.verified}</h3>
+                            <p className="text-xs text-[var(--text-secondary)] font-bold uppercase tracking-wider">Verified Users</p>
+                            <h3 className="text-2xl font-extrabold text-[var(--text-primary)]">{counts.verified}</h3>
                         </div>
                     </div>
                 </div>
-                <div className="p-6 bg-[var(--bg-card)] rounded-2xl border border-[var(--border-color)] shadow-sm">
+                <div className="p-4 bg-[var(--bg-card)] rounded-xl border border-[var(--border-color)] shadow-sm">
                     <div className="flex items-center gap-4">
                         <div className="p-3 bg-red-500/10 text-red-500 rounded-xl">
                             <XCircle size={24} />
                         </div>
                         <div>
-                            <p className="text-sm text-[var(--text-secondary)] font-bold uppercase tracking-wider">Rejected Apps</p>
-                            <h3 className="text-3xl font-extrabold text-[var(--text-primary)]">{counts.rejected}</h3>
+                            <p className="text-xs text-[var(--text-secondary)] font-bold uppercase tracking-wider">Rejected Apps</p>
+                            <h3 className="text-2xl font-extrabold text-[var(--text-primary)]">{counts.rejected}</h3>
                         </div>
                     </div>
                 </div>
             </div>
 
             {/* Data Grid */}
-            <div className="bg-[var(--bg-card)] rounded-2xl border border-[var(--border-color)] shadow-sm overflow-hidden flex flex-col">
+            <div className="bg-[var(--bg-card)] rounded-xl border border-[var(--border-color)] shadow-sm overflow-hidden flex flex-col">
                 <div className="p-4 border-b border-[var(--border-color)] flex items-center justify-between bg-[var(--bg-primary)]/30">
                     <div className="relative w-72">
                         <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-[var(--text-secondary)]" size={16} />
@@ -94,21 +94,21 @@ export default function KYCClient({ initialUsers, counts }: { initialUsers: any[
                             placeholder="Search by name, PAN, or email..." 
                             value={search}
                             onChange={(e) => setSearch(e.target.value)}
-                            className="w-full pl-9 pr-4 py-2 rounded-lg bg-[var(--bg-sidebar)] border border-[var(--border-color)] text-[var(--text-primary)] text-sm focus:outline-none focus:border-indigo-500 transition-colors"
+                            className="w-full pl-9 pr-4 py-2 rounded-lg bg-[var(--bg-sidebar)] border border-[var(--border-color)] text-[var(--text-primary)] text-xs focus:outline-none focus:border-indigo-500 transition-colors"
                         />
                     </div>
                 </div>
                 
                 <div className="overflow-x-auto">
-                    <table className="w-full text-left text-sm">
-                        <thead className="bg-[var(--bg-sidebar)] text-[var(--text-secondary)] font-bold border-b border-[var(--border-color)] uppercase text-xs tracking-wider">
+                    <table className="w-full text-left text-xs">
+                        <thead className="bg-[var(--bg-sidebar)] text-[var(--text-secondary)] font-bold border-b border-[var(--border-color)] uppercase text-[10px] tracking-wider">
                             <tr>
-                                <th className="px-6 py-4">User Details</th>
-                                <th className="px-6 py-4">PAN Number</th>
-                                <th className="px-6 py-4">Date of Birth</th>
-                                <th className="px-6 py-4">Status</th>
-                                <th className="px-6 py-4">Submitted Date</th>
-                                <th className="px-6 py-4 text-right">Actions</th>
+                                <th className="px-4 py-3">User Details</th>
+                                <th className="px-4 py-3">PAN Number</th>
+                                <th className="px-4 py-3">Date of Birth</th>
+                                <th className="px-4 py-3">Status</th>
+                                <th className="px-4 py-3">Submitted Date</th>
+                                <th className="px-4 py-3 text-right">Actions</th>
                             </tr>
                         </thead>
                         <tbody className="divide-y divide-[var(--border-color)] text-[var(--text-primary)] font-medium">
@@ -121,13 +121,13 @@ export default function KYCClient({ initialUsers, counts }: { initialUsers: any[
                             ) : (
                                 filteredUsers.map((user: any) => (
                                     <tr key={user._id} className="hover:bg-[var(--bg-primary)]/50 transition-colors">
-                                        <td className="px-6 py-4">
+                                        <td className="px-4 py-3">
                                             <div className="font-bold text-[var(--text-primary)]">{user.fullName}</div>
-                                            <div className="text-xs text-[var(--text-secondary)]">{user.email} • {user.phone}</div>
+                                            <div className="text-[10px] text-[var(--text-secondary)]">{user.email} • {user.phone}</div>
                                         </td>
-                                        <td className="px-6 py-4 font-mono">{user.pan || 'N/A'}</td>
-                                        <td className="px-6 py-4">{user.dob}</td>
-                                        <td className="px-6 py-4">
+                                        <td className="px-4 py-3 font-mono">{user.pan || 'N/A'}</td>
+                                        <td className="px-4 py-3">{user.dob}</td>
+                                        <td className="px-4 py-3">
                                             <span className={`px-2.5 py-1 rounded-md text-[10px] font-bold uppercase tracking-wider ${
                                                 user.kycStatus === 'VERIFIED' ? 'bg-emerald-500/10 text-emerald-500' :
                                                 user.kycStatus === 'REJECTED' ? 'bg-red-500/10 text-red-500' :
@@ -136,16 +136,16 @@ export default function KYCClient({ initialUsers, counts }: { initialUsers: any[
                                                 {user.kycStatus}
                                             </span>
                                         </td>
-                                        <td className="px-6 py-4 text-[var(--text-secondary)]">
+                                        <td className="px-4 py-3 text-[var(--text-secondary)]">
                                             {new Date(user.createdAt).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" })}
                                         </td>
-                                        <td className="px-6 py-4 text-right">
+                                        <td className="px-4 py-3 text-right">
                                             {user.kycStatus === "PENDING" ? (
-                                                <button onClick={() => setSelectedUser(user)} className="text-indigo-500 hover:text-indigo-400 font-bold text-sm bg-indigo-500/10 px-4 py-1.5 rounded-lg transition-colors">
+                                                <button onClick={() => setSelectedUser(user)} className="text-indigo-500 hover:text-indigo-400 font-bold text-xs bg-indigo-500/10 px-4 py-1.5 rounded-lg transition-colors">
                                                     Review
                                                 </button>
                                             ) : (
-                                                <span className="text-[var(--text-muted)] text-xs uppercase font-bold">Processed</span>
+                                                <span className="text-[var(--text-muted)] text-[10px] uppercase font-bold">Processed</span>
                                             )}
                                         </td>
                                     </tr>
@@ -159,40 +159,40 @@ export default function KYCClient({ initialUsers, counts }: { initialUsers: any[
             {/* Review Modal */}
             {selectedUser && (
                 <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm">
-                    <div className="w-full max-w-lg bg-[var(--bg-card)] border border-[var(--border-color)] rounded-2xl shadow-2xl animate-fade-in-up">
-                        <div className="p-6 border-b border-[var(--border-color)] flex justify-between items-center bg-[var(--bg-sidebar)]/50 rounded-t-2xl">
+                    <div className="w-full max-w-lg bg-[var(--bg-card)] border border-[var(--border-color)] rounded-xl shadow-2xl animate-fade-in-up">
+                        <div className="p-4 border-b border-[var(--border-color)] flex justify-between items-center bg-[var(--bg-sidebar)]/50 rounded-t-2xl">
                             <div className="flex items-center gap-3">
                                 <div className="p-2 bg-indigo-500/10 text-indigo-500 rounded-lg"><ShieldCheck size={20}/></div>
                                 <div>
                                     <h3 className="font-bold text-[var(--text-primary)]">Review KYC Application</h3>
-                                    <p className="text-xs text-[var(--text-secondary)]">Ref: {selectedUser._id}</p>
+                                    <p className="text-[10px] text-[var(--text-secondary)]">Ref: {selectedUser._id}</p>
                                 </div>
                             </div>
                             <button onClick={() => setSelectedUser(null)} className="text-[var(--text-secondary)] hover:text-[var(--text-primary)]"><X size={20}/></button>
                         </div>
                         
-                        <div className="p-6 space-y-6">
-                            <div className="grid grid-cols-2 gap-4 text-sm">
+                        <div className="p-4 space-y-6">
+                            <div className="grid grid-cols-2 gap-4 text-xs">
                                 <div className="space-y-1">
-                                    <span className="text-xs font-bold text-[var(--text-secondary)] uppercase tracking-wider">Full Name</span>
+                                    <span className="text-[10px] font-bold text-[var(--text-secondary)] uppercase tracking-wider">Full Name</span>
                                     <p className="font-bold text-[var(--text-primary)]">{selectedUser.fullName}</p>
                                 </div>
                                 <div className="space-y-1">
-                                    <span className="text-xs font-bold text-[var(--text-secondary)] uppercase tracking-wider">Date of Birth</span>
+                                    <span className="text-[10px] font-bold text-[var(--text-secondary)] uppercase tracking-wider">Date of Birth</span>
                                     <p className="font-bold text-[var(--text-primary)]">{selectedUser.dob}</p>
                                 </div>
                                 <div className="space-y-1">
-                                    <span className="text-xs font-bold text-[var(--text-secondary)] uppercase tracking-wider">PAN Number</span>
+                                    <span className="text-[10px] font-bold text-[var(--text-secondary)] uppercase tracking-wider">PAN Number</span>
                                     <p className="font-mono font-bold text-indigo-500">{selectedUser.pan}</p>
                                 </div>
                                 <div className="space-y-1">
-                                    <span className="text-xs font-bold text-[var(--text-secondary)] uppercase tracking-wider">Contact</span>
+                                    <span className="text-[10px] font-bold text-[var(--text-secondary)] uppercase tracking-wider">Contact</span>
                                     <p className="font-bold text-[var(--text-primary)]">{selectedUser.phone}</p>
                                 </div>
                             </div>
 
                             <div className="p-4 bg-amber-500/10 border border-amber-500/20 rounded-xl">
-                                <p className="text-sm text-amber-600 dark:text-amber-400 font-medium">
+                                <p className="text-xs text-amber-600 dark:text-amber-400 font-medium">
                                     Ensure the details match the provided identity documents exactly before approving. This action is irreversible.
                                 </p>
                             </div>

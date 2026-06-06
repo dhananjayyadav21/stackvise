@@ -234,7 +234,7 @@ export default function AILessonAssistant({ lesson }: { lesson: Lesson }) {
 
     if (loading) {
         return (
-            <div className="card p-6 border-indigo-100 dark:border-indigo-900/30 bg-gradient-to-br from-indigo-50/50 to-purple-50/50 dark:from-indigo-900/10 dark:to-purple-900/10">
+            <div className="card p-4 border-indigo-100 dark:border-indigo-900/30 bg-gradient-to-br from-indigo-50/50 to-purple-50/50 dark:from-indigo-900/10 dark:to-purple-900/10">
                 <div className="flex flex-col items-center justify-center py-8 gap-3">
                     <div className="relative">
                         <div className="absolute inset-0 bg-indigo-500 blur-xl opacity-20 animate-pulse"></div>
@@ -258,15 +258,15 @@ export default function AILessonAssistant({ lesson }: { lesson: Lesson }) {
             <div className="p-4 bg-gradient-to-r from-indigo-600 to-violet-600 text-white flex items-center justify-between">
                 <div className="flex items-center gap-2">
                     <Sparkles className="w-5 h-5 text-yellow-300" />
-                    <h3 className="font-bold text-lg">AI Learning Assistant</h3>
+                    <h3 className="font-bold text-base">AI Learning Assistant</h3>
                 </div>
                 <div className="flex items-center gap-2">
                     {attemptedCount > 0 && (
-                        <span className="text-xs bg-white/20 px-2 py-1 rounded-full font-medium backdrop-blur-sm">
+                        <span className="text-[10px] bg-white/20 px-2 py-1 rounded-full font-medium backdrop-blur-sm">
                             Score: {correctCount}/{attemptedCount}
                         </span>
                     )}
-                    <span className="text-xs bg-white/20 px-2 py-1 rounded-full font-medium backdrop-blur-sm">
+                    <span className="text-[10px] bg-white/20 px-2 py-1 rounded-full font-medium backdrop-blur-sm">
                         Beta
                     </span>
                 </div>
@@ -285,7 +285,7 @@ export default function AILessonAssistant({ lesson }: { lesson: Lesson }) {
                         <button
                             key={tab.id}
                             onClick={() => setActiveSection(tab.id as any)}
-                            className={`flex-1 flex items-center justify-center gap-2 px-4 py-3 text-sm font-semibold transition-all ${activeSection === tab.id
+                            className={`flex-1 flex items-center justify-center gap-2 px-4 py-3 text-xs font-semibold transition-all ${activeSection === tab.id
                                 ? "text-indigo-600 dark:text-indigo-400 border-b-2 border-indigo-600 dark:border-indigo-400 bg-[var(--bg-card)]"
                                 : "text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
                                 }`}
@@ -297,16 +297,16 @@ export default function AILessonAssistant({ lesson }: { lesson: Lesson }) {
                 })}
             </div>
 
-            <div className="p-6 space-y-6 bg-white dark:bg-[var(--bg-card)] max-h-[600px] overflow-y-auto">
+            <div className="p-4 space-y-6 bg-white dark:bg-[var(--bg-card)] max-h-[600px] overflow-y-auto">
                 {/* Theory Section */}
                 {activeSection === "theory" && (
                     <div className="space-y-4 animate-fade-in">
-                        <div className="p-4 rounded-2xl bg-gradient-to-br from-indigo-50 to-purple-50 dark:from-indigo-900/20 dark:to-purple-900/20 border border-indigo-200 dark:border-indigo-800">
+                        <div className="p-4 rounded-xl bg-gradient-to-br from-indigo-50 to-purple-50 dark:from-indigo-900/20 dark:to-purple-900/20 border border-indigo-200 dark:border-indigo-800">
                             <h4 className="font-bold text-[var(--text-primary)] mb-2 flex items-center gap-2">
                                 <Brain size={18} className="text-indigo-500" />
                                 Overview
                             </h4>
-                            <p className="text-sm text-[var(--text-secondary)] leading-relaxed">{data.theory.overview}</p>
+                            <p className="text-xs text-[var(--text-secondary)] leading-relaxed">{data.theory.overview}</p>
                         </div>
 
                         <div>
@@ -316,8 +316,8 @@ export default function AILessonAssistant({ lesson }: { lesson: Lesson }) {
                             </h4>
                             <ul className="space-y-2">
                                 {data.theory.keyPoints.map((point, i) => (
-                                    <li key={i} className="flex gap-3 text-sm text-[var(--text-secondary)] leading-relaxed bg-[var(--bg-secondary)] p-3 rounded-xl border border-[var(--border-color)]">
-                                        <span className="flex-shrink-0 w-6 h-6 rounded-full bg-indigo-100 dark:bg-indigo-900/30 text-indigo-600 dark:text-indigo-400 flex items-center justify-center text-xs font-bold">
+                                    <li key={i} className="flex gap-3 text-xs text-[var(--text-secondary)] leading-relaxed bg-[var(--bg-secondary)] p-3 rounded-xl border border-[var(--border-color)]">
+                                        <span className="flex-shrink-0 w-6 h-6 rounded-full bg-indigo-100 dark:bg-indigo-900/30 text-indigo-600 dark:text-indigo-400 flex items-center justify-center text-[10px] font-bold">
                                             {i + 1}
                                         </span>
                                         <span dangerouslySetInnerHTML={{ __html: point.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>') }} />
@@ -334,7 +334,7 @@ export default function AILessonAssistant({ lesson }: { lesson: Lesson }) {
                             <div className="space-y-3">
                                 {data.theory.examples.map((example, i) => (
                                     <div key={i} className="p-3 rounded-xl bg-amber-50 dark:bg-amber-900/10 border border-amber-200 dark:border-amber-800/30">
-                                        <p className="text-sm text-[var(--text-secondary)] leading-relaxed">{example}</p>
+                                        <p className="text-xs text-[var(--text-secondary)] leading-relaxed">{example}</p>
                                     </div>
                                 ))}
                             </div>
@@ -350,8 +350,8 @@ export default function AILessonAssistant({ lesson }: { lesson: Lesson }) {
                         </h4>
                         <ul className="space-y-3">
                             {data.takeaways.map((point, i) => (
-                                <li key={i} className="flex gap-3 text-sm text-[var(--text-secondary)] leading-relaxed bg-[var(--bg-secondary)] p-4 rounded-xl border border-[var(--border-color)]">
-                                    <span className="flex-shrink-0 w-6 h-6 rounded-full bg-indigo-100 dark:bg-indigo-900/30 text-indigo-600 dark:text-indigo-400 flex items-center justify-center text-xs font-bold">
+                                <li key={i} className="flex gap-3 text-xs text-[var(--text-secondary)] leading-relaxed bg-[var(--bg-secondary)] p-4 rounded-xl border border-[var(--border-color)]">
+                                    <span className="flex-shrink-0 w-6 h-6 rounded-full bg-indigo-100 dark:bg-indigo-900/30 text-indigo-600 dark:text-indigo-400 flex items-center justify-center text-[10px] font-bold">
                                         {i + 1}
                                     </span>
                                     {point}
@@ -369,7 +369,7 @@ export default function AILessonAssistant({ lesson }: { lesson: Lesson }) {
                         </h4>
 
                         {data.quiz.map((q, quizIndex) => (
-                            <div key={quizIndex} className="p-4 rounded-2xl bg-[var(--bg-secondary)] border border-[var(--border-color)]">
+                            <div key={quizIndex} className="p-4 rounded-xl bg-[var(--bg-secondary)] border border-[var(--border-color)]">
                                 <p className="font-medium text-[var(--text-primary)] mb-4">
                                     <span className="text-indigo-500 font-bold mr-2">Q{quizIndex + 1}.</span>
                                     {q.question}
@@ -387,7 +387,7 @@ export default function AILessonAssistant({ lesson }: { lesson: Lesson }) {
                                                 key={i}
                                                 disabled={showResults[quizIndex]}
                                                 onClick={() => handleQuizSubmit(quizIndex, i)}
-                                                className={`w-full text-left px-4 py-3 rounded-xl text-sm transition-all border ${showCorrect
+                                                className={`w-full text-left px-4 py-3 rounded-xl text-xs transition-all border ${showCorrect
                                                     ? "bg-emerald-100 dark:bg-emerald-900/20 border-emerald-500 text-emerald-700 dark:text-emerald-400 font-semibold"
                                                     : showError
                                                         ? "bg-red-50 dark:bg-red-900/20 border-red-500 text-red-700 dark:text-red-400"
@@ -405,7 +405,7 @@ export default function AILessonAssistant({ lesson }: { lesson: Lesson }) {
                                 </div>
 
                                 {showResults[quizIndex] && (
-                                    <div className={`mt-4 p-3 rounded-lg text-sm animate-fade-in ${selectedOptions[quizIndex] === q.answer
+                                    <div className={`mt-4 p-3 rounded-lg text-xs animate-fade-in ${selectedOptions[quizIndex] === q.answer
                                         ? "bg-emerald-100 dark:bg-emerald-900/20 text-emerald-700 dark:text-emerald-400 border border-emerald-500/20"
                                         : "bg-blue-50 dark:bg-blue-900/20 text-blue-700 dark:text-blue-400 border border-blue-500/20"
                                         }`}>
@@ -428,12 +428,12 @@ export default function AILessonAssistant({ lesson }: { lesson: Lesson }) {
                         </h4>
 
                         {data.faq.map((item, i) => (
-                            <div key={i} className="p-4 rounded-2xl bg-[var(--bg-secondary)] border border-[var(--border-color)]">
+                            <div key={i} className="p-4 rounded-xl bg-[var(--bg-secondary)] border border-[var(--border-color)]">
                                 <h5 className="font-bold text-[var(--text-primary)] mb-2 flex items-start gap-2">
                                     <span className="text-indigo-500 flex-shrink-0">Q:</span>
                                     <span>{item.question}</span>
                                 </h5>
-                                <p className="text-sm text-[var(--text-secondary)] leading-relaxed pl-6">
+                                <p className="text-xs text-[var(--text-secondary)] leading-relaxed pl-6">
                                     <span className="font-semibold text-emerald-600 dark:text-emerald-400">A:</span> {item.answer}
                                 </p>
                             </div>

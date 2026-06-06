@@ -122,7 +122,7 @@ export default function Navbar({ onMenuClick }: NavbarProps) {
                     </button>
 
                     {showNotifications && (
-                        <div className="absolute right-0 mt-2 w-80 bg-[var(--bg-card)] border border-[var(--border-color)] rounded-2xl shadow-xl overflow-hidden z-50 animate-fade-in-up">
+                        <div className="absolute right-0 mt-2 w-80 bg-[var(--bg-card)] border border-[var(--border-color)] rounded-xl shadow-xl overflow-hidden z-50 animate-fade-in-up">
                             <div className="p-4 border-b border-[var(--border-color)] flex justify-between items-center">
                                 <h3 className="font-bold text-[var(--text-primary)]">Notifications</h3>
                                 <button
@@ -131,14 +131,14 @@ export default function Navbar({ onMenuClick }: NavbarProps) {
                                         setUnreadCount(0);
                                         setShowNotifications(false);
                                     }}
-                                    className="text-xs text-indigo-500 hover:text-indigo-600 font-medium"
+                                    className="text-[10px] text-indigo-500 hover:text-indigo-600 font-medium"
                                 >
                                     Mark all read
                                 </button>
                             </div>
                             <div className="max-h-[400px] overflow-y-auto">
                                 {notifications.length === 0 ? (
-                                    <div className="p-8 text-center text-[var(--text-secondary)] text-sm">
+                                    <div className="p-6 text-center text-[var(--text-secondary)] text-xs">
                                         No notifications yet
                                     </div>
                                 ) : (
@@ -150,8 +150,8 @@ export default function Navbar({ onMenuClick }: NavbarProps) {
                                             <div className="flex gap-3">
                                                 <div className={`mt-1 w-2 h-2 rounded-full flex-shrink-0 ${!notification.read ? "bg-indigo-500" : "bg-transparent"}`} />
                                                 <div>
-                                                    <h4 className="text-sm font-semibold text-[var(--text-primary)] mb-1">{notification.title}</h4>
-                                                    <p className="text-xs text-[var(--text-secondary)] leading-relaxed">{notification.message}</p>
+                                                    <h4 className="text-xs font-semibold text-[var(--text-primary)] mb-1">{notification.title}</h4>
+                                                    <p className="text-[10px] text-[var(--text-secondary)] leading-relaxed">{notification.message}</p>
                                                     <span className="text-[10px] text-[var(--text-muted)] mt-2 block">
                                                         {new Date(notification.createdAt).toLocaleString()}
                                                     </span>
@@ -184,7 +184,7 @@ export default function Navbar({ onMenuClick }: NavbarProps) {
                 {/* Currency Toggle */}
                 <button
                     onClick={() => toggleCurrency()}
-                    className="flex items-center justify-center w-9 h-9 rounded-xl font-bold text-sm hover:bg-[var(--bg-secondary)] transition-colors border border-[var(--border-color)] ml-2"
+                    className="flex items-center justify-center w-9 h-9 rounded-xl font-bold text-xs hover:bg-[var(--bg-secondary)] transition-colors border border-[var(--border-color)] ml-2"
                 >
                     {currency === "INR" ? "₹" : "$"}
                 </button>
